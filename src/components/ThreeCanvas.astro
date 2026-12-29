@@ -30,16 +30,6 @@
     class="fixed inset-0 z-[2] flex flex-col items-center justify-between py-12 pointer-events-none select-none px-4"
     aria-label="AdolSoft Hero Presentation"
 >
-    <!-- Architectural Eyebrow Telemetry Tag (At Top) -->
-    <div
-        id="hero-brand-badge"
-        class="hero-reveal-meta opacity-0 translate-y-3 flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md font-mono text-[9.5px] tracking-[0.24em] text-[#c8ff00] uppercase mt-4 pointer-events-auto cursor-pointer transition-all hover:bg-white/[0.08] hover:border-[#c8ff00]/40"
-        title="Nhấp để phát lại hiệu ứng xuất hiện siêu ngầu"
-    >
-        <span class="w-1.5 h-1.5 rounded-full bg-[#c8ff00] animate-pulse"></span>
-        <span>ARCHITECTURAL AI // SPATIAL ENGINE</span>
-    </div>
-
     <!-- Central Glossy Chromatic Liquid Wave Blast (Sóng nước nổ bùm bóng loáng) -->
     <div
         id="liquid-blast-stage"
@@ -3570,24 +3560,7 @@
                     })
                     .join("");
 
-                const tacoDockBtn = `
-            <span class="mx-1 h-4 w-px shrink-0 bg-white/15" aria-hidden="true"></span>
-            <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
-        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
-        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
-        <button
-              type="button"
-              class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-mono font-bold tracking-wider text-white/85 uppercase transition-colors hover:bg-white/10 hover:text-white"
-              onclick="const btn = document.getElementById('signpost-menu-toggle') || document.querySelector('#signpost-menu-totem button'); if (btn) btn.click();"
-              title="Mở TACO MENU"
-            >
-              TACO MENU
-            </button>
-          `;
-
-                bottomClusterHud.innerHTML = materialTag + cardsHtml + tacoDockBtn;
+                bottomClusterHud.innerHTML = materialTag + cardsHtml;
             }
         }
 
@@ -3604,17 +3577,61 @@
         let topicVideoUserPaused = false;
         let activeVideoDomainIdx = -1;
 
-        function syncTopicVideo(domainIdx: number, visible: boolean) {
+        function alignTopicVideoFrame(mesh: THREE.Mesh) {
+            if (!topicVideoFrame) return;
+
+            const position = mesh.geometry.getAttribute("position");
+            const curvature =
+                cardMaterials[mesh.userData.domainIndex]?.uniforms.uCurvature.value ?? 0.38;
+            const canvasRect = canvas.getBoundingClientRect();
+            camera.updateMatrixWorld();
+            const point = new THREE.Vector3();
+            let minX = Infinity;
+            let maxX = -Infinity;
+            let minY = Infinity;
+            let maxY = -Infinity;
+
+            mesh.updateWorldMatrix(true, false);
+            for (let index = 0; index < position.count; index++) {
+                point.fromBufferAttribute(position, index);
+                point.z -= Math.pow(point.x * 0.45, 2) * curvature;
+                mesh.localToWorld(point).project(camera);
+                minX = Math.min(minX, point.x);
+                maxX = Math.max(maxX, point.x);
+                minY = Math.min(minY, point.y);
+                maxY = Math.max(maxY, point.y);
+            }
+
+            topicVideoFrame.style.position = "absolute";
+            topicVideoFrame.style.left = `${canvasRect.left + ((minX + 1) * canvasRect.width) / 2}px`;
+            topicVideoFrame.style.top = `${canvasRect.top + ((1 - maxY) * canvasRect.height) / 2}px`;
+            topicVideoFrame.style.width = `${((maxX - minX) * canvasRect.width) / 2}px`;
+            topicVideoFrame.style.height = `${((maxY - minY) * canvasRect.height) / 2}px`;
+        }
+
+        function syncTopicVideo(
+            domainIdx: number,
+            visible: boolean,
+            anchorMesh?: THREE.Mesh,
+        ) {
             if (!topicVideoOverlay || !topicIntroVideo) return;
             if (!visible || domainIdx < 0 || domainIdx >= ADOLSOFT_DOMAINS.length || isStudioBoostPaused || document.hidden) {
                 topicVideoOverlay.classList.add("opacity-0");
                 topicVideoFrame?.classList.add("scale-95", "translate-y-2");
                 topicVideoOverlay.classList.add("hidden");
                 topicVideoOverlay.setAttribute("aria-hidden", "true");
+                topicVideoFrame?.style.removeProperty("position");
+                topicVideoFrame?.style.removeProperty("left");
+                topicVideoFrame?.style.removeProperty("top");
+                topicVideoFrame?.style.removeProperty("width");
+                topicVideoFrame?.style.removeProperty("height");
                 cardMeshes.forEach((m) => { m.visible = true; });
                 if (!topicIntroVideo.paused) topicIntroVideo.pause();
                 return;
             }
+            const videoMesh =
+                anchorMesh ?? cardMeshes.find((mesh) => mesh.userData.domainIndex === domainIdx);
+            if (videoMesh) alignTopicVideoFrame(videoMesh);
             const domain = ADOLSOFT_DOMAINS[domainIdx];
             const eyebrowEl = document.getElementById("topic-video-eyebrow");
             const subtitleEl = document.getElementById("topic-video-subtitle");
@@ -3690,7 +3707,6 @@
         });
 
         function showSatellitesForDomain(newIndex: number) {
-            syncTopicVideo(newIndex, true);
             if (scrollState.progress < 0.16) return;
             isSatellitesVisible = true;
 
@@ -4048,15 +4064,6 @@
                 1.6,
             );
 
-            // 5. Top Telemetry Tag smooth emergence
-            const badge = document.getElementById("hero-brand-badge");
-            if (badge) {
-                tl.to(
-                    badge,
-                    { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
-                    0.55,
-                );
-            }
         }
 
         // Expose global replay function for live demos and interactive badge clicking
@@ -4064,13 +4071,6 @@
             heroEntrancePlayed = false;
             playHeroEntrance();
         };
-
-        const badgeEl = document.getElementById("hero-brand-badge");
-        if (badgeEl) {
-            badgeEl.addEventListener("click", () => {
-                (window as any).replayHeroEntrance();
-            });
-        }
 
         // Lắng nghe sự kiện stage-unlocked khi preloader hoàn tất
         window.addEventListener("stage-unlocked", () => {
@@ -4526,6 +4526,15 @@
         canvas.addEventListener("click", () => {
             if (hoveredCard && scrollState.progress >= 0.16) {
                 const idx = hoveredCard.userData.domainIndex;
+                const totalAngle =
+                    hoveredCard.userData.baseAngle + scrollState.carouselAngle;
+                const isCenterCard = Math.cos(totalAngle) > 0.88;
+
+                if (isCenterCard) {
+                    syncTopicVideo(idx, true, hoveredCard);
+                    return;
+                }
+
                 window.dispatchEvent(
                     new CustomEvent("open-domain-modal", {
                         detail: { index: idx },
@@ -5070,6 +5079,12 @@
                 hardwareTier === "LOW" ? 1.0 : Math.min(window.devicePixelRatio, 1.5),
             );
             shockwaveMat.uniforms.uAspect.value = winWidth / winHeight;
+            if (topicVideoOverlay && !topicVideoOverlay.classList.contains("hidden")) {
+                const activeMesh = cardMeshes.find(
+                    (mesh) => mesh.userData.domainIndex === activeVideoDomainIdx,
+                );
+                if (activeMesh) alignTopicVideoFrame(activeMesh);
+            }
             ScrollTrigger.refresh();
         };
         window.addEventListener("resize", onResize);
