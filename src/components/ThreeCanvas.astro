@@ -3372,10 +3372,14 @@
 
             const posAttr = geo.attributes.position;
             const uvAttr = geo.attributes.uv;
-            for (let i = 0; i < posAttr.count; i++) {
-                const u = (posAttr.getX(i) - min.x) / rangeX;
-                const v = (posAttr.getY(i) - min.y) / rangeY;
-                uvAttr.setXY(i, u, v);
+            for (const group of geo.groups) {
+                if (group.materialIndex !== 0) continue;
+                const end = Math.min(group.start + group.count, posAttr.count);
+                for (let i = group.start; i < end; i++) {
+                    const u = (posAttr.getX(i) - min.x) / rangeX;
+                    const v = (posAttr.getY(i) - min.y) / rangeY;
+                    uvAttr.setXY(i, u, v);
+                }
             }
             uvAttr.needsUpdate = true;
 
@@ -3464,27 +3468,25 @@
             );
 
         const mainLogoMaterial = new THREE.MeshPhysicalMaterial({
-            map: colorTex, // Áp dụng sắc Tím Indigo + mảng băng tối hữu cơ
-            color: new THREE.Color(
-                hardwareTier === "LOW" ? "#1e1b4b" : "#ffffff",
-            ),
+            map: colorTex,
+            color: new THREE.Color("#ffffff"),
             emissive: new THREE.Color("#2e1a8a"),
             emissiveMap: grooveGlowTex,
-            emissiveIntensity: hardwareTier === "LOW" ? 0.24 : 0.48,
+            emissiveIntensity: 0.48,
             transmission: hardwareTier === "LOW" ? 0.0 : 0.1,
-            opacity: hardwareTier === "LOW" ? 0.6 : 1.0,
+            opacity: 1.0,
             transparent: true,
             metalness: 0.0, // BẮT BUỘC = 0.0 (Không làm đục kính)
-            roughness: hardwareTier === "LOW" ? 0.2 : 0.22,
+            roughness: 0.22,
             ior: 1.46, // Bẻ cong nét chữ trắng phía sau thành vòng cung quanh lỗ tam giác
             thickness: 3.1, // Độ dày quang học lớn để đẩy mạnh khúc xạ
             dispersion: hardwareTier === "LOW" ? 0.0 : 18.0,
             attenuationColor: new THREE.Color("#4338ca"), // Nhuộm tia sáng đi qua thành màu Tím Indigo
             attenuationDistance: 1.65,
-            specularIntensity: hardwareTier === "LOW" ? 0.75 : 1.0,
+            specularIntensity: 1.0,
             specularColor: new THREE.Color("#a5b4fc"),
-            envMapIntensity: hardwareTier === "LOW" ? 0.9 : 2.2,
-            clearcoat: hardwareTier === "LOW" ? 0.38 : 0.55,
+            envMapIntensity: 2.2,
+            clearcoat: 0.55,
             clearcoatRoughness: 0.22,
             normalMap: normalTex,
             roughnessMap: roughnessTex,
@@ -3492,20 +3494,16 @@
         } as any);
 
         const mainLogoSideMaterial = new THREE.MeshPhysicalMaterial({
-            map: colorTex,
-            color: new THREE.Color("#ffffff"),
+            color: new THREE.Color("#a5b4fc"),
             emissive: new THREE.Color("#a9c9ff"),
-            emissiveMap: grooveGlowTex,
-            emissiveIntensity: 0.3,
+            emissiveIntensity: 0.08,
             metalness: 0.42,
             roughness: 0.24,
             specularIntensity: 1.0,
             specularColor: new THREE.Color("#9bb8ff"),
-            envMapIntensity: 0.9,
+            envMapIntensity: 1.2,
             clearcoat: 0.68,
             clearcoatRoughness: 0.12,
-            normalMap: normalTex,
-            roughnessMap: roughnessTex,
             opacity: 1,
             transparent: false,
         });
@@ -4382,7 +4380,8 @@
             prismGroup.scale.set(0.06, 0.06, 0.06);
             prismGroup.rotation.set(-0.25, 0.0, 0.45);
             mainLogoMesh.rotation.set(0.95, -Math.PI * 1.65, -0.65);
-            mainLogoMaterial.dispersion = 32.0;
+            mainLogoMaterial.dispersion =
+                hardwareTier === "LOW" ? 0.0 : 32.0;
             mainLogoMaterial.roughness = 0.02;
 
             backTextMesh.position.set(0, -2.5, -1.25);
@@ -5239,14 +5238,8 @@
             if (hardwareTier === "LOW") return;
             hardwareTier = "LOW";
             renderer.setPixelRatio(1.0);
-            mainLogoMaterial.color.set("#1e1b4b");
             mainLogoMaterial.transmission = 0.0;
             mainLogoMaterial.dispersion = 0.0;
-            mainLogoMaterial.opacity = 0.6;
-            mainLogoMaterial.emissiveIntensity = 0.24;
-            mainLogoMaterial.envMapIntensity = 0.9;
-            mainLogoMaterial.roughness = 0.08;
-            mainLogoMaterial.specularIntensity = 0.75;
             mainLogoMaterial.needsUpdate = true;
         }
 
@@ -5369,7 +5362,8 @@
                     worksTextMesh.scale.set(0.85, 0.85, 1.0);
                     worksTextMat.opacity = 0.0;
 
-                    mainLogoMaterial.dispersion = 10.0;
+                    mainLogoMaterial.dispersion =
+                        hardwareTier === "LOW" ? 0.0 : 10.0;
                 } else if (p < 0.18) {
                     // =========================================================================
                     // GIAI ĐOẠN ĐẶC BIỆT: LÚC SẮP KÉO TỚI BẢNG GIỚI THIỆU (p: 0.02 -> 0.18)
@@ -5398,7 +5392,8 @@
 
                     // Quang sai tán sắc cầu vồng và ánh sáng xuyên thân cực đại
                     const peakFx = Math.sin(tStage * Math.PI);
-                    mainLogoMaterial.dispersion = 10.0 + peakFx * 32.0;
+                    mainLogoMaterial.dispersion =
+                        hardwareTier === "LOW" ? 0.0 : 10.0 + peakFx * 32.0;
                     mainLogoMaterial.emissiveIntensity = 0.48 + peakFx * 0.46;
                     mainLogoMaterial.roughness = THREE.MathUtils.lerp(
                         0.08,
