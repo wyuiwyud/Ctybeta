@@ -27,3 +27,11 @@ pnpm-debug.log*
 
 # local browser binaries (do not commit)
 chrome/
+
+# temporary capture & debug artifacts
+verify_*.png
+debug_*.png
+capture_at_*.png
+preloader_*.png
+hero_screen_capture.png
+test_*.png

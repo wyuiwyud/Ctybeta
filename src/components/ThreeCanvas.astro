@@ -118,12 +118,44 @@
     ></div>
 </div>
 
-<!-- PHẦN 2.3: CỤM THANH ĐÁY MÀN HÌNH (6 KHỐI THƯ MỤC KÍNH MỜ 3D CHỨA TÀI LIỆU) -->
-<div class="fixed bottom-3 sm:bottom-4 md:bottom-5 left-0 right-0 flex justify-center pointer-events-auto select-none z-[40] px-4">
+<!-- PHẦN 2.3: CỤM THANH ĐÁY MÀN HÌNH (SINGLE-ROW COMPACT PILL BAR) -->
+<div class="fixed bottom-3 sm:bottom-4 md:bottom-5 left-0 right-0 flex justify-center pointer-events-none select-none z-[40] px-4">
     <div
         id="bottom-cluster-hud"
-        class="flex items-end justify-center gap-2.5 sm:gap-3 md:gap-3.5 max-w-[96vw] opacity-0 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hidden"
+        class="pointer-events-auto flex items-center justify-start sm:justify-center gap-1 rounded-full border border-white/15 bg-[#090d14]/90 px-2 py-1.5 shadow-2xl max-w-[96vw] overflow-x-auto whitespace-nowrap opacity-0 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hidden"
     ></div>
+</div>
+
+<!-- PHẦN 2.4: VIDEO GIỚI THIỆU CHỦ ĐỀ BÊN TRONG KHUNG VIEWPORT TRUNG TÂM -->
+<div
+    id="topic-video-overlay"
+    class="fixed inset-0 flex items-center justify-center pointer-events-none z-[22] hidden opacity-0 transition-opacity duration-300 px-4"
+    aria-hidden="true"
+>
+    <div
+        id="topic-video-frame"
+        class="pointer-events-auto relative w-[90vw] md:w-[min(56vw,780px)] md:max-w-[calc(100vw-380px)] aspect-[1.56/1] rounded-[20px] border border-white/[0.14] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] cursor-pointer bg-[#090d16] scale-95 translate-y-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        title="Click để mở chi tiết kiến trúc"
+    >
+        <!-- Clean full-bleed autoplay video (no text overlays or scrims) -->
+        <video
+            id="topic-intro-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            class="pointer-events-none absolute inset-0 w-full h-full object-cover rounded-[inherit]"
+        ></video>
+        <button
+            id="topic-video-toggle"
+            type="button"
+            aria-label="Tạm dừng hoặc phát video"
+            class="absolute top-3 right-3 z-[6] inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/90 text-[10px] transition hover:bg-black/75"
+        >
+            ❚❚
+        </button>
+    </div>
 </div>
 
 <script>
@@ -132,7 +164,38 @@
     import Lenis from "lenis";
     import * as THREE from "three";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-    import { Pane } from "tweakpane";
+
+    const isDebugPaneEnabled =
+        import.meta.env.DEV ||
+        new URLSearchParams(window.location.search).has("debug");
+
+    type HardwareTier = "HIGH" | "LOW";
+    function detectInitialHardwareTier(): HardwareTier {
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+            return "LOW";
+        }
+        const cores = navigator.hardwareConcurrency || 4;
+        const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+        if (cores <= 4 || (typeof mem === "number" && mem <= 4)) {
+            return "LOW";
+        }
+        try {
+            const probe = document.createElement("canvas");
+            const gl = probe.getContext("webgl2") || probe.getContext("webgl");
+            const dbg = gl?.getExtension("WEBGL_debug_renderer_info");
+            if (gl && dbg) {
+                const rendererStr = String(
+                    gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "",
+                ).toLowerCase();
+                if (/swiftshader|llvmpipe|software|intel\(r\) hd|intel\(r\) uhd 6/.test(rendererStr)) {
+                    return "LOW";
+                }
+            }
+        } catch {
+            // keep default
+        }
+        return "HIGH";
+    }
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -188,7 +251,11 @@
         hudLeft?: DomainHudItem[];
         hudRight?: DomainHudItem[];
         modules?: DomainModule[];
+        videoUrl?: string;
+        posterUrl?: string;
     }
+
+    const DEFAULT_TOPIC_VIDEO_URL = "/assets/videos/topic-intro.mp4";
 
     const LEGACY_ADOLSOFT_DOMAINS: DomainItem[] = [
         {
@@ -2287,11 +2354,18 @@
             ctx.stroke();
         }
 
-        // 4. Hairline Corner Registration Accents
+        // 4. Subtle dark legibility scrim + minimal CAD corner ticks (rgba(255,255,255,0.35))
+        const scrim = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        scrim.addColorStop(0.0, "rgba(9, 13, 22, 0.55)");
+        scrim.addColorStop(0.5, "rgba(9, 13, 22, 0.25)");
+        scrim.addColorStop(1.0, "rgba(9, 13, 22, 0.75)");
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
         const m = 64;
-        const len = 20;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.50)";
-        ctx.lineWidth = 1.4;
+        const len = 26;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(m, m + len);
         ctx.lineTo(m, m);
@@ -2357,32 +2431,10 @@
             ctx.fillText(domain.subtitle, 120, 465);
         }
 
-        ctx.shadowBlur = 0; // reset shadow for buttons & pills
+        ctx.shadowBlur = 0; // reset shadow
 
-        // Metric Pill (Frosted Glass Capsule)
-        ctx.fillStyle = "rgba(6, 11, 20, 0.88)";
-        ctx.strokeStyle = domain.accent;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(120, 1030, 740, 96, 48);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.font = '700 34px "JetBrains Mono", monospace';
-        const metricText = `⚡ ${domain.metric}`;
-        const metricMaxWidth = 640;
-        const metricWidth = ctx.measureText(metricText).width;
-        if (metricWidth > metricMaxWidth) {
-            const metricFontSize = 34 * (metricMaxWidth / metricWidth);
-            ctx.font = `700 ${metricFontSize}px "JetBrains Mono", monospace`;
-        }
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(metricText, 165, 1092);
-
-        // CTA Hint
-        ctx.font = '600 26px "JetBrains Mono", monospace';
-        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-        ctx.fillText(`CLICK PANEL TO INSPECT ARCHITECTURE ↗`, 1140, 1092);
+        // Metric pill & CTA hint are rendered cleanly by the HTML #topic-video-overlay
+        // to prevent duplicate/ghosted bottom lines underneath the video frame.
     }
 
     function createCurvedCardTexture(
@@ -2442,13 +2494,16 @@
         "alche-webgl-canvas",
     ) as HTMLCanvasElement;
     if (canvas) {
+        let hardwareTier: HardwareTier = detectInitialHardwareTier();
         const renderer = new THREE.WebGLRenderer({
             canvas,
-            antialias: true,
-            powerPreference: "high-performance",
+            antialias: hardwareTier === "HIGH",
+            powerPreference: hardwareTier === "HIGH" ? "high-performance" : "low-power",
         });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+        renderer.setPixelRatio(
+            hardwareTier === "LOW" ? 1.0 : Math.min(window.devicePixelRatio, 1.5),
+        );
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
 
@@ -2550,9 +2605,9 @@
 
           // 2. Physical Aspect Ratio Alignment:
           // 64 columns x 12 rows creates perfect 1:1 square tiles in 3D world space (18 radius, 21.206 height)
-          vec2 majorGridCount = vec2(64.0, 12.0);
+          vec2 majorGridCount = vec2(128.0, 24.0);
           vec2 gridCell = fract(uv * majorGridCount);
-          float majorLine = step(0.965, gridCell.x) + step(0.965, gridCell.y);
+          float majorLine = step(0.98, gridCell.x) + step(0.98, gridCell.y);
 
           // Micro LED Halftone Dots: exactly 16 circular micro-dots per major square tile
           // totalDots is exactly 1024.0 x 192.0 (integers guarantee zero cylinder seam tearing!)
@@ -2597,7 +2652,7 @@
           // Checkerboard subtle tint variation across major tiles
           vec2 tileId = floor(uv * majorGridCount);
           float checker = mod(tileId.x + tileId.y, 2.0);
-          vec3 tileTint = mix(baseDark, dynamicHue * 0.45, checker * 0.65 + 0.35);
+          vec3 tileTint = mix(baseDark, dynamicHue * 0.35, checker * 0.28 + 0.14);
 
           // Chromatic vertical light pillars (amber, magenta, emerald from reference media_1793573208862.jpg)
           float pillar1 = exp(-pow((fract(uv.x + 0.14) - 0.5) * 8.0, 2.0)); // Amber
@@ -2615,7 +2670,7 @@
           patternColor += uActiveCardColor * floorMask * w4 * 0.55 * circleDot;
 
           // 6. Overlay Major Grid Lines & Optical Crosshairs (+)
-          patternColor = mix(patternColor, vec3(0.02), clamp(majorLine, 0.0, 1.0) * 0.75);
+          patternColor = mix(patternColor, vec3(0.02), clamp(majorLine, 0.0, 1.0) * 0.5);
           patternColor += vec3(0.55, 0.60, 0.75) * crosshair * 0.45;
 
           // 7. 4-Corner Spatial Radial & Vertical Vignette
@@ -2950,23 +3005,23 @@
 
         const mainLogoMaterial = new THREE.MeshPhysicalMaterial({
             map: colorTex, // Áp dụng sắc Tím Indigo + mảng băng tối hữu cơ
-            color: new THREE.Color("#ffffff"), // Giữ hệ số nhân màu trắng để truyền sáng tối đa
+            color: new THREE.Color(hardwareTier === "LOW" ? "#1e1b4b" : "#ffffff"), // Giữ hệ số nhân tối ở LOW tier để tránh bị trắng sữa
             emissive: new THREE.Color("#2e1a8a"), // Nền phát sáng Tím Indigo sâu để thân chữ A không bao giờ bị đen xỉn
             emissiveMap: colorTex,
-            emissiveIntensity: 0.48,
-            transmission: 1.0, // Truyền sáng 100% để chữ trắng phía sau xuyên rực rỡ qua thân chữ A
-            opacity: 1.0,
+            emissiveIntensity: hardwareTier === "LOW" ? 0.24 : 0.48,
+            transmission: hardwareTier === "LOW" ? 0.0 : 1.0, // LOW tier fallback skips expensive multi-pass transmission
+            opacity: hardwareTier === "LOW" ? 0.6 : 1.0,
             transparent: true,
             metalness: 0.0, // BẮT BUỘC = 0.0 (Không làm đục kính)
-            roughness: 0.02, // Bắt đầu siêu trong suốt lấp lánh như kim cương
+            roughness: hardwareTier === "LOW" ? 0.08 : 0.02, // Bắt đầu siêu trong suốt lấp lánh như kim cương
             ior: 1.46, // Bẻ cong nét chữ trắng phía sau thành vòng cung quanh lỗ tam giác
             thickness: 3.1, // Độ dày quang học lớn để đẩy mạnh khúc xạ
-            dispersion: 32.0, // Bùng nổ tán sắc cầu vồng cực đại lúc xuất phát
+            dispersion: hardwareTier === "LOW" ? 0.0 : 18.0, // Capped dispersion for smooth frame times
             attenuationColor: new THREE.Color("#4338ca"), // Nhuộm tia sáng đi qua thành màu Tím Indigo
             attenuationDistance: 1.65,
-            specularIntensity: 1.0,
+            specularIntensity: hardwareTier === "LOW" ? 0.75 : 1.0,
             specularColor: new THREE.Color("#a5b4fc"),
-            envMapIntensity: 2.2,
+            envMapIntensity: hardwareTier === "LOW" ? 0.9 : 2.2,
             clearcoat: 0.25, // Giữ thấp để mặt trước có chất nhám băng mờ, không bị bóng nhựa
             clearcoatRoughness: 0.22,
             normalMap: normalTex,
@@ -3016,15 +3071,18 @@
             domainPosZ: -0.16,
         };
 
-        let pane: Pane | null = null;
-        if (paneContainer) {
-            pane = new Pane({
+        let pane: { dispose: () => void } | null = null;
+        if (paneContainer && isDebugPaneEnabled) {
+            import("tweakpane").then(({ Pane }) => {
+            if (!isRunning && isStudioBoostPaused) return;
+            const instance = new Pane({
                 container: paneContainer,
                 title: "MainLogo Material",
                 expanded: false,
             });
+            pane = instance;
 
-            pane.addBinding(paneParams, "roughness", {
+            instance.addBinding(paneParams, "roughness", {
                 min: 0.0,
                 max: 0.5,
                 step: 0.01,
@@ -3032,7 +3090,7 @@
                 mainLogoMaterial.roughness = ev.value;
             });
 
-            pane.addBinding(paneParams, "noiseScale", {
+            instance.addBinding(paneParams, "noiseScale", {
                 min: 1.0,
                 max: 20.0,
                 step: 0.1,
@@ -3041,7 +3099,7 @@
                 mainLogoMaterial.normalScale.set(scale, scale);
             });
 
-            pane.addBinding(paneParams, "color").on("change", (ev) => {
+            instance.addBinding(paneParams, "color").on("change", (ev) => {
                 mainLogoMaterial.color.setRGB(
                     ev.value.r / 255,
                     ev.value.g / 255,
@@ -3049,7 +3107,7 @@
                 );
             });
 
-            const logoFolder = pane.addFolder({
+            const logoFolder = instance.addFolder({
                 title: "Logo Scale & Position",
                 expanded: true,
             });
@@ -3116,6 +3174,7 @@
                         );
                     }
                 });
+            });
         }
 
         // --------------------------------------------------------------------------
@@ -3170,40 +3229,20 @@
         // 2. Tính khoảng cách SDF
         float dist = sdRoundedBox(p, b, radius);
 
-        // 3. Khử răng cưa sub-pixel phần cứng bằng hàm vi sai vi phân fwidth()
+        // 3. Crisp anti-aliased viewport edge + single hairline stroke (rgba(255,255,255,0.16))
         float aa = fwidth(dist);
         float cardMask = 1.0 - smoothstep(-aa, aa, dist);
 
-        // Discard pixel bên ngoài vùng bo tròn để tránh rò rỉ độ mờ và tối ưu GPU
         if (cardMask <= 0.0005) {
           discard;
         }
 
-        // Lấy màu sắc từ texture gốc
         vec4 texColor = texture2D(uTexture, vUv);
 
-        // 4. Đường viền phát sáng vi mô (Border Rim) có độ dày đồng nhất 100% tại mọi cung cua
-        float borderWidth = 0.0075;
+        float borderWidth = 0.0022;
         float borderDist = abs(dist + borderWidth * 0.5) - borderWidth * 0.5;
         float borderMask = 1.0 - smoothstep(-aa, aa, borderDist);
-
-        // 5. Hiệu ứng viền bóng kính phản chiếu & dynamic scroll sheen
-        vec2 normP = normalize(p + vec2(0.0001));
-        float cornerSpecular = max(0.0, dot(-normP, normalize(vec2(-1.0, 1.2)))) * 0.65;
-
-        // Vệt lướt sáng óng ánh dọc viền khi cuộn trang
-        float angle = atan(p.y, p.x);
-        float scrollSweepPhase = angle * 1.5 + uScrollPos * 16.0 + uTime * 0.75;
-        float scrollGlint = pow(max(0.0, sin(scrollSweepPhase)), 12.0) * (0.50 + uScrollSpeed * 1.6);
-
-        // Kết hợp màu viền neon tinh khiết (Crystal Silver & Accent)
-        vec3 silverCrystal = vec3(0.96, 0.98, 1.0);
-        vec3 rimColor = mix(silverCrystal, uAccentColor, 0.35);
-        vec3 borderEffect = (cornerSpecular * silverCrystal) + (scrollGlint * rimColor * 1.4);
-        vec3 finalBorderColor = mix(rimColor, silverCrystal, cornerSpecular) + borderEffect;
-
-        // Blend đường viền vào màu thẻ
-        vec3 finalColor = mix(texColor.rgb, finalBorderColor, borderMask * 0.88);
+        vec3 finalColor = mix(texColor.rgb, vec3(1.0), borderMask * 0.16);
 
         // Interactive hover brightening
         finalColor += uHover * 0.08;
@@ -3489,107 +3528,169 @@
                     .join("");
             }
 
-            // Render 6 Vệ tinh cụm Chân đáy dạng THƯ MỤC KÍNH MỜ 3D CHỨA TÀI LIỆU
+            // Render 5 pill tabs inside the single-row bottom dock (duplicate MainLogo Material removed)
             if (bottomClusterHud) {
-                const materialTag = `
-          <div class="hidden 2xl:flex items-center gap-2.5 px-3.5 h-12 sm:h-13 md:h-14 lg:h-15 rounded-xl bg-[#1c1f26]/85 border border-white/10 font-mono text-[11px] text-white/60 shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-md self-end mb-0.5 select-none shrink-0 pointer-events-none">
-            <span class="tracking-wider">MainLogo Material</span>
-            <span class="text-white/40 font-bold">=</span>
-          </div>
-        `;
+                const materialTag = "";
 
                 const cardsHtml = d.bottom
                     .map((item) => {
                         if (item.isCta) {
                             return `
-              <button
+              <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
+        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
+        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
+        <button
                 type="button"
-                class="folder-3d-card folder-accent-white hud-interactive-tag w-22 sm:w-26 md:w-30 lg:w-34 xl:w-36 h-12 sm:h-13 md:h-14 lg:h-15 relative"
+                class="hud-interactive-tag inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-black transition-colors hover:bg-white/90"
                 data-hud-action="blueprint"
                 title="Khám phá chi tiết Blueprint"
               >
-                <!-- Trang tài liệu sau xòe nhẹ -->
-                <div class="folder-doc-paper-back"></div>
-                <!-- Trang tài liệu trước nhô lên miệng túi -->
-                <div class="folder-doc-paper">
-                  <div class="folder-doc-lines">
-                    <div class="folder-doc-line"></div>
-                    <div class="folder-doc-line"></div>
-                    <div class="folder-doc-line"></div>
-                  </div>
-                </div>
-                <!-- Tab tai thỏ hồ sơ -->
-                <div class="folder-tab-badge"></div>
-                <!-- Thân túi kính 3D màu trắng phong cách Blueprint với lỗ định vị kỹ thuật -->
-                <div class="folder-pocket-body !flex-row items-center justify-center gap-2 !px-3">
-                  <span class="w-2.5 h-2.5 rounded-full bg-black/90 shrink-0"></span>
-                  <div class="flex flex-col items-center leading-none">
-                    <span class="font-['Syne'] font-extrabold text-[11px] sm:text-[12px] text-black tracking-wider uppercase">BLUEPRINT</span>
-                    <span class="font-mono text-[9px] text-black/80 font-bold mt-0.5">↗</span>
-                  </div>
-                </div>
+                <span class="font-['Syne'] font-extrabold text-[11px] tracking-wider uppercase">BLUEPRINT</span>
+                <span class="font-mono text-[10px] font-bold text-black/70">↗</span>
               </button>
             `;
                         }
-                        const colorClass = item.moduleType
-                            ? moduleFolderClass[item.moduleType]
-                            : item.type === "red"
-                              ? "folder-accent-red"
-                              : item.type === "blue"
-                                ? "folder-accent-blue"
-                                : "folder-accent-green";
-                        const tagColor =
-                            item.moduleType === "danger"
-                                ? "#ef233c"
-                                : item.moduleType === "warning"
-                                  ? "#f59e0b"
-                                  : item.moduleType === "success"
-                                    ? "#22c55e"
-                                    : item.moduleType === "info"
-                                      ? "#3b82f6"
-                                      : item.type === "red"
-                                        ? "#ef233c"
-                                        : item.type === "blue"
-                                          ? "#0070f3"
-                                          : "#22c55e";
-
                         return `
-            <button
+            <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
+        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
+        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
+        <button
               type="button"
-              class="folder-3d-card ${colorClass} hud-interactive-tag w-20 sm:w-24 md:w-28 lg:w-32 xl:w-36 h-12 sm:h-13 md:h-14 lg:h-15 relative"
+              class="hud-interactive-tag inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-2 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
               data-hud-action="blueprint"
               title="${item.desc || item.title}"
             >
-              <!-- Trang tài liệu sau xòe nhẹ -->
-              <div class="folder-doc-paper-back"></div>
-              <!-- Trang tài liệu trước nhô lên miệng túi có dòng kẻ kỹ thuật -->
-              <div class="folder-doc-paper">
-                <div class="folder-doc-lines">
-                  <div class="folder-doc-line"></div>
-                  <div class="folder-doc-line"></div>
-                  <div class="folder-doc-line"></div>
-                </div>
-              </div>
-              <!-- Tab tai thỏ hồ sơ -->
-              <div class="folder-tab-badge"></div>
-              <!-- Thân túi kính mờ 3D -->
-              <div class="folder-pocket-body">
-                <span class="font-mono text-[7.5px] sm:text-[8px] tracking-widest uppercase font-bold truncate max-w-full" style="color: ${tagColor}">${item.tag}</span>
-                <span class="font-['Syne'] font-extrabold text-[10px] sm:text-[11px] ${item.moduleType === "success" || (!item.moduleType && item.type === "green") ? "text-[#22c55e]" : "text-white"} tracking-wide truncate max-w-full mt-0.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">${item.title}</span>
-              </div>
+              <span class="font-['Syne'] font-bold text-[11px] tracking-wide uppercase">${item.title}</span>
             </button>
           `;
                     })
                     .join("");
 
-                bottomClusterHud.innerHTML = materialTag + cardsHtml;
+                const tacoDockBtn = `
+            <span class="mx-1 h-4 w-px shrink-0 bg-white/15" aria-hidden="true"></span>
+            <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
+        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
+        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
+        <button
+              type="button"
+              class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-mono font-bold tracking-wider text-white/85 uppercase transition-colors hover:bg-white/10 hover:text-white"
+              onclick="const btn = document.getElementById('signpost-menu-toggle') || document.querySelector('#signpost-menu-totem button'); if (btn) btn.click();"
+              title="Mở TACO MENU"
+            >
+              TACO MENU
+            </button>
+          `;
+
+                bottomClusterHud.innerHTML = materialTag + cardsHtml + tacoDockBtn;
             }
         }
 
         let isSatellitesVisible = false;
         let neighborCardsFadeFactor = 1.0; // 1.0: hiển thị bình thường khi lướt, 0.0: ẩn mờ thẻ 2 bên khi thẻ vào giữa
 
+        // --------------------------------------------------------------------------
+        // TOPIC INTRO VIDEO OVERLAY SYNC & LIFECYCLE
+        // --------------------------------------------------------------------------
+        const topicVideoOverlay = document.getElementById("topic-video-overlay");
+        const topicVideoFrame = document.getElementById("topic-video-frame");
+        const topicIntroVideo = document.getElementById("topic-intro-video") as HTMLVideoElement | null;
+        const topicVideoToggle = document.getElementById("topic-video-toggle");
+        let topicVideoUserPaused = false;
+        let activeVideoDomainIdx = -1;
+
+        function syncTopicVideo(domainIdx: number, visible: boolean) {
+            if (!topicVideoOverlay || !topicIntroVideo) return;
+            if (!visible || domainIdx < 0 || domainIdx >= ADOLSOFT_DOMAINS.length || isStudioBoostPaused || document.hidden) {
+                topicVideoOverlay.classList.add("opacity-0");
+                topicVideoFrame?.classList.add("scale-95", "translate-y-2");
+                topicVideoOverlay.classList.add("hidden");
+                topicVideoOverlay.setAttribute("aria-hidden", "true");
+                cardMeshes.forEach((m) => { m.visible = true; });
+                if (!topicIntroVideo.paused) topicIntroVideo.pause();
+                return;
+            }
+            const domain = ADOLSOFT_DOMAINS[domainIdx];
+            const eyebrowEl = document.getElementById("topic-video-eyebrow");
+            const subtitleEl = document.getElementById("topic-video-subtitle");
+            const metricEl = document.getElementById("topic-video-metric");
+            if (eyebrowEl) {
+                eyebrowEl.textContent = `■ ${domain.index} // ${domain.label || domain.category}`;
+                eyebrowEl.style.color = domain.accent || "#a5b4fc";
+            }
+            if (subtitleEl) subtitleEl.textContent = domain.subtitle || domain.title;
+            if (metricEl) metricEl.textContent = `⚡ ${domain.metric}`;
+            const srcUrl = domain.videoUrl || DEFAULT_TOPIC_VIDEO_URL;
+            if (activeVideoDomainIdx !== domainIdx || topicIntroVideo.getAttribute("src") !== srcUrl) {
+                activeVideoDomainIdx = domainIdx;
+                if (domain.posterUrl) topicIntroVideo.setAttribute("poster", domain.posterUrl);
+                topicIntroVideo.setAttribute("src", srcUrl);
+                topicIntroVideo.load();
+            }
+            topicVideoOverlay.classList.remove("hidden");
+            topicVideoOverlay.setAttribute("aria-hidden", "false");
+            requestAnimationFrame(() => {
+                topicVideoOverlay.classList.remove("opacity-0");
+                topicVideoFrame?.classList.remove("scale-95", "translate-y-2");
+            });
+            // Hide underlying 3D card mesh so there is no dark overhang behind the HTML viewport frame
+            cardMeshes.forEach((m) => { m.visible = false; });
+            const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+            const allowAutoplay = !prefersReduced && !topicVideoUserPaused;
+            if (allowAutoplay && topicIntroVideo.paused) {
+                topicIntroVideo.play().catch(() => {});
+                if (topicVideoToggle) topicVideoToggle.textContent = "❚❚";
+            } else if (!allowAutoplay) {
+                topicIntroVideo.pause();
+                if (topicVideoToggle) topicVideoToggle.textContent = "▶";
+            }
+        }
+
+        topicVideoToggle?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!topicIntroVideo) return;
+            if (topicIntroVideo.paused) {
+                topicVideoUserPaused = false;
+                topicIntroVideo.play().catch(() => {});
+                topicVideoToggle.textContent = "❚❚";
+            } else {
+                topicVideoUserPaused = true;
+                topicIntroVideo.pause();
+                topicVideoToggle.textContent = "▶";
+            }
+        });
+
+        topicVideoFrame?.addEventListener("click", () => {
+            const idx = activeVideoDomainIdx >= 0 ? activeVideoDomainIdx : 0;
+            const d = ADOLSOFT_DOMAINS[idx];
+            if (d) {
+                window.dispatchEvent(new CustomEvent("open-video-stage", {
+                    detail: {
+                        title: `${d.index} // ${d.title}`,
+                        videoUrl: d.videoUrl || DEFAULT_TOPIC_VIDEO_URL,
+                        layout: "cinema",
+                    },
+                }));
+            }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && topicIntroVideo && !topicIntroVideo.paused) {
+                topicIntroVideo.pause();
+            }
+        });
+
+        window.addEventListener("app:background-pause", () => {
+            syncTopicVideo(-1, false);
+        });
+
         function showSatellitesForDomain(newIndex: number) {
+            syncTopicVideo(newIndex, true);
             if (scrollState.progress < 0.16) return;
             isSatellitesVisible = true;
 
@@ -3642,6 +3743,7 @@
         }
 
         function hideSatellites(immediate = false) {
+            syncTopicVideo(-1, false);
             isSatellitesVisible = false;
             if (immediate) {
                 gsap.set(
@@ -4572,9 +4674,41 @@
                 0.001,
         };
 
+        let rafId: number | null = null;
+        let fpsFrames = 0;
+        let fpsStart = performance.now();
+        let fpsWatchdogDone = hardwareTier === "LOW";
+
+        function applyLowTierFallback() {
+            if (hardwareTier === "LOW") return;
+            hardwareTier = "LOW";
+            renderer.setPixelRatio(1.0);
+            mainLogoMaterial.color.set("#1e1b4b");
+            mainLogoMaterial.transmission = 0.0;
+            mainLogoMaterial.dispersion = 0.0;
+            mainLogoMaterial.opacity = 0.6;
+            mainLogoMaterial.emissiveIntensity = 0.24;
+            mainLogoMaterial.envMapIntensity = 0.9;
+            mainLogoMaterial.roughness = 0.08;
+            mainLogoMaterial.specularIntensity = 0.75;
+            mainLogoMaterial.needsUpdate = true;
+        }
+
         function animate() {
-            if (!isRunning) return;
-            requestAnimationFrame(animate);
+            if (!isRunning || document.hidden) {
+                rafId = null;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
+            if (!fpsWatchdogDone) {
+                fpsFrames++;
+                const nowMs = performance.now();
+                if (nowMs - fpsStart >= 3000) {
+                    const avgFps = (fpsFrames * 1000) / (nowMs - fpsStart);
+                    fpsWatchdogDone = true;
+                    if (avgFps < 28) applyLowTierFallback();
+                }
+            }
             const elapsed = clock.getElapsedTime();
 
             // 1. Camera Parallax
@@ -4932,7 +5066,9 @@
             camera.aspect = winWidth / winHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(winWidth, winHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+            renderer.setPixelRatio(
+                hardwareTier === "LOW" ? 1.0 : Math.min(window.devicePixelRatio, 1.5),
+            );
             shockwaveMat.uniforms.uAspect.value = winWidth / winHeight;
             ScrollTrigger.refresh();
         };
@@ -4941,9 +5077,20 @@
         const onVisibilityChange = () => {
             if (document.hidden) {
                 hiddenAt ??= performance.now();
-            } else if (hiddenAt !== null) {
-                hiddenDuration += performance.now() - hiddenAt;
-                hiddenAt = null;
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                try { lenis.stop(); } catch (_) {}
+            } else {
+                if (hiddenAt !== null) {
+                    hiddenDuration += performance.now() - hiddenAt;
+                    hiddenAt = null;
+                }
+                if (!isStudioBoostPaused && isRunning) {
+                    try { lenis.start(); } catch (_) {}
+                    if (rafId === null) rafId = requestAnimationFrame(animate);
+                }
             }
         };
         document.addEventListener("visibilitychange", onVisibilityChange);
@@ -4954,6 +5101,10 @@
             if (isStudioBoostPaused) return;
             isStudioBoostPaused = true;
             isRunning = false;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
             try { lenis.stop(); } catch (_) {}
             hiddenAt ??= performance.now();
         };
@@ -4966,13 +5117,19 @@
                 hiddenDuration += performance.now() - hiddenAt;
                 hiddenAt = null;
             }
-            requestAnimationFrame(animate);
+            if (!document.hidden && rafId === null) {
+                rafId = requestAnimationFrame(animate);
+            }
         };
         window.addEventListener("app:background-pause", onBackgroundPause);
         window.addEventListener("app:background-resume", onBackgroundResume);
 
         document.addEventListener("astro:before-swap", () => {
             isRunning = false;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
             window.removeEventListener("app:background-pause", onBackgroundPause);
             window.removeEventListener("app:background-resume", onBackgroundResume);
             window.removeEventListener("resize", onResize);
@@ -4981,6 +5138,8 @@
                 onVisibilityChange,
             );
             lenis.destroy();
+            envMap.dispose();
+            roomEnv.dispose();
             renderer.dispose();
             mainLogoGeo.dispose();
             mainLogoMaterial.dispose();

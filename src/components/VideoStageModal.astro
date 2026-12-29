@@ -1,0 +1,212 @@
+---
+// src/components/VideoStageModal.astro
+// Click-to-Play Video Stage supporting 4 switchable layouts: cinema | split | expand | chapters
+// Single <video> instance, zero text overlaid on video frame, strict lifecycle pause/reset.
+---
+
+<div
+    id="video-stage-modal"
+    data-video-layout="cinema"
+    class="fixed inset-0 z-[140] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 sm:p-8 bg-[#04060c]/88"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Video Stage"
+    aria-hidden="true"
+>
+    <div id="video-stage-shell" class="relative w-full max-w-5xl flex flex-col gap-3">
+        <!-- Layout Switcher + Close Bar (external, never over video) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+            <div class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#090d14] p-1">
+                <button type="button" data-set-layout="cinema" class="vs-layout-btn rounded-full px-3 py-1 bg-white text-black font-bold">CINEMA</button>
+                <button type="button" data-set-layout="split" class="vs-layout-btn rounded-full px-3 py-1 text-white/70 hover:text-white">SPLIT</button>
+                <button type="button" data-set-layout="expand" class="vs-layout-btn rounded-full px-3 py-1 text-white/70 hover:text-white">EXPAND</button>
+                <button type="button" data-set-layout="chapters" class="vs-layout-btn rounded-full px-3 py-1 text-white/70 hover:text-white">CHAPTERS</button>
+            </div>
+            <button
+                id="vs-close-btn"
+                type="button"
+                class="rounded-full border border-white/15 bg-[#090d14] px-3.5 py-1.5 text-white/85 hover:bg-white/10"
+            >
+                ESC ✕
+            </button>
+        </div>
+
+        <!-- Main Body (Adapts cleanly by data-video-layout) -->
+        <div id="vs-body" class="grid gap-3 w-full">
+            <!-- Single Video Instance (Zero overlaid text) -->
+            <div id="vs-video-wrap" class="relative w-full aspect-video rounded-[18px] border border-white/[0.14] overflow-hidden bg-[#090d16] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <video
+                    id="vs-player"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    class="w-full h-full object-cover"
+                ></video>
+            </div>
+
+            <!-- Split Layout Sibling Clip Rail (30%, no per-item backdrop-filter) -->
+            <aside id="vs-split-rail" class="hidden flex-col gap-2 rounded-[18px] border border-white/10 bg-[#0c111b] p-3">
+                <p class="font-mono text-[10px] tracking-widest uppercase text-white/50 px-1">Sibling Clips</p>
+                <button type="button" data-clip-time="0" class="vs-clip-btn text-left rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs text-white/90 hover:bg-white/10">01 · Overview</button>
+                <button type="button" data-clip-time="12" class="vs-clip-btn text-left rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs text-white/75 hover:bg-white/10">02 · Workflow</button>
+                <button type="button" data-clip-time="26" class="vs-clip-btn text-left rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs text-white/75 hover:bg-white/10">03 · Architecture</button>
+                <button type="button" data-clip-time="40" class="vs-clip-btn text-left rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs text-white/75 hover:bg-white/10">04 · Summary</button>
+            </aside>
+        </div>
+
+        <!-- Chapters Strip (shown only in chapters layout) -->
+        <div id="vs-chapters-strip" class="hidden flex-nowrap items-center gap-2 overflow-x-auto rounded-full border border-white/10 bg-[#0c111b] p-1.5 font-mono text-[11px]">
+            <button type="button" data-clip-time="0" class="vs-clip-btn shrink-0 rounded-full bg-white text-black px-3 py-1 font-bold">00:00 Intro</button>
+            <button type="button" data-clip-time="12" class="vs-clip-btn shrink-0 rounded-full px-3 py-1 text-white/75 hover:bg-white/10">00:12 Tiling</button>
+            <button type="button" data-clip-time="26" class="vs-clip-btn shrink-0 rounded-full px-3 py-1 text-white/75 hover:bg-white/10">00:26 Control</button>
+            <button type="button" data-clip-time="40" class="vs-clip-btn shrink-0 rounded-full px-3 py-1 text-white/75 hover:bg-white/10">00:40 Finish</button>
+        </div>
+
+        <!-- Minimal External Control Bar below Video -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-full border border-white/10 bg-[#090d14] px-4 py-2 text-xs">
+            <span id="vs-title" class="font-semibold text-white/95 truncate max-w-[55vw]">ADOLSOFT // VIDEO STAGE</span>
+            <div class="flex items-center gap-2 font-mono text-[11px]">
+                <button id="vs-mute-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-white/85 hover:bg-white/10">UNMUTE</button>
+                <button id="vs-play-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-white/85 hover:bg-white/10">PAUSE</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById("video-stage-modal");
+    const body = document.getElementById("vs-body");
+    const splitRail = document.getElementById("vs-split-rail");
+    const chaptersStrip = document.getElementById("vs-chapters-strip");
+    const player = document.getElementById("vs-player") as HTMLVideoElement | null;
+    const titleEl = document.getElementById("vs-title");
+    const muteBtn = document.getElementById("vs-mute-btn");
+    const playBtn = document.getElementById("vs-play-btn");
+    const closeBtn = document.getElementById("vs-close-btn");
+
+    const DEFAULT_SRC = "/assets/videos/topic-intro.mp4";
+    const prefersReduced = () =>
+        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+
+    function applyLayout(layout: string) {
+        if (!modal || !body || !splitRail || !chaptersStrip) return;
+        modal.setAttribute("data-video-layout", layout);
+
+        // Update active button state
+        modal.querySelectorAll(".vs-layout-btn").forEach((btn) => {
+            const isActive = btn.getAttribute("data-set-layout") === layout;
+            btn.className = isActive
+                ? "vs-layout-btn rounded-full px-3 py-1 bg-white text-black font-bold"
+                : "vs-layout-btn rounded-full px-3 py-1 text-white/70 hover:text-white";
+        });
+
+        if (layout === "split") {
+            body.className = "grid gap-3 w-full md:grid-cols-[7fr_3fr]";
+            splitRail.classList.remove("hidden");
+            splitRail.classList.add("flex");
+            chaptersStrip.classList.add("hidden");
+            chaptersStrip.classList.remove("flex");
+        } else if (layout === "chapters") {
+            body.className = "grid gap-3 w-full";
+            splitRail.classList.add("hidden");
+            splitRail.classList.remove("flex");
+            chaptersStrip.classList.remove("hidden");
+            chaptersStrip.classList.add("flex");
+        } else {
+            body.className = "grid gap-3 w-full";
+            splitRail.classList.add("hidden");
+            splitRail.classList.remove("flex");
+            chaptersStrip.classList.add("hidden");
+            chaptersStrip.classList.remove("flex");
+        }
+    }
+
+    function openVideoStage(detail?: { title?: string; videoUrl?: string; layout?: string }) {
+        if (!modal || !player) return;
+        const src = detail?.videoUrl || DEFAULT_SRC;
+        if (player.getAttribute("src") !== src) {
+            player.setAttribute("src", src);
+            player.load();
+        }
+        if (titleEl) titleEl.textContent = detail?.title || "ADOLSOFT // VIDEO STAGE";
+        applyLayout(detail?.layout || "cinema");
+        modal.classList.remove("hidden");
+        modal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => modal.classList.remove("opacity-0"));
+        if (!prefersReduced()) {
+            player.play().catch(() => {});
+            if (playBtn) playBtn.textContent = "PAUSE";
+        } else {
+            player.pause();
+            if (playBtn) playBtn.textContent = "PLAY";
+        }
+    }
+
+    function closeVideoStage() {
+        if (!modal || !player) return;
+        modal.classList.add("opacity-0");
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+        player.pause();
+        player.currentTime = 0;
+    }
+
+    window.addEventListener("open-video-stage", (e: Event) => {
+        openVideoStage((e as CustomEvent).detail);
+    });
+
+    closeBtn?.addEventListener("click", closeVideoStage);
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeVideoStage();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+            closeVideoStage();
+        }
+    });
+
+    modal?.querySelectorAll(".vs-layout-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            applyLayout(btn.getAttribute("data-set-layout") || "cinema");
+        });
+    });
+
+    modal?.querySelectorAll(".vs-clip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (!player) return;
+            const sec = Number(btn.getAttribute("data-clip-time") || "0");
+            player.currentTime = sec;
+            player.play().catch(() => {});
+            if (playBtn) playBtn.textContent = "PAUSE";
+        });
+    });
+
+    muteBtn?.addEventListener("click", () => {
+        if (!player) return;
+        player.muted = !player.muted;
+        muteBtn.textContent = player.muted ? "UNMUTE" : "MUTE";
+    });
+
+    playBtn?.addEventListener("click", () => {
+        if (!player) return;
+        if (player.paused) {
+            player.play().catch(() => {});
+            playBtn.textContent = "PAUSE";
+        } else {
+            player.pause();
+            playBtn.textContent = "PLAY";
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && player && !player.paused) {
+            player.pause();
+            if (playBtn) playBtn.textContent = "PLAY";
+        }
+    });
+
+    window.addEventListener("app:background-pause", closeVideoStage);
+</script>
+

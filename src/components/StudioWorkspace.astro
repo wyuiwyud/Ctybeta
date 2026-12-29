@@ -542,12 +542,29 @@
                 <div class="map-overview-banner" id="map-overview-banner">
                     <div class="map-banner-title">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <rect x="3" y="3" width="7" height="7"/>
-                            <rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/>
-                            <rect x="3" y="14" width="7" height="7"/>
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
                         </svg>
-                        <span id="map-banner-title-text">25 BẢNG LÀM VIỆC</span>
+                        <span id="map-banner-title-text">25 Bảng làm việc</span>
+                    </div>
+
+                    <!-- Search Input in Header -->
+                    <div class="map-search-wrap">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="map-search-icon">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <input
+                            type="text"
+                            id="map-search-input"
+                            class="map-search-input"
+                            placeholder="Tìm chủ đề..."
+                            autocomplete="off"
+                            title="Lọc nhanh danh sách bảng"
+                        />
+                        <button type="button" id="map-search-clear-btn" class="map-search-clear-btn" style="display:none;" title="Xóa tìm kiếm">✕</button>
                     </div>
 
                     <!-- Member Selector: populated from studio_members -->
@@ -558,6 +575,7 @@
                             <option value="" disabled selected>Đang tải thành viên...</option>
                         </select>
                     </div>
+
                     <button type="button" class="map-close-btn" id="map-close-btn" title="Đóng bản đồ (Esc)">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                             <path d="M18 6L6 18M6 6l12 12"/>
@@ -942,6 +960,9 @@
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #studio-auth.neo-overlay.has-custom-backdrop {
+        background: rgba(15, 23, 42, 0.35);
     }
     #studio-auth.neo-overlay.visible {
         display: flex;
@@ -1837,11 +1858,14 @@
         justify-content: center;
         padding: clamp(8px, 1.5vw, 20px);
         overflow-y: auto;
-        background: radial-gradient(circle at 50% 45%, #ede9f6 0%, #d8d2ea 60%, #c8c0df 100%);
-        backdrop-filter: blur(28px) saturate(140%);
+        background: linear-gradient(135deg, #dce6f2 0%, #c8d6e8 50%, #b8c9df 100%);
+        backdrop-filter: blur(28px) saturate(160%);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #studio-workspace.osom-overlay.has-custom-backdrop {
+        background: rgba(15, 23, 42, 0.25);
     }
     #studio-workspace.osom-overlay.visible {
         display: flex;
@@ -1855,15 +1879,12 @@
         width: 100%;
         max-width: min(1680px, 98vw);
         height: min(920px, 96vh);
-        background: #09090b;
-        border-radius: 44px;
-        padding: 16px;
+        background: transparent;
+        border-radius: 36px;
+        padding: 0;
         display: grid;
         grid-template-columns: minmax(280px, 340px) 1fr minmax(280px, 340px);
         gap: 16px;
-        box-shadow:
-            0 40px 100px -20px rgba(25, 20, 45, 0.45),
-            0 0 0 1px rgba(255, 255, 255, 0.08);
         box-sizing: border-box;
         overflow: hidden;
     }
@@ -1882,11 +1903,12 @@
     .osom-action-btn {
         height: 38px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.12);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        color: #ffffff;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        color: #1e293b;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.8);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1900,7 +1922,7 @@
         padding: 0;
     }
     .osom-close-btn:hover {
-        background: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.85);
         transform: scale(1.06);
     }
 
@@ -1910,31 +1932,38 @@
         font-size: 11.5px;
         font-weight: 700;
         letter-spacing: 0.5px;
-        background: rgba(239, 68, 68, 0.16);
-        border-color: rgba(239, 68, 68, 0.38);
-        color: #fca5a5;
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.25);
+        color: #ef4444;
     }
     .osom-logout-btn:hover {
         background: #ef4444;
         color: #ffffff;
         border-color: #ef4444;
         transform: scale(1.05);
-        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
     }
 
     .osom-card {
-        border-radius: 34px;
+        border-radius: 28px;
         box-sizing: border-box;
         position: relative;
         overflow: hidden;
+        background: rgba(255, 255, 255, 0.52);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
     }
 
     /* LEFT CARD */
     .osom-card-left {
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.52);
         padding: 28px 24px 26px;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
+    }
         justify-content: space-between;
     }
     .osom-brand {
@@ -2103,7 +2132,11 @@
 
     /* CENTER CARD */
     .osom-card-center {
-        background: #000000;
+        background: rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
         position: relative;
         padding: 12px 20px 20px;
         display: flex;
@@ -2466,9 +2499,11 @@
         position: absolute;
         inset: 0;
         z-index: 60; /* Higher than top controls to avoid collisions */
-        background: rgba(10, 12, 18, 0.96);
-        backdrop-filter: blur(28px);
-        -webkit-backdrop-filter: blur(28px);
+        background: rgba(235, 241, 248, 0.92);
+        backdrop-filter: blur(32px) saturate(160%);
+        -webkit-backdrop-filter: blur(32px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
         display: flex;
         flex-direction: column;
         padding: 12px 14px 14px;
@@ -2478,13 +2513,30 @@
         transform: scale(0.98);
         transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
                     transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        border-radius: 34px;
+        border-radius: 28px;
         overflow: hidden; /* Không scroll */
     }
     .canvas-map-overview.is-open {
         opacity: 1;
         pointer-events: auto;
         transform: scale(1);
+    }
+
+    /* Isolate & blur underlying Canvas & AI nodes when 25 map overview is active */
+    .osom-card-center.is-map-view #interactive-canvas,
+    .osom-card-center.is-map-view .interactive-canvas {
+        filter: blur(16px) brightness(0.6) !important;
+        opacity: 0.25 !important;
+        pointer-events: none !important;
+        transition: all 0.25s ease !important;
+    }
+
+    .osom-card-center.is-map-view #ai-elements-layer,
+    .osom-card-center.is-map-view .ai-elements-layer {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+        transition: opacity 0.2s ease, visibility 0.2s ease !important;
     }
 
     /* Hide canvas toolbar & mode toggle while 25 map overview is active */
@@ -2503,12 +2555,10 @@
         justify-content: space-between;
         padding: 0 16px;
         margin-bottom: 8px;
-        background: rgba(15, 23, 42, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.92);
         border-radius: 9999px;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
         gap: 12px;
         position: relative;
         z-index: 20;
@@ -2517,15 +2567,15 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        color: #ffffff;
-        font-size: 11.5px;
+        color: #1e293b;
+        font-size: 12px;
         font-weight: 700;
-        letter-spacing: 0.8px;
+        letter-spacing: 0.5px;
         white-space: nowrap;
         flex-shrink: 0;
     }
     .map-banner-title svg {
-        color: #38bdf8;
+        color: #0284c7;
     }
 
     /* MEMBER SELECTOR PILL (COMPACT, ROUNDED, NEVER OVERFLOWS) */
@@ -2533,10 +2583,10 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.5);
         padding: 4px 12px;
         border-radius: 9999px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.7);
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -2546,13 +2596,13 @@
     }
     .picker-label {
         font-size: 11px;
-        color: #94a3b8;
+        color: #64748b;
         font-weight: 600;
         white-space: nowrap;
     }
     .admin-member-select {
         background: transparent;
-        color: #38bdf8;
+        color: #0284c7;
         border: none;
         font-size: 11px;
         font-weight: 700;
@@ -2562,8 +2612,8 @@
         white-space: nowrap;
     }
     .admin-member-select option {
-        background: #0f172a;
-        color: #ffffff;
+        background: #f8fafc;
+        color: #0f172a;
         font-weight: 600;
         padding: 6px 10px;
     }
@@ -2579,9 +2629,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 6px 14px;
-        background: rgba(15, 23, 42, 0.94);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        background: rgba(15, 23, 42, 0.96);
         border: 1.5px solid rgba(245, 158, 11, 0.5);
         border-radius: 9999px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(245, 158, 11, 0.25);
@@ -2674,22 +2722,23 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 4px 10px;
+        padding: 5px 12px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: #e2e8f0;
-        font-size: 10.5px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: #475569;
+        font-size: 11px;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         white-space: nowrap;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .map-close-btn:hover {
         background: #ef4444;
         color: #ffffff;
         border-color: #ef4444;
-        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
     }
 
     /* 5x5 GRID - FITS 100% HEIGHT WITHOUT ANY SCROLLBAR */
@@ -2700,10 +2749,10 @@
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         grid-template-rows: repeat(5, minmax(0, 1fr));
-        gap: 6px;
+        gap: 12px;
         box-sizing: border-box;
         overflow: hidden; /* Không cần lướt kéo lên xuống */
-        padding: 0;
+        padding: 4px;
     }
 
     /* BOARD CARD: CLEAN BORDER, NO CLUTTERING TEXT */
@@ -2992,7 +3041,11 @@
 
     /* RIGHT CARD (AI AGENT COMMAND CENTER) */
     .osom-card-right.ai-command-card {
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.52);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
         padding: 20px 18px 18px;
         display: flex;
         flex-direction: column;
@@ -3007,10 +3060,11 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.7);
         border-radius: 20px;
         padding: 12px 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
     .ai-agent-header {
         display: flex;
@@ -3107,8 +3161,8 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.9);
         border-radius: 9999px;
         padding: 2px 8px;
         width: fit-content;
@@ -3130,8 +3184,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-radius: 12px;
         padding: 6px 10px;
         cursor: pointer;
@@ -3139,7 +3193,7 @@
     }
     .ai-auto-draw-toggle:hover {
         border-color: #cbd5e1;
-        background: #f1f5f9;
+        background: rgba(255, 255, 255, 0.85);
     }
     .ai-toggle-info {
         display: flex;
@@ -3164,7 +3218,7 @@
         transition: background 0.25s ease;
     }
     .ai-mini-switch.is-active {
-        background: #09090b;
+        background: #0284c7;
         justify-content: flex-end;
     }
     .ai-switch-thumb {
@@ -3184,20 +3238,20 @@
         min-height: 0;
     }
     .ai-input-wrap {
-        background: #f8fafc;
-        border: 1.5px solid #000000;
-        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
         padding: 8px 10px;
         display: flex;
         flex-direction: column;
         gap: 6px;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        transition: all 0.2s ease;
     }
     .ai-input-wrap:focus-within {
-        border-color: #2563eb;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
-        background: #ffffff;
+        border-color: #38bdf8;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+        background: rgba(255, 255, 255, 0.85);
     }
     .ai-prompt-input {
         width: 100%;
@@ -3218,7 +3272,7 @@
         align-items: center;
         justify-content: space-between;
         padding-top: 4px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
     }
     .ai-input-shortcut {
         font: 600 9px 'IBM Plex Mono', monospace;
@@ -3228,23 +3282,26 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: #09090b;
+        background: #0284c7;
         color: #ffffff;
         border: none;
         border-radius: 9999px;
         padding: 5px 12px;
         font: 700 11px 'Space Grotesk', sans-serif;
         cursor: pointer;
-        transition: transform 0.18s, background 0.18s;
+        transition: transform 0.18s, background 0.18s, box-shadow 0.18s;
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
     }
     .ai-send-btn:hover {
-        background: #2563eb;
+        background: #0369a1;
         transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
     }
     .ai-send-btn:disabled {
         opacity: 0.5;
         cursor: not-allowed;
         background: #94a3b8;
+        box-shadow: none;
     }
 
     /* QUICK ACTIONS */
@@ -3254,9 +3311,9 @@
         gap: 6px;
     }
     .ai-quick-btn {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 12px;
         padding: 6px 8px;
         font: 600 10px 'Space Grotesk', sans-serif;
         color: #1e293b;
@@ -3265,12 +3322,14 @@
         gap: 5px;
         cursor: pointer;
         text-align: left;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         transition: all 0.18s ease;
     }
     .ai-quick-btn:hover {
-        border-color: #000000;
-        background: #f1f5f9;
+        border-color: #38bdf8;
+        background: rgba(255, 255, 255, 0.85);
         transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
     }
     .ai-quick-icon {
         font-size: 12px;
@@ -3278,9 +3337,13 @@
         flex-shrink: 0;
     }
 
-    /* 3. BOTTOM: TERMINAL LOG */
+    /* 3. BOTTOM: TERMINAL LOG (FROSTED GLASS CARD) */
     .ai-terminal-section {
-        background: #09090b;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.15);
         border-radius: 18px;
         padding: 10px 12px;
         display: flex;
@@ -3314,15 +3377,22 @@
     .ai-term-title {
         font: 700 9px 'IBM Plex Mono', monospace;
         letter-spacing: 0.8px;
-        color: #94a3b8;
+        color: #cbd5e1;
     }
     .ai-term-clear-btn {
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 4px;
-        color: #94a3b8;
+        color: #cbd5e1;
         font: 700 8.5px 'IBM Plex Mono', monospace;
         padding: 1px 4px;
+        cursor: pointer;
+    }
+    .ai-term-clear-btn:hover {
+        color: #ffffff;
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.2);
+    }
         cursor: pointer;
     }
     .ai-term-clear-btn:hover {
@@ -5334,115 +5404,348 @@
     }
 
     /* ========================================================
-       25 BOARDS TOPIC TITLE & AI SMART SUGGESTIONS (GLOBAL CSS)
+       25 BOARDS TOPIC TITLE & LIQUID GLASS SPECIFICATION
        ======================================================== */
-    .board-card-header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 3px 6px;
-        z-index: 3;
-        pointer-events: none;
-    }
-    .board-active-dot.has-strokes {
-        background: #38bdf8;
-        box-shadow: 0 0 6px #38bdf8;
-    }
-    .board-card-center {
-        position: absolute;
-        inset: 0;
-        z-index: 4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 6px;
-        box-sizing: border-box;
-        pointer-events: none;
-    }
-    .board-title-wrap {
-        pointer-events: auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        background: rgba(10, 15, 29, 0.84);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1.2px solid rgba(255, 255, 255, 0.22);
-        border-radius: 8px;
-        padding: 4px 8px;
-        max-width: 94%;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .board-title-wrap:hover,
-    .board-title-wrap:focus-within {
-        background: rgba(15, 23, 42, 0.96);
-        border-color: #38bdf8;
-        transform: scale(1.04);
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.42), inset 0 0 6px rgba(56, 189, 248, 0.2);
-    }
-    .board-title-input {
-        width: 100%;
-        min-width: 75px;
-        max-width: 140px;
-        background: transparent;
-        border: none;
-        outline: none;
-        font: 700 11px/1.3 'Space Grotesk', sans-serif;
-        color: #ffffff;
-        text-align: center;
-        padding: 1px 2px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        overflow: hidden;
-        letter-spacing: 0.2px;
-    }
-    .board-title-input::placeholder {
-        color: rgba(255, 255, 255, 0.45);
-        font-weight: 500;
-        font-size: 9.5px;
-        text-align: center;
-    }
-    .board-title-input:focus {
-        color: #38bdf8;
-    }
-    .board-ai-btn {
-        flex-shrink: 0;
-        background: rgba(56, 189, 248, 0.2);
-        border: 1px solid rgba(56, 189, 248, 0.45);
-        color: #38bdf8;
-        font-size: 10px;
-        font-weight: 700;
-        line-height: 1;
-        border-radius: 4px;
-        padding: 2.5px 5px;
-        cursor: pointer;
-        transition: all 0.15s ease;
-    }
-    .board-ai-btn:hover {
-        background: #38bdf8;
-        color: #0b1120;
-        transform: scale(1.15);
-        box-shadow: 0 0 10px #38bdf8;
+    /* OVERLAY GLASS & GRID OVERRIDES (FOR DYNAMIC INJECTION) */
+    .map-grid-25 {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 4px !important;
     }
 
-    /* AI SUGGESTIONS FLOATING DROPDOWN */
+    .map-board-card {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        box-sizing: border-box !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        cursor: pointer !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        padding: 12px 14px 10px !important;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        user-select: none !important;
+        backdrop-filter: blur(24px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+
+        /* Board Default: Crisp, high-contrast frosted glass (rgba(255, 255, 255, 0.72)) */
+        background: rgba(255, 255, 255, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05), inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+    }
+
+    /* Soft Gradient Glass Surfaces for Active Boards */
+    .map-board-card.has-content {
+        background: linear-gradient(135deg, rgba(224, 242, 254, 0.82) 0%, rgba(219, 234, 254, 0.75) 50%, rgba(255, 255, 255, 0.78) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 12px 30px rgba(14, 165, 233, 0.08), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95) !important;
+    }
+
+    .map-board-card.is-active-board {
+        background: linear-gradient(135deg, rgba(220, 252, 231, 0.85) 0%, rgba(240, 253, 244, 0.78) 50%, rgba(255, 255, 255, 0.82) 100%) !important;
+        border: 1.5px solid rgba(74, 222, 128, 0.85) !important;
+        box-shadow: 0 14px 34px rgba(34, 197, 94, 0.12), inset 0 1.5px 2px rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .map-board-card:hover {
+        transform: translateY(-3px) scale(1.02) !important;
+        background: rgba(255, 255, 255, 0.88) !important;
+        border-color: rgba(255, 255, 255, 0.98) !important;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1), inset 0 2px 2px rgba(255, 255, 255, 0.95) !important;
+        z-index: 10 !important;
+    }
+
+    /* CARD HEADER: TOP BAR */
+    .board-card-header {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        z-index: 5 !important;
+        pointer-events: none !important;
+    }
+
+    .board-header-left {
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    /* Minimal Index Number */
+    .board-mini-num {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        font-family: "Space Grotesk", sans-serif !important;
+        color: #64748b !important;
+        letter-spacing: 0.2px !important;
+    }
+
+    .map-board-card.is-active-board .board-mini-num {
+        color: #15803d !important;
+        font-weight: 700 !important;
+    }
+
+    /* Subtle Status Dot (6px glowing dot) + Hover Arrow */
+    .board-header-right {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .board-status-dot {
+        width: 6px !important;
+        height: 6px !important;
+        border-radius: 50% !important;
+        transition: all 0.2s ease !important;
+        box-sizing: border-box !important;
+    }
+
+    .board-status-dot.is-active {
+        background: #10b981 !important;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.8) !important;
+    }
+
+    .board-status-dot.has-content {
+        background: #0ea5e9 !important;
+        box-shadow: 0 0 8px rgba(14, 165, 233, 0.7) !important;
+    }
+
+    .board-status-dot.is-empty {
+        background: #cbd5e1 !important;
+        opacity: 0.7 !important;
+    }
+
+    /* Subtle open arrow icon in top right on hover */
+    .board-hover-arrow {
+        font-size: 11px !important;
+        line-height: 1 !important;
+        color: #0284c7 !important;
+        opacity: 0 !important;
+        transform: translate(-2px, 2px) !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .map-board-card:hover .board-hover-arrow {
+        opacity: 0.85 !important;
+        transform: translate(0, 0) !important;
+    }
+
+    /* CARD BODY / CENTER */
+    .board-card-body {
+        position: relative !important;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        z-index: 5 !important;
+        gap: 4px !important;
+        min-height: 0 !important;
+        padding: 4px 0 2px !important;
+    }
+
+    .board-title-line {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .board-title-input {
+        flex: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 6px !important;
+        outline: none !important;
+        font: 700 13.5px/1.25 'Space Grotesk', sans-serif !important;
+        color: #1e293b !important;
+        padding: 2px 20px 2px 2px !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .board-title-input:hover,
+    .board-title-input:focus {
+        background: rgba(255, 255, 255, 0.75) !important;
+        border-color: rgba(56, 189, 248, 0.5) !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .board-title-input::placeholder {
+        color: #94a3b8 !important;
+        font-weight: 500 !important;
+        font-size: 13px !important;
+    }
+
+    .board-ai-btn {
+        position: absolute !important;
+        right: 2px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        flex-shrink: 0 !important;
+        background: rgba(255, 255, 255, 0.75) !important;
+        border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        color: #0284c7 !important;
+        font-size: 9.5px !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        border-radius: 4px !important;
+        padding: 2.5px 4.5px !important;
+        cursor: pointer !important;
+        opacity: 0 !important;
+        transition: all 0.18s ease !important;
+        z-index: 2 !important;
+    }
+
+    .map-board-card:hover .board-ai-btn {
+        opacity: 1 !important;
+    }
+
+    .board-ai-btn:hover {
+        background: #0284c7 !important;
+        color: #ffffff !important;
+        transform: translateY(-50%) scale(1.1) !important;
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3) !important;
+    }
+
+    .board-note-input {
+        width: 100% !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 6px !important;
+        outline: none !important;
+        font: 400 11px/1.3 'Space Grotesk', sans-serif !important;
+        color: #64748b !important;
+        padding: 1px 2px !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .board-note-input:hover,
+    .board-note-input:focus {
+        background: rgba(255, 255, 255, 0.6) !important;
+        border-color: rgba(0, 0, 0, 0.08) !important;
+        color: #334155 !important;
+    }
+
+    .board-note-input::placeholder {
+        color: #cbd5e1 !important;
+        font-size: 11px !important;
+    }
+
+    /* CARD FOOTER: Clean & quiet spacing (pill button removed completely) */
+    .board-card-footer {
+        display: none !important;
+    }
+
+    /* MINI CANVAS THUMBNAIL IN BACKGROUND */
+    .board-card-canvas {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        opacity: 0.15 !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+    }
+
+    /* HEADER SEARCH BAR STYLING */
+    .map-search-wrap {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: rgba(255, 255, 255, 0.5) !important;
+        border: 1px solid rgba(255, 255, 255, 0.75) !important;
+        border-radius: 9999px !important;
+        padding: 4px 12px !important;
+        margin: 0 8px !important;
+        flex: 1 !important;
+        max-width: 260px !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+        transition: all 0.18s ease !important;
+    }
+
+    .map-search-wrap:focus-within {
+        background: rgba(255, 255, 255, 0.85) !important;
+        border-color: #38bdf8 !important;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    .map-search-icon {
+        color: #64748b !important;
+        flex-shrink: 0 !important;
+    }
+
+    .map-search-input {
+        flex: 1 !important;
+        min-width: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        font: 500 11.5px/1.2 'Space Grotesk', sans-serif !important;
+        color: #1e293b !important;
+        padding: 1px 0 !important;
+    }
+
+    .map-search-input::placeholder {
+        color: #94a3b8 !important;
+        font-size: 11px !important;
+    }
+
+    .map-search-clear-btn {
+        background: transparent !important;
+        border: none !important;
+        color: #94a3b8 !important;
+        font-size: 10px !important;
+        cursor: pointer !important;
+        padding: 0 2px !important;
+        line-height: 1 !important;
+    }
+
+    .map-search-clear-btn:hover {
+        color: #1e293b !important;
+    }
+
+    /* EMPTY SEARCH STATE */
+    .map-search-empty-state {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #64748b !important;
+        font-size: 12px !important;
+        gap: 6px !important;
+        padding: 40px !important;
+        text-align: center !important;
+    }
+
+    /* AI SUGGESTIONS FLOATING DROPDOWN (LIQUID GLASS) */
     .board-ai-dropdown {
         position: absolute;
         z-index: 1000;
         width: 250px;
-        background: rgba(15, 23, 42, 0.98);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border: 1.5px solid rgba(56, 189, 248, 0.5);
-        border-radius: 14px;
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(56, 189, 248, 0.25);
-        padding: 10px;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        padding: 12px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -5455,32 +5758,33 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 6px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
     .board-ai-dropdown-title {
-        font: 800 10px 'IBM Plex Mono', monospace;
-        color: #38bdf8;
+        font: 800 10.5px 'IBM Plex Mono', monospace;
+        color: #0284c7;
         letter-spacing: 0.5px;
         display: flex;
         align-items: center;
         gap: 5px;
     }
     .board-ai-refresh-btn {
-        background: transparent;
-        border: none;
-        color: #94a3b8;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: #64748b;
         font: 600 10px 'Space Grotesk', sans-serif;
         cursor: pointer;
-        padding: 2px 5px;
-        border-radius: 5px;
+        padding: 2px 7px;
+        border-radius: 6px;
         display: inline-flex;
         align-items: center;
         gap: 3px;
         transition: all 0.15s;
     }
     .board-ai-refresh-btn:hover {
-        color: #38bdf8;
-        background: rgba(56, 189, 248, 0.12);
+        color: #0284c7;
+        background: rgba(255, 255, 255, 0.95);
+        border-color: #38bdf8;
     }
     .board-ai-chips-list {
         display: flex;
@@ -5493,25 +5797,26 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 6px 9px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        color: #f1f5f9;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: #1e293b;
         font: 600 11.5px/1.3 'Space Grotesk', sans-serif;
         cursor: pointer;
         text-align: left;
         transition: all 0.15s ease;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .board-ai-chip:hover {
-        background: rgba(56, 189, 248, 0.2);
-        border-color: rgba(56, 189, 248, 0.6);
-        color: #38bdf8;
+        background: rgba(224, 242, 254, 0.75);
+        border-color: rgba(56, 189, 248, 0.7);
+        color: #0284c7;
         transform: translateX(3px);
     }
     .board-ai-chip-tag {
         font: 700 8.5px 'IBM Plex Mono', monospace;
-        color: #38bdf8;
+        color: #0284c7;
         opacity: 0.85;
     }
 
@@ -6816,9 +7121,14 @@
     let currentBoardId = 1;
     let boardsStrokes: { [boardId: number]: CanvasStroke[] } = {};
     let boardsTitles: Record<number, string> = {};
+    let boardsNotes: Record<number, string> = {};
 
     function getBoardsTitlesStorageKey(userId: string) {
         return `adolsoft_boards_titles_${userId || "guest"}`;
+    }
+
+    function getBoardsNotesStorageKey(userId: string) {
+        return `adolsoft_boards_notes_${userId || "guest"}`;
     }
 
     function saveBoardsTitles() {
@@ -6832,6 +7142,17 @@
         }
     }
 
+    function saveBoardsNotes() {
+        try {
+            localStorage.setItem(
+                getBoardsNotesStorageKey(activeCanvasUser),
+                JSON.stringify(boardsNotes)
+            );
+        } catch (e) {
+            console.warn("Could not save boards notes to localStorage:", e);
+        }
+    }
+
     function loadBoardsTitles() {
         try {
             const raw = localStorage.getItem(getBoardsTitlesStorageKey(activeCanvasUser));
@@ -6842,6 +7163,16 @@
             }
         } catch (e) {
             boardsTitles = {};
+        }
+        try {
+            const rawNotes = localStorage.getItem(getBoardsNotesStorageKey(activeCanvasUser));
+            if (rawNotes) {
+                boardsNotes = JSON.parse(rawNotes);
+            } else {
+                boardsNotes = {};
+            }
+        } catch (e) {
+            boardsNotes = {};
         }
     }
     let dirtyCanvasBoards = new Set<number>();
@@ -8480,6 +8811,8 @@
         overview.appendChild(dropdown);
     }
 
+    let mapSearchKeyword = "";
+
     function renderMapGrid() {
         if (!mapGridEl) return;
         closeActiveAiDropdown();
@@ -8519,9 +8852,18 @@
                 card.innerHTML = `
                     <div class="board-card-header">
                         <span class="board-mini-num">${String(b).padStart(2, "0")}</span>
-                        ${hasStrokes ? '<span class="board-active-dot" style="background:#22c55e; box-shadow:0 0 6px #22c55e;" title="Bảng có nét vẽ"></span>' : ''}
+                        <div class="board-header-right">
+                            <span class="board-status-dot ${hasStrokes ? 'has-content' : 'is-empty'}"></span>
+                            <span class="board-hover-arrow" title="Nhấp đúp hoặc bấm để mở">↗</span>
+                        </div>
                     </div>
                     <canvas class="board-card-canvas" width="160" height="100"></canvas>
+                    <div class="board-card-body">
+                        <div class="board-title-line">
+                            <span style="font-weight:700; color:#1e293b; font-size:13.5px;">Bảng #${String(b).padStart(2, "0")}</span>
+                        </div>
+                        <div style="font-size:11px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeText(otherMember.name)}</div>
+                    </div>
                 `;
 
                 const thumbCanvas = card.querySelector<HTMLCanvasElement>(".board-card-canvas");
@@ -8530,6 +8872,9 @@
                 }
 
                 card.addEventListener("click", () => {
+                    adminMonitorMemberBoard(selectedOtherMemberId, b);
+                });
+                card.addEventListener("dblclick", () => {
                     adminMonitorMemberBoard(selectedOtherMemberId, b);
                 });
                 card.addEventListener("keydown", (e) => {
@@ -8543,36 +8888,79 @@
             }
         } else {
             // PERSONAL 25 BOARDS (NORMAL / ADMIN OWN WORKSPACE)
-            for (let b = 1; b <= TOTAL_BOARDS; b++) {
-                const card = document.createElement("div");
-                card.className = `map-board-card ${b === currentBoardId && !isMonitoringMember ? "is-active-board" : ""}`;
-                card.setAttribute("role", "button");
-                card.setAttribute("tabindex", "0");
-                card.setAttribute("title", `Phóng to Bảng #${String(b).padStart(2, "0")}`);
+            const kw = mapSearchKeyword.trim().toLowerCase();
+            let matchedCount = 0;
 
+            for (let b = 1; b <= TOTAL_BOARDS; b++) {
                 const strokeList = boardsStrokes[b] || [];
                 const hasStrokes = strokeList.length > 0;
                 const bTitle = boardsTitles[b] || "";
+                const bNote = boardsNotes[b] || "";
+                const aiData = boardsAIElements[b] || { nodes: [] };
+                const nodeCount = (aiData.nodes && aiData.nodes.length) || 0;
+                const isWorking = b === currentBoardId && !isMonitoringMember;
+
+                // Lọc theo từ khóa tìm kiếm (nếu có)
+                if (kw) {
+                    const matchNum = String(b).includes(kw) || `#${String(b).padStart(2, '0')}`.toLowerCase().includes(kw);
+                    const matchTitle = bTitle.toLowerCase().includes(kw);
+                    const matchNote = bNote.toLowerCase().includes(kw);
+                    if (!matchNum && !matchTitle && !matchNote) {
+                        continue;
+                    }
+                }
+                matchedCount++;
+
+                const hasContent = (nodeCount > 0 || hasStrokes || bTitle.trim().length > 0);
+                const card = document.createElement("div");
+                card.className = `map-board-card ${isWorking ? "is-active-board" : hasContent ? "has-content" : ""}`;
+                card.setAttribute("role", "button");
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("title", `Bảng #${String(b).padStart(2, "0")}: ${bTitle || "Chủ đề trống"}`);
+
+                // Dot trạng thái tinh tế 6px
+                let statusDotClass = "is-empty";
+                if (isWorking) {
+                    statusDotClass = "is-active";
+                } else if (hasContent) {
+                    statusDotClass = "has-content";
+                }
 
                 card.innerHTML = `
+                    <canvas class="board-card-canvas" width="160" height="100"></canvas>
+
+                    <!-- TOP HEADER: SỐ THỨ TỰ (01-25) + CHẤM TRẠNG THÁI 6PX & MŨI TÊN NHỎ ↗ -->
                     <div class="board-card-header">
                         <span class="board-mini-num">${String(b).padStart(2, "0")}</span>
-                        ${b === currentBoardId && !isMonitoringMember ? '<span class="board-active-dot" title="Bảng đang làm việc"></span>' : hasStrokes ? '<span class="board-active-dot has-strokes" title="Bảng có nét vẽ"></span>' : ''}
+                        <div class="board-header-right">
+                            <span class="board-status-dot ${statusDotClass}"></span>
+                            <span class="board-hover-arrow" title="Nhấp đúp hoặc bấm để mở">↗</span>
+                        </div>
                     </div>
-                    <canvas class="board-card-canvas" width="160" height="100"></canvas>
-                    <div class="board-card-center">
-                        <div class="board-title-wrap">
+
+                    <!-- CENTER BODY: TÊN CHỦ ĐỀ NỔI BẬT + 1 DÒNG GHI CHÚ NGẮN GỌN GÀNG -->
+                    <div class="board-card-body">
+                        <div class="board-title-line">
                             <input 
                                 type="text" 
                                 class="board-title-input" 
                                 value="${escapeText(bTitle)}" 
-                                placeholder="Chủ đề #${String(b).padStart(2, '0')}..." 
+                                placeholder="Chủ đề trống" 
                                 data-board-id="${b}"
-                                maxlength="32"
-                                title="Click để đặt tên chủ đề (có gợi ý AI)"
+                                maxlength="40"
+                                title="Bấm trực tiếp để chỉnh sửa tên chủ đề"
                             />
                             <button type="button" class="board-ai-btn" data-board-id="${b}" title="Gợi ý tên chủ đề chuyên nghiệp từ AI">✦</button>
                         </div>
+                        <input 
+                            type="text" 
+                            class="board-note-input" 
+                            value="${escapeText(bNote)}" 
+                            placeholder="+ Ghi chú ngắn..." 
+                            data-board-id="${b}"
+                            maxlength="50"
+                            title="Ghi chú mô tả ngắn (1 dòng)"
+                        />
                     </div>
                 `;
 
@@ -8581,21 +8969,22 @@
                     renderMiniStrokes(thumbCanvas, strokeList);
                 }
 
-                // Gắn sự kiện cho ô đổi tên chủ đề và nút gợi ý AI ở giữa khung
+                // Gắn sự kiện cho các thành phần bên trong thẻ
                 const titleInput = card.querySelector<HTMLInputElement>(".board-title-input");
+                const noteInput = card.querySelector<HTMLInputElement>(".board-note-input");
                 const aiBtn = card.querySelector<HTMLButtonElement>(".board-ai-btn");
-                const centerTitleWrap = card.querySelector<HTMLElement>(".board-title-wrap");
 
-                centerTitleWrap?.addEventListener("click", (e) => {
-                    e.stopPropagation(); // Không phóng to bảng khi bấm vào thanh nhập tên ở giữa
-                });
+                // Ngăn chặn nổi bọt sự kiện click khi bấm vào các input và nút AI bên trong
+                titleInput?.addEventListener("click", (e) => e.stopPropagation());
+                titleInput?.addEventListener("dblclick", (e) => e.stopPropagation());
+                noteInput?.addEventListener("click", (e) => e.stopPropagation());
+                noteInput?.addEventListener("dblclick", (e) => e.stopPropagation());
+                aiBtn?.addEventListener("click", (e) => e.stopPropagation());
+                aiBtn?.addEventListener("dblclick", (e) => e.stopPropagation());
 
-                titleInput?.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                });
-
+                // Title input events (inline edit)
                 titleInput?.addEventListener("focus", () => {
-                    if (titleInput) {
+                    if (titleInput && !titleInput.value.trim()) {
                         showAiTopicSuggestions(titleInput, b, titleInput);
                     }
                 });
@@ -8614,6 +9003,20 @@
                     }
                 });
 
+                // Note input events (inline note)
+                noteInput?.addEventListener("input", () => {
+                    boardsNotes[b] = noteInput.value.trim();
+                    saveBoardsNotes();
+                });
+
+                noteInput?.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        noteInput.blur();
+                    }
+                });
+
+                // AI button
                 aiBtn?.addEventListener("click", (e) => {
                     e.stopPropagation();
                     if (titleInput) {
@@ -8621,7 +9024,15 @@
                     }
                 });
 
+                // Card click & dblclick to switch board
                 card.addEventListener("click", () => {
+                    closeActiveAiDropdown();
+                    if (isMonitoringMember) {
+                        exitAdminMonitoring();
+                    }
+                    switchToBoard(b);
+                });
+                card.addEventListener("dblclick", () => {
                     closeActiveAiDropdown();
                     if (isMonitoringMember) {
                         exitAdminMonitoring();
@@ -8640,6 +9051,18 @@
                 });
 
                 mapGridEl.appendChild(card);
+            }
+
+            // Hiển thị thông báo khi không có kết quả tìm kiếm
+            if (matchedCount === 0 && kw) {
+                const emptySearch = document.createElement("div");
+                emptySearch.className = "map-search-empty-state";
+                emptySearch.innerHTML = `
+                    <div style="font-size:20px;">🔍</div>
+                    <div style="font-weight:600; color:#ffffff;">Không tìm thấy bảng nào khớp với "${escapeText(kw)}"</div>
+                    <div style="font-size:10.5px;">Thử tìm kiếm với số thứ tự (#01-#25) hoặc từ khóa chủ đề khác.</div>
+                `;
+                mapGridEl.appendChild(emptySearch);
             }
         }
     }
@@ -9438,6 +9861,28 @@
             closeMapOverview();
         });
 
+        // Map Search in Header
+        const mapSearchInputEl = document.getElementById("map-search-input") as HTMLInputElement | null;
+        const mapSearchClearBtnEl = document.getElementById("map-search-clear-btn") as HTMLButtonElement | null;
+
+        mapSearchInputEl?.addEventListener("input", () => {
+            mapSearchKeyword = mapSearchInputEl.value;
+            if (mapSearchClearBtnEl) {
+                mapSearchClearBtnEl.style.display = mapSearchKeyword ? "inline-block" : "none";
+            }
+            renderMapGrid();
+        });
+
+        mapSearchClearBtnEl?.addEventListener("click", () => {
+            if (mapSearchInputEl) {
+                mapSearchInputEl.value = "";
+                mapSearchKeyword = "";
+                mapSearchClearBtnEl.style.display = "none";
+                renderMapGrid();
+                mapSearchInputEl.focus();
+            }
+        });
+
         // Admin live monitoring and view tabs listeners
         document.getElementById("monitor-exit-btn")?.addEventListener("click", () => {
             exitAdminMonitoring();
@@ -9685,11 +10130,58 @@
         "video/quicktime",
     ]);
 
-    function isVideoSrc(src: string): boolean {
+    const AUTH_FRAME_MIME_CACHE_KEY = "adolsoft_auth_frame_mimes_v1";
+    let slotMimeTypes: Record<string, string> = (() => {
+        try {
+            return JSON.parse(localStorage.getItem(AUTH_FRAME_MIME_CACHE_KEY) || "{}");
+        } catch {
+            return {};
+        }
+    })();
+
+    function saveSlotMimeTypes(mimes: Record<string, string>) {
+        try {
+            localStorage.setItem(AUTH_FRAME_MIME_CACHE_KEY, JSON.stringify(mimes));
+        } catch {}
+    }
+
+    function isVideoSrc(src: string, slot?: string): boolean {
         if (!src) return false;
         if (src.startsWith("data:video/") || src.startsWith("blob:")) return true;
-        const clean = src.split("?")[0].toLowerCase();
-        return clean.endsWith(".mp4") || clean.endsWith(".webm") || clean.endsWith(".ogg") || clean.endsWith(".mov");
+        if (src.startsWith("data:image/")) return false;
+        const lower = src.toLowerCase();
+        if (
+            lower.includes("mime=video") ||
+            lower.includes("media=video") ||
+            lower.includes(".mp4") ||
+            lower.includes(".webm") ||
+            lower.includes(".ogg") ||
+            lower.includes(".mov")
+        ) {
+            return true;
+        }
+        if (
+            lower.includes("mime=image") ||
+            lower.includes(".png") ||
+            lower.includes(".jpg") ||
+            lower.includes(".jpeg") ||
+            lower.includes(".webp") ||
+            lower.includes(".gif") ||
+            lower.includes(".avif") ||
+            lower.includes(".svg")
+        ) {
+            return false;
+        }
+        if (slot && slotMimeTypes[slot]) {
+            return slotMimeTypes[slot].startsWith("video/");
+        }
+        if (slot === "backdrop" || lower.includes("/frames/backdrop")) {
+            if (slotMimeTypes["backdrop"]) {
+                return slotMimeTypes["backdrop"].startsWith("video/");
+            }
+            return true;
+        }
+        return false;
     }
     let authFramesSyncGeneration = 0;
 
@@ -9787,7 +10279,17 @@
                 const previewImg = document.getElementById("slot-preview-backdrop") as HTMLImageElement | null;
                 const previewVideo = document.getElementById("slot-preview-backdrop-video") as HTMLVideoElement | null;
 
-                const isVid = isVideoSrc(imgSrc);
+                const isVid = isVideoSrc(imgSrc, key);
+
+                const wsOverlay = document.getElementById("studio-workspace");
+                const authOverlay = document.getElementById("studio-auth");
+                if (imgSrc) {
+                    wsOverlay?.classList.add("has-custom-backdrop");
+                    authOverlay?.classList.add("has-custom-backdrop");
+                } else {
+                    wsOverlay?.classList.remove("has-custom-backdrop");
+                    authOverlay?.classList.remove("has-custom-backdrop");
+                }
 
                 if (isVid) {
                     // Show video, hide img
@@ -9799,16 +10301,24 @@
                     });
                     [backdropVideo, wsBackdropVideo].forEach((v) => {
                         if (v) {
+                            v.muted = true;
+                            v.loop = true;
+                            v.playsInline = true;
                             if (v.src !== imgSrc) v.src = imgSrc;
                             v.style.display = "block";
-                            v.play().catch(() => {});
+                            const p = v.play();
+                            if (p && typeof p.catch === "function") p.catch(() => {});
                         }
                     });
                     if (previewImg) previewImg.style.display = "none";
                     if (previewVideo) {
+                        previewVideo.muted = true;
+                        previewVideo.loop = true;
+                        previewVideo.playsInline = true;
                         if (previewVideo.src !== imgSrc) previewVideo.src = imgSrc;
                         previewVideo.style.display = "block";
-                        previewVideo.play().catch(() => {});
+                        const p = previewVideo.play();
+                        if (p && typeof p.catch === "function") p.catch(() => {});
                     }
                 } else {
                     // Show img or default gradient, hide video
@@ -9889,12 +10399,22 @@
         });
     }
 
-    function getAuthFramePublicUrl(path: string, version: string) {
+    function getAuthFramePublicUrl(path: string, version: string, mime?: string) {
         if (!supabase) return path;
         const url = supabase.storage
             .from(AUTH_FRAMES_BUCKET)
             .getPublicUrl(path).data.publicUrl;
-        return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}`;
+        const queryParams = new URLSearchParams();
+        queryParams.set("v", version);
+        if (mime) {
+            queryParams.set("mime", mime);
+            if (mime.startsWith("video/")) {
+                const ext = mime.includes("webm") ? ".webm" : ".mp4";
+                const baseName = path.split("/").pop() || "media";
+                queryParams.set("file", `${baseName}${ext}`);
+            }
+        }
+        return `${url}?${queryParams.toString()}`;
     }
 
     async function uploadAuthFrameObject(
@@ -9927,7 +10447,7 @@
                 { onConflict: "slot" },
             );
         if (metadataError) throw metadataError;
-        return getAuthFramePublicUrl(objectPath, updatedAt);
+        return getAuthFramePublicUrl(objectPath, updatedAt, contentType);
     }
 
     async function syncAuthFramesFromSupabase() {
@@ -9947,6 +10467,25 @@
             return;
         }
 
+        // Fetch storage files list to retrieve actual media types (mimetype)
+        let storageMimeMap: Record<string, string> = { ...slotMimeTypes };
+        try {
+            const { data: storageFiles } = await supabase.storage
+                .from(AUTH_FRAMES_BUCKET)
+                .list("frames");
+            if (storageFiles) {
+                for (const sf of storageFiles) {
+                    if (sf.name && sf.metadata?.mimetype) {
+                        storageMimeMap[sf.name] = sf.metadata.mimetype;
+                    }
+                }
+                slotMimeTypes = storageMimeMap;
+                saveSlotMimeTypes(slotMimeTypes);
+            }
+        } catch (e) {
+            console.warn("Could not list storage frames metadata:", e);
+        }
+
         const cachedFrames = getCustomAuthFrames();
         const cloudFrames: Record<string, string> = {};
         const cloudConfiguredSlots = new Set<AuthFrameSlot>();
@@ -9959,9 +10498,11 @@
                 continue;
             cloudConfiguredSlots.add(row.slot);
             if (row.object_path === `frames/${row.slot}`) {
+                const mime = storageMimeMap[row.slot];
                 cloudFrames[row.slot] = getAuthFramePublicUrl(
                     row.object_path,
                     row.updated_at,
+                    mime,
                 );
             }
         }
@@ -10001,12 +10542,27 @@
         for (const slot of AUTH_FRAME_KEYS) {
             if (
                 !mergedFrames[slot] &&
-                !cloudConfiguredSlots.has(slot) &&
-                cachedFrames[slot]?.startsWith("data:image/")
+                !cloudConfiguredSlots.has(slot)
             ) {
-                mergedFrames[slot] = cachedFrames[slot];
+                const localVal = cachedFrames[slot];
+                if (localVal && (localVal.startsWith("data:") || localVal.startsWith("blob:") || isVideoSrc(localVal, slot))) {
+                    mergedFrames[slot] = localVal;
+                }
             }
         }
+
+        // Đảm bảo không làm mất video hoặc ảnh lớn lưu trong IndexedDB khi Cloud chưa có bản ghi
+        for (const slot of AUTH_FRAME_KEYS) {
+            if (!mergedFrames[slot] && !cloudConfiguredSlots.has(slot)) {
+                try {
+                    const idbVal = await getLargeMediaLocal(slot);
+                    if (idbVal) {
+                        mergedFrames[slot] = idbVal;
+                    }
+                } catch {}
+            }
+        }
+
         saveCustomAuthFrames(mergedFrames);
         applyAuthFrameImages(mergedFrames);
     }
@@ -10038,6 +10594,10 @@
             return;
         }
 
+        // Cache slot mime type immediately
+        slotMimeTypes[slot] = file.type;
+        saveSlotMimeTypes(slotMimeTypes);
+
         let fallbackDataUrl = "";
         try {
             fallbackDataUrl = await readImageFileAsDataUrl(file);
@@ -10046,9 +10606,12 @@
             
             // Also update in-memory and UI immediately
             const frames = getCustomAuthFrames();
-            frames[slot] = fallbackDataUrl;
-            saveCustomAuthFrames(frames);
-            applyAuthFrameImages(frames);
+            const displayFrames = { ...frames, [slot]: fallbackDataUrl };
+            if (fallbackDataUrl.length < 500000) {
+                frames[slot] = fallbackDataUrl;
+                saveCustomAuthFrames(frames);
+            }
+            applyAuthFrameImages(displayFrames);
 
             // Attempt cloud sync in background
             try {
@@ -10078,6 +10641,8 @@
         }
         const adminId = member.id;
         try {
+            delete slotMimeTypes[slot];
+            saveSlotMimeTypes(slotMimeTypes);
             await removeLargeMediaLocal(slot);
             const objectPath = `frames/${slot}`;
             const { error: metadataError } = await supabase
