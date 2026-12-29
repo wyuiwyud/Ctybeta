@@ -161,9 +161,6 @@
 
     type HardwareTier = "HIGH" | "LOW";
     function detectInitialHardwareTier(): HardwareTier {
-        if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-            return "LOW";
-        }
         const cores = navigator.hardwareConcurrency || 4;
         const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
         if (cores <= 4 || (typeof mem === "number" && mem <= 4)) {
@@ -1869,10 +1866,13 @@
     // ============================================================================
     // 2. PROCEDURAL TEXTURES: ORGANIC FROSTED ICE MAPS & ARCHITECTURAL DOME
     // ============================================================================
-    function createAlcheIceMaps(noiseScaleParam = 9.0) {
-        const size = 512;
+    function createAlcheIceMaps(
+        noiseScaleParam = 9.0,
+        size = 512,
+        emissiveScale = 1.0,
+    ) {
 
-        // Canvas 1: Normal Map (Vân băng loang kết hợp viền tia băng xé nhòe chữ trắng)
+        // Canvas 1: Normal Map (organic resin and carved groove relief)
         const normCanvas = document.createElement("canvas");
         normCanvas.width = size;
         normCanvas.height = size;
@@ -1880,13 +1880,292 @@
         const normImg = normCtx.createImageData(size, size);
         const normData = normImg.data;
 
-        // Canvas 2: Color & Patina Map (Tạo sắc Tím Indigo chủ đạo + các mảng tối hữu cơ ở đỉnh nhọn & sườn phải như ảnh gốc)
+        // Canvas 2: Indigo color and metallic groove rims
         const colCanvas = document.createElement("canvas");
         colCanvas.width = size;
         colCanvas.height = size;
         const colCtx = colCanvas.getContext("2d")!;
         const colImg = colCtx.createImageData(size, size);
         const colData = colImg.data;
+
+        const heightCanvas = document.createElement("canvas");
+        heightCanvas.width = size;
+        heightCanvas.height = size;
+        const heightCtx = heightCanvas.getContext("2d")!;
+        heightCtx.fillStyle = "rgb(128, 128, 128)";
+        heightCtx.fillRect(0, 0, size, size);
+
+        const roughnessCanvas = document.createElement("canvas");
+        roughnessCanvas.width = size;
+        roughnessCanvas.height = size;
+        const roughnessCtx = roughnessCanvas.getContext("2d")!;
+        roughnessCtx.fillStyle = "rgb(138, 138, 138)";
+        roughnessCtx.fillRect(0, 0, size, size);
+
+        const grooveGlowCanvas = document.createElement("canvas");
+        grooveGlowCanvas.width = size;
+        grooveGlowCanvas.height = size;
+        const grooveGlowCtx = grooveGlowCanvas.getContext("2d")!;
+        grooveGlowCtx.fillStyle = "#000";
+        grooveGlowCtx.fillRect(0, 0, size, size);
+
+        const groovePaths: Array<(ctx: CanvasRenderingContext2D) => void> = [
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(134, 4);
+                ctx.bezierCurveTo(166, 17, 211, 39, 256, 65);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(148, 0);
+                ctx.bezierCurveTo(183, 23, 225, 51, 270, 79);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(127, 96);
+                ctx.bezierCurveTo(130, 58, 159, 45, 184, 63);
+                ctx.bezierCurveTo(214, 85, 226, 132, 256, 145);
+                ctx.bezierCurveTo(289, 159, 321, 112, 351, 78);
+                ctx.bezierCurveTo(378, 48, 401, 37, 419, 56);
+                ctx.bezierCurveTo(441, 80, 421, 111, 398, 123);
+                ctx.bezierCurveTo(378, 133, 357, 121, 347, 104);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(132, 112);
+                ctx.bezierCurveTo(138, 77, 160, 62, 184, 80);
+                ctx.bezierCurveTo(213, 102, 230, 150, 261, 158);
+                ctx.bezierCurveTo(297, 167, 329, 124, 358, 92);
+                ctx.bezierCurveTo(383, 64, 404, 54, 419, 69);
+                ctx.bezierCurveTo(436, 88, 420, 117, 398, 134);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(273, 91);
+                ctx.lineTo(321, 148);
+                ctx.bezierCurveTo(344, 174, 373, 207, 404, 224);
+                ctx.bezierCurveTo(420, 233, 436, 221, 448, 203);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(323, 116);
+                ctx.bezierCurveTo(344, 143, 375, 191, 397, 218);
+                ctx.lineTo(425, 242);
+                ctx.bezierCurveTo(442, 251, 456, 231, 458, 208);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(94, 151);
+                ctx.bezierCurveTo(149, 160, 193, 176, 229, 181);
+                ctx.lineTo(246, 164);
+                ctx.bezierCurveTo(260, 159, 273, 164, 289, 173);
+                ctx.bezierCurveTo(327, 193, 373, 198, 415, 207);
+                ctx.lineTo(445, 213);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(87, 171);
+                ctx.bezierCurveTo(147, 181, 193, 195, 235, 199);
+                ctx.bezierCurveTo(275, 204, 319, 215, 356, 222);
+                ctx.bezierCurveTo(389, 229, 420, 229, 447, 222);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(197, 157);
+                ctx.lineTo(219, 157);
+                ctx.lineTo(231, 146);
+                ctx.lineTo(255, 152);
+                ctx.lineTo(278, 165);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(67, 260);
+                ctx.bezierCurveTo(72, 227, 101, 211, 132, 222);
+                ctx.bezierCurveTo(173, 237, 194, 279, 226, 293);
+                ctx.bezierCurveTo(254, 305, 284, 287, 310, 263);
+                ctx.bezierCurveTo(336, 239, 356, 234, 376, 250);
+                ctx.bezierCurveTo(399, 268, 392, 294, 369, 302);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(78, 276);
+                ctx.bezierCurveTo(83, 244, 106, 231, 132, 240);
+                ctx.bezierCurveTo(168, 252, 195, 296, 229, 309);
+                ctx.bezierCurveTo(261, 321, 294, 300, 320, 279);
+                ctx.bezierCurveTo(344, 260, 366, 256, 384, 270);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(74, 356);
+                ctx.bezierCurveTo(48, 335, 48, 297, 68, 273);
+                ctx.bezierCurveTo(92, 244, 124, 251, 148, 278);
+                ctx.bezierCurveTo(179, 313, 187, 349, 218, 373);
+                ctx.bezierCurveTo(252, 399, 291, 415, 324, 428);
+                ctx.bezierCurveTo(354, 441, 387, 425, 410, 400);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(189, 348);
+                ctx.bezierCurveTo(245, 336, 312, 315, 375, 296);
+                ctx.bezierCurveTo(410, 286, 443, 284, 466, 298);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(198, 366);
+                ctx.bezierCurveTo(261, 352, 330, 333, 396, 313);
+                ctx.bezierCurveTo(429, 304, 454, 306, 474, 320);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(65, 442);
+                ctx.bezierCurveTo(48, 418, 56, 386, 79, 369);
+                ctx.bezierCurveTo(108, 348, 142, 369, 160, 397);
+                ctx.bezierCurveTo(180, 429, 161, 466, 131, 476);
+                ctx.bezierCurveTo(100, 486, 68, 467, 65, 442);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(388, 420);
+                ctx.bezierCurveTo(393, 389, 419, 369, 447, 378);
+                ctx.bezierCurveTo(478, 389, 490, 424, 472, 450);
+                ctx.bezierCurveTo(454, 476, 422, 476, 403, 453);
+                ctx.bezierCurveTo(391, 439, 386, 426, 388, 420);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(117, 465);
+                ctx.bezierCurveTo(169, 450, 204, 469, 245, 488);
+                ctx.bezierCurveTo(291, 509, 345, 501, 382, 474);
+                ctx.bezierCurveTo(409, 455, 434, 447, 461, 460);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(420, 226);
+                ctx.lineTo(454, 276);
+                ctx.lineTo(431, 301);
+                ctx.lineTo(453, 342);
+                ctx.bezierCurveTo(462, 354, 473, 344, 481, 330);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(31, 465);
+                ctx.lineTo(106, 465);
+                ctx.lineTo(128, 447);
+                ctx.lineTo(171, 447);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(340, 462);
+                ctx.lineTo(370, 481);
+                ctx.lineTo(398, 454);
+                ctx.lineTo(448, 451);
+                ctx.stroke();
+            },
+        ];
+
+        const detailGroovePaths: Array<
+            (ctx: CanvasRenderingContext2D) => void
+        > = [
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(141, 14);
+                ctx.bezierCurveTo(175, 32, 211, 53, 247, 74);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(139, 83);
+                ctx.bezierCurveTo(150, 60, 169, 57, 187, 73);
+                ctx.bezierCurveTo(211, 94, 222, 128, 249, 141);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(365, 57);
+                ctx.bezierCurveTo(389, 41, 410, 52, 419, 73);
+                ctx.bezierCurveTo(428, 93, 414, 111, 397, 119);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(96, 143);
+                ctx.bezierCurveTo(140, 151, 177, 166, 209, 169);
+                ctx.lineTo(222, 158);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(246, 173);
+                ctx.bezierCurveTo(283, 184, 329, 202, 376, 210);
+                ctx.lineTo(425, 216);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(83, 286);
+                ctx.bezierCurveTo(113, 274, 141, 291, 164, 318);
+                ctx.bezierCurveTo(183, 340, 198, 357, 221, 374);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(220, 377);
+                ctx.bezierCurveTo(279, 401, 327, 411, 368, 396);
+                ctx.bezierCurveTo(395, 386, 414, 367, 433, 350);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(54, 432);
+                ctx.lineTo(88, 432);
+                ctx.lineTo(105, 418);
+                ctx.lineTo(142, 418);
+                ctx.stroke();
+            },
+            (ctx) => {
+                ctx.beginPath();
+                ctx.moveTo(365, 443);
+                ctx.lineTo(390, 463);
+                ctx.lineTo(416, 438);
+                ctx.lineTo(468, 434);
+                ctx.stroke();
+            },
+        ];
+
+        function strokeGrooves(
+            ctx: CanvasRenderingContext2D,
+            width: number,
+            color: string,
+            paths: Array<(ctx: CanvasRenderingContext2D) => void> =
+                groovePaths,
+        ) {
+            const mapScale = size / 512;
+            ctx.setTransform(mapScale, 0, 0, mapScale, 0, 0);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            for (const drawPath of paths) drawPath(ctx);
+        }
 
         // Hàm nhiễu giả lập FBM mượt mà (Không tạo đốm trắng rời rạc)
         function smoothNoise(x: number, y: number) {
@@ -1931,22 +2210,20 @@
 
                 // Tính toán mảng màu Tím Indigo (#5b3ef5) kết hợp mảng tối hữu cơ ở đỉnh (v > 0.65) và sườn phải như ảnh gốc
                 const topShadowMask =
-                    Math.max(0, (v - 0.58) * 2.2) + (u > 0.48 ? 0.35 : 0.0);
+                    Math.max(0, (v - 0.58) * 1.5) + (u > 0.48 ? 0.2 : 0.0);
                 const organicPatch = smoothNoise(u * 5.5, v * 5.5);
                 const darkFactor = Math.min(
                     1.0,
                     Math.max(
-                        0.08,
-                        1.0 - (topShadowMask * 0.65 + organicPatch * 0.38),
+                        0.24,
+                        1.0 - (topShadowMask * 0.42 + organicPatch * 0.28),
                     ),
                 );
 
                 // Sắc Tím Lam Indigo chuẩn Alche Studio
-                colData[idx] = Math.floor(155 * darkFactor + 35); // R
-                colData[idx + 1] = Math.floor(135 * darkFactor + 20); // G
-                colData[idx + 2] = Math.floor(
-                    255 * Math.min(1.0, darkFactor * 1.15 + 0.15),
-                ); // B (Giữ kênh Blue/Indigo cao)
+                colData[idx] = Math.floor(150 * darkFactor + 24); // R
+                colData[idx + 1] = Math.floor(132 * darkFactor + 25); // G
+                colData[idx + 2] = Math.floor(226 * darkFactor + 24); // B
                 colData[idx + 3] = 255;
             }
         }
@@ -1954,17 +2231,156 @@
         normCtx.putImageData(normImg, 0, 0);
         colCtx.putImageData(colImg, 0, 0);
 
+        strokeGrooves(heightCtx, 22, "rgb(72, 72, 72)");
+        strokeGrooves(heightCtx, 19, "rgb(166, 166, 166)");
+        strokeGrooves(heightCtx, 14, "rgb(214, 214, 214)");
+        strokeGrooves(heightCtx, 8, "rgb(44, 44, 44)");
+        strokeGrooves(heightCtx, 12, "rgb(75, 75, 75)", detailGroovePaths);
+        strokeGrooves(heightCtx, 9, "rgb(174, 174, 174)", detailGroovePaths);
+        strokeGrooves(heightCtx, 6, "rgb(215, 215, 215)", detailGroovePaths);
+        strokeGrooves(heightCtx, 4, "rgb(44, 44, 44)", detailGroovePaths);
+
+        strokeGrooves(roughnessCtx, 22, "rgb(176, 176, 176)");
+        strokeGrooves(roughnessCtx, 19, "rgb(82, 82, 82)");
+        strokeGrooves(roughnessCtx, 14, "rgb(56, 56, 56)");
+        strokeGrooves(roughnessCtx, 8, "rgb(208, 208, 208)");
+        strokeGrooves(
+            roughnessCtx,
+            12,
+            "rgb(170, 170, 170)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            roughnessCtx,
+            9,
+            "rgb(75, 75, 75)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            roughnessCtx,
+            6,
+            "rgb(54, 54, 54)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            roughnessCtx,
+            4,
+            "rgb(205, 205, 205)",
+            detailGroovePaths,
+        );
+
+        strokeGrooves(colCtx, 22, "rgba(21, 22, 59, 0.82)");
+        strokeGrooves(colCtx, 19, "rgba(105, 160, 246, 1.0)");
+        strokeGrooves(colCtx, 16, "rgba(240, 247, 255, 1.0)");
+        strokeGrooves(colCtx, 8, "rgba(15, 19, 53, 0.96)");
+        strokeGrooves(
+            colCtx,
+            12,
+            "rgba(23, 22, 58, 0.78)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            colCtx,
+            9,
+            "rgba(116, 174, 250, 0.98)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            colCtx,
+            6,
+            "rgba(219, 237, 255, 0.98)",
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            colCtx,
+            4,
+            "rgba(16, 18, 48, 0.94)",
+            detailGroovePaths,
+        );
+
+        strokeGrooves(
+            grooveGlowCtx,
+            20,
+            `rgba(112, 157, 255, ${0.48 * emissiveScale})`,
+        );
+        strokeGrooves(
+            grooveGlowCtx,
+            16,
+            `rgba(228, 240, 255, ${0.52 * emissiveScale})`,
+        );
+        strokeGrooves(
+            grooveGlowCtx,
+            11,
+            `rgba(112, 157, 255, ${0.34 * emissiveScale})`,
+            detailGroovePaths,
+        );
+        strokeGrooves(
+            grooveGlowCtx,
+            8,
+            `rgba(228, 240, 255, ${0.36 * emissiveScale})`,
+            detailGroovePaths,
+        );
+        grooveGlowCtx.globalCompositeOperation = "destination-out";
+        strokeGrooves(grooveGlowCtx, 8, "rgba(0, 0, 0, 1)");
+        strokeGrooves(
+            grooveGlowCtx,
+            4,
+            "rgba(0, 0, 0, 1)",
+            detailGroovePaths,
+        );
+        grooveGlowCtx.globalCompositeOperation = "source-over";
+
+        const heightData = heightCtx.getImageData(0, 0, size, size).data;
+        for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+                const idx = (y * size + x) * 4;
+                const left = heightData[(y * size + Math.max(0, x - 1)) * 4];
+                const right =
+                    heightData[(y * size + Math.min(size - 1, x + 1)) * 4];
+                const above =
+                    heightData[(Math.max(0, y - 1) * size + x) * 4];
+                const below =
+                    heightData[(Math.min(size - 1, y + 1) * size + x) * 4];
+                const baseX = (normData[idx] / 127.5 - 1) * 0.16;
+                const baseY = (normData[idx + 1] / 127.5 - 1) * 0.16;
+                const nx = baseX + ((left - right) / 255) * 2.2;
+                const ny = baseY + ((below - above) / 255) * 2.2;
+                const invLength = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+
+                normData[idx] = Math.round((nx * invLength * 0.5 + 0.5) * 255);
+                normData[idx + 1] = Math.round(
+                    (ny * invLength * 0.5 + 0.5) * 255,
+                );
+                normData[idx + 2] = Math.round(
+                    (invLength * 0.5 + 0.5) * 255,
+                );
+            }
+        }
+        normCtx.putImageData(normImg, 0, 0);
+
         const normalTex = new THREE.CanvasTexture(normCanvas);
         normalTex.wrapS = THREE.ClampToEdgeWrapping;
         normalTex.wrapT = THREE.ClampToEdgeWrapping;
         normalTex.needsUpdate = true;
 
+        const roughnessTex = new THREE.CanvasTexture(roughnessCanvas);
+        roughnessTex.wrapS = THREE.ClampToEdgeWrapping;
+        roughnessTex.wrapT = THREE.ClampToEdgeWrapping;
+        roughnessTex.needsUpdate = true;
+
+        const grooveGlowTex = new THREE.CanvasTexture(grooveGlowCanvas);
+        grooveGlowTex.wrapS = THREE.ClampToEdgeWrapping;
+        grooveGlowTex.wrapT = THREE.ClampToEdgeWrapping;
+        grooveGlowTex.colorSpace = THREE.SRGBColorSpace;
+        grooveGlowTex.needsUpdate = true;
+
         const colorTex = new THREE.CanvasTexture(colCanvas);
         colorTex.wrapS = THREE.ClampToEdgeWrapping;
         colorTex.wrapT = THREE.ClampToEdgeWrapping;
+        colorTex.colorSpace = THREE.SRGBColorSpace;
         colorTex.needsUpdate = true;
 
-        return { normalTex, colorTex };
+        return { normalTex, roughnessTex, grooveGlowTex, colorTex };
     }
 
     // ============================================================================
@@ -2145,8 +2561,8 @@
     ): THREE.CanvasTexture {
         const isWorks = brandWord === "WORKS" || brandWord === "WORK";
         const c = document.createElement("canvas");
-        c.width = 4096;
-        c.height = isWorks ? 1390 : 1060;
+        c.width = isWorks ? 4096 : 2048;
+        c.height = isWorks ? 1390 : 530;
         const ctx = c.getContext("2d")!;
         ctx.clearRect(0, 0, c.width, c.height);
 
@@ -2237,34 +2653,30 @@
             ctx.lineWidth = 4;
             ctx.strokeText("WORKS", cx, cy + 18);
         } else {
-            // 1. Quầng sáng trắng hình vòng cung ở tâm (Central Caustic White Arc)
-            const arcGrad = ctx.createRadialGradient(cx, cy, 30, cx, cy, 460);
-            arcGrad.addColorStop(0, "#ffffff");
-            arcGrad.addColorStop(0.35, "rgba(255, 255, 255, 0.98)");
-            arcGrad.addColorStop(0.65, "rgba(255, 255, 255, 0.50)");
-            arcGrad.addColorStop(0.85, "rgba(255, 255, 255, 0.15)");
-            arcGrad.addColorStop(1, "transparent");
-            ctx.fillStyle = arcGrad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 460, 0, Math.PI * 2);
-            ctx.fill();
-
-            // 2. Perfect Text Padding & Framing for ADOLSOFT
-            let fontSize = 380;
+            const fontSize = 190;
+            const centerGap = c.width * 0.28;
             ctx.font = `900 ${fontSize}px "Syne", "Inter", "Arial Black", sans-serif`;
-            const textMetrics = ctx.measureText(brandWord);
-            const maxAvailableWidth = c.width - 640;
-            if (textMetrics.width > maxAvailableWidth) {
-                fontSize = Math.floor(
-                    fontSize * (maxAvailableWidth / textMetrics.width),
-                );
-                ctx.font = `900 ${fontSize}px "Syne", "Inter", "Arial Black", sans-serif`;
-            }
-
-            ctx.textAlign = "center";
+            ctx.textAlign = "right";
             ctx.textBaseline = "middle";
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText(brandWord, cx, cy + 12);
+            const textGrad = ctx.createLinearGradient(
+                0,
+                cy - fontSize * 0.5,
+                0,
+                cy + fontSize * 0.5,
+            );
+            textGrad.addColorStop(0, "#FFFFFF");
+            textGrad.addColorStop(0.55, "#F2F6FF");
+            textGrad.addColorStop(1, "#DEE9FF");
+            ctx.fillStyle = textGrad;
+            ctx.shadowColor = "rgba(164, 194, 255, 0.34)";
+            ctx.shadowBlur = 14;
+            try {
+                (ctx as any).letterSpacing = "10px";
+            } catch (e) {}
+            ctx.fillText("ADO", cx - centerGap * 0.5, cy + 6);
+            ctx.textAlign = "left";
+            ctx.fillText("OFT", cx + centerGap * 0.5, cy + 6);
+            ctx.shadowBlur = 0;
 
             // Clean Alpha Bleeding for ADOLSOFT
             const imgData = ctx.getImageData(0, 0, c.width, c.height);
@@ -2826,7 +3238,7 @@
         backTextMesh.position.set(0, -2.5, -1.25);
         backTextMesh.scale.set(0.08, 0.08, 1.0);
         backTextMesh.rotation.set(1.5, 0.0, -0.2);
-        backTextMat.color.set("#c8ff00");
+        backTextMat.color.set("#f2f6ff");
         backTextMesh.renderOrder = 1;
         scene.add(backTextMesh);
 
@@ -2856,36 +3268,95 @@
         // --------------------------------------------------------------------------
         function createSculptedAlcheLetterAGeometry(): THREE.BufferGeometry {
             const shape = new THREE.Shape();
+            const outlineScale = 0.004;
+            const toWorld = (x: number, y: number) => ({
+                x: (x - 384.5) * outlineScale,
+                y: (477.5 - y) * outlineScale,
+            });
+            const moveTo = (x: number, y: number) => {
+                const point = toWorld(x, y);
+                shape.moveTo(point.x, point.y);
+            };
+            const lineTo = (x: number, y: number) => {
+                const point = toWorld(x, y);
+                shape.lineTo(point.x, point.y);
+            };
+            const quadraticCurveTo = (
+                controlX: number,
+                controlY: number,
+                x: number,
+                y: number,
+            ) => {
+                const control = toWorld(controlX, controlY);
+                const point = toWorld(x, y);
+                shape.quadraticCurveTo(
+                    control.x,
+                    control.y,
+                    point.x,
+                    point.y,
+                );
+            };
+            const bezierCurveTo = (
+                controlX1: number,
+                controlY1: number,
+                controlX2: number,
+                controlY2: number,
+                x: number,
+                y: number,
+            ) => {
+                const control1 = toWorld(controlX1, controlY1);
+                const control2 = toWorld(controlX2, controlY2);
+                const point = toWorld(x, y);
+                shape.bezierCurveTo(
+                    control1.x,
+                    control1.y,
+                    control2.x,
+                    control2.y,
+                    point.x,
+                    point.y,
+                );
+            };
 
-            // 1. Biên dạng ngoài chữ A chuẩn tỷ lệ Alche Studio (có rãnh khía vát ở 2 chân đế)
-            shape.moveTo(0, 1.82); // Đỉnh nhọn chữ A
-            shape.lineTo(-1.56, -1.45); // Cạnh sườn trái
-            shape.lineTo(-1.5, -1.52); // Vát nhẹ góc ngoài chân trái
-            shape.lineTo(-0.82, -1.52); // Đáy bằng chân trái
-            shape.lineTo(-0.7, -1.3); // Khía vát lên (Notch trái)
-            shape.lineTo(0.7, -1.3); // Đáy thanh ngang gầm chữ A
-            shape.lineTo(0.82, -1.52); // Khía vát xuống (Notch phải)
-            shape.lineTo(1.5, -1.52); // Đáy bằng chân phải
-            shape.lineTo(1.56, -1.45); // Vát nhẹ góc ngoài chân phải
+            // Trace the supplied silhouette in image coordinates to preserve its proportions.
+            moveTo(227, 7);
+            lineTo(541, 7);
+            quadraticCurveTo(574, 7, 576, 47);
+            lineTo(762, 887);
+            bezierCurveTo(768, 918, 748, 948, 716, 948);
+            lineTo(703, 948);
+            quadraticCurveTo(620, 944, 482, 932);
+            quadraticCurveTo(456, 914, 450, 892);
+            bezierCurveTo(432, 826, 416, 774, 398, 760);
+            quadraticCurveTo(383, 747, 368, 754);
+            quadraticCurveTo(347, 746, 338, 760);
+            bezierCurveTo(296, 768, 240, 774, 206, 784);
+            bezierCurveTo(188, 830, 178, 877, 166, 904);
+            quadraticCurveTo(152, 941, 127, 948);
+            lineTo(46, 948);
+            bezierCurveTo(16, 948, 4, 928, 6, 908);
+            lineTo(183, 92);
+            quadraticCurveTo(193, 16, 227, 7);
             shape.closePath();
 
             // 2. Lỗ tam giác rỗng ở chính tâm chữ A (nơi khúc xạ và phát sáng cầu vồng ở cạnh vát)
             const hole = new THREE.Path();
-            hole.moveTo(0, 0.36); // Đỉnh lỗ tam giác trong
-            hole.lineTo(-0.5, -0.78); // Góc trái lỗ tam giác
-            hole.lineTo(0.5, -0.78); // Góc phải lỗ tam giác
+            hole.moveTo(-0.28, 0.02);
+            hole.lineTo(-0.54, -0.58);
+            hole.lineTo(-0.02, -0.58);
             hole.closePath();
             shape.holes.push(hole);
 
             // 3. Đúc khối 3D với mặt vát (Bevel) rộng ở cạnh trong để bắt dải tán sắc cầu vồng
+            const curveSegments = 12;
             const extrudeSettings: THREE.ExtrudeGeometryOptions = {
+                curveSegments,
                 steps: 2,
                 depth: 0.52,
                 bevelEnabled: true,
                 bevelThickness: 0.14,
-                bevelSize: 0.1,
+                bevelSize: 0.045,
                 bevelOffset: 0,
-                bevelSegments: 8,
+                bevelSegments: 1,
             };
 
             const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
@@ -2917,15 +3388,7 @@
                 new THREE.Vector2(-0.52, -0.8),
                 new THREE.Vector2(0.52, -0.8),
             ];
-            const innerPath = [
-                new THREE.Vector2(0, 0.34),
-                new THREE.Vector2(-0.48, -0.76),
-                new THREE.Vector2(0.48, -0.76),
-            ];
-
             const shape = new THREE.Shape(outerPath);
-            const hole = new THREE.Path(innerPath);
-            shape.holes.push(hole);
 
             const geo = new THREE.ExtrudeGeometry(shape, {
                 depth: 0.48,
@@ -2938,7 +3401,7 @@
         const innerPrismBevelMat = new THREE.ShaderMaterial({
             transparent: true,
             side: THREE.DoubleSide,
-            blending: THREE.AdditiveBlending,
+            blending: THREE.NormalBlending,
             depthWrite: false,
             uniforms: {
                 uTime: { value: 0 },
@@ -2963,16 +3426,17 @@
           float normAngle = fract((angle / 6.28318) + 0.65 + sin(uTime * 2.416) * 0.08);
 
           // Gradient quang phổ: Cyan (#00f0ff) -> Vàng (#ffea00) -> Cam (#ff5500) -> Đỏ Hồng (#ff00aa)
-          vec3 colCyan = vec3(0.0, 0.94, 1.0);
-          vec3 colYellow = vec3(1.0, 0.92, 0.0);
-          vec3 colOrange = vec3(1.0, 0.33, 0.0);
-          vec3 colRed = vec3(1.0, 0.0, 0.55);
+          vec3 colCyan = vec3(0.05, 0.68, 1.0);
+          vec3 colViolet = vec3(0.38, 0.25, 0.95);
+          vec3 colMagenta = vec3(0.98, 0.22, 0.78);
+          vec3 colIce = vec3(0.72, 0.84, 1.0);
 
-          vec3 col = mix(colCyan, colYellow, smoothstep(0.0, 0.33, normAngle));
-          col = mix(col, colOrange, smoothstep(0.33, 0.66, normAngle));
-          col = mix(col, colRed, smoothstep(0.66, 1.0, normAngle));
+          vec3 col = mix(colCyan, colViolet, smoothstep(0.0, 0.33, normAngle));
+          col = mix(col, colMagenta, smoothstep(0.33, 0.66, normAngle));
+          col = mix(col, colIce, smoothstep(0.66, 1.0, normAngle));
 
-          gl_FragColor = vec4(col, 0.85);
+          col *= (0.48 + 0.52 * smoothstep(0.08, 0.42, length(vPos.xy))) * 0.72;
+          gl_FragColor = vec4(col, 0.78);
         }
       `,
         });
@@ -2982,7 +3446,8 @@
             innerPrismBevelGeo,
             innerPrismBevelMat,
         );
-        innerPrismBevelMesh.position.set(0, -0.21, 0);
+        innerPrismBevelMesh.position.set(-0.28, -0.28, 0);
+        innerPrismBevelMesh.scale.set(0.49, 0.51, 1.0);
 
         const prismGroup = new THREE.Group();
         // Vị trí xuất phát ban đầu: Hyperspace dive từ gần camera Z = 2.8, scale siêu nhỏ 0.06
@@ -2991,35 +3456,116 @@
         prismGroup.rotation.set(-0.25, 0.0, 0.45);
         scene.add(prismGroup);
 
-        const { normalTex, colorTex } = createAlcheIceMaps(9.0);
+        const { normalTex, roughnessTex, grooveGlowTex, colorTex } =
+            createAlcheIceMaps(
+                9.0,
+                hardwareTier === "LOW" ? 512 : 1024,
+                1.0,
+            );
 
         const mainLogoMaterial = new THREE.MeshPhysicalMaterial({
             map: colorTex, // Áp dụng sắc Tím Indigo + mảng băng tối hữu cơ
-            color: new THREE.Color(hardwareTier === "LOW" ? "#1e1b4b" : "#ffffff"), // Giữ hệ số nhân tối ở LOW tier để tránh bị trắng sữa
-            emissive: new THREE.Color("#2e1a8a"), // Nền phát sáng Tím Indigo sâu để thân chữ A không bao giờ bị đen xỉn
-            emissiveMap: colorTex,
+            color: new THREE.Color(
+                hardwareTier === "LOW" ? "#1e1b4b" : "#ffffff",
+            ),
+            emissive: new THREE.Color("#2e1a8a"),
+            emissiveMap: grooveGlowTex,
             emissiveIntensity: hardwareTier === "LOW" ? 0.24 : 0.48,
-            transmission: hardwareTier === "LOW" ? 0.0 : 1.0, // LOW tier fallback skips expensive multi-pass transmission
+            transmission: hardwareTier === "LOW" ? 0.0 : 0.1,
             opacity: hardwareTier === "LOW" ? 0.6 : 1.0,
             transparent: true,
             metalness: 0.0, // BẮT BUỘC = 0.0 (Không làm đục kính)
-            roughness: hardwareTier === "LOW" ? 0.08 : 0.02, // Bắt đầu siêu trong suốt lấp lánh như kim cương
+            roughness: hardwareTier === "LOW" ? 0.2 : 0.22,
             ior: 1.46, // Bẻ cong nét chữ trắng phía sau thành vòng cung quanh lỗ tam giác
             thickness: 3.1, // Độ dày quang học lớn để đẩy mạnh khúc xạ
-            dispersion: hardwareTier === "LOW" ? 0.0 : 18.0, // Capped dispersion for smooth frame times
+            dispersion: hardwareTier === "LOW" ? 0.0 : 18.0,
             attenuationColor: new THREE.Color("#4338ca"), // Nhuộm tia sáng đi qua thành màu Tím Indigo
             attenuationDistance: 1.65,
             specularIntensity: hardwareTier === "LOW" ? 0.75 : 1.0,
             specularColor: new THREE.Color("#a5b4fc"),
             envMapIntensity: hardwareTier === "LOW" ? 0.9 : 2.2,
-            clearcoat: 0.25, // Giữ thấp để mặt trước có chất nhám băng mờ, không bị bóng nhựa
+            clearcoat: hardwareTier === "LOW" ? 0.38 : 0.55,
             clearcoatRoughness: 0.22,
             normalMap: normalTex,
+            roughnessMap: roughnessTex,
             normalScale: new THREE.Vector2(0.42, 0.42), // Làm viền vòng cung chữ trắng phía sau xé nhòe tự nhiên như băng đúc
         } as any);
 
+        const mainLogoSideMaterial = new THREE.MeshPhysicalMaterial({
+            map: colorTex,
+            color: new THREE.Color("#ffffff"),
+            emissive: new THREE.Color("#a9c9ff"),
+            emissiveMap: grooveGlowTex,
+            emissiveIntensity: 0.3,
+            metalness: 0.42,
+            roughness: 0.24,
+            specularIntensity: 1.0,
+            specularColor: new THREE.Color("#9bb8ff"),
+            envMapIntensity: 0.9,
+            clearcoat: 0.68,
+            clearcoatRoughness: 0.12,
+            normalMap: normalTex,
+            roughnessMap: roughnessTex,
+            opacity: 1,
+            transparent: false,
+        });
+
+        let referenceLogoTexture: THREE.CanvasTexture | null = null;
+        let referenceLogoTextureActive = false;
+        let logoResourcesDisposed = false;
+
+        const installReferenceLogoTexture = (image: HTMLImageElement) => {
+            const sourceWidth = image.naturalWidth || image.width;
+            const sourceHeight = image.naturalHeight || image.height;
+            const maxWidth = hardwareTier === "LOW" ? 512 : 768;
+            const width = Math.min(maxWidth, sourceWidth);
+            const height = Math.round(width * sourceHeight / sourceWidth);
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext("2d");
+            if (!context) {
+                console.error("[ThreeCanvas] Could not create the A reference texture canvas.");
+                return;
+            }
+            context.drawImage(image, 0, 0, width, height);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.anisotropy = Math.min(
+                renderer.capabilities.getMaxAnisotropy(),
+                hardwareTier === "LOW" ? 2 : 4,
+            );
+
+            referenceLogoTexture?.dispose();
+            referenceLogoTexture = texture;
+            mainLogoMaterial.map = texture;
+            mainLogoMaterial.color.set("#ffffff");
+            mainLogoMaterial.opacity = 1.0;
+            mainLogoMaterial.needsUpdate = true;
+            if (!referenceLogoTextureActive) {
+                colorTex.dispose();
+                referenceLogoTextureActive = true;
+            }
+        };
+
+        new THREE.ImageLoader().load(
+            "/assets/adolsoft-a-reference.png",
+            (image) => {
+                if (logoResourcesDisposed) return;
+                installReferenceLogoTexture(image);
+            },
+            undefined,
+            (error) => {
+                console.error("[ThreeCanvas] Failed to load the A reference texture.", error);
+            },
+        );
+
         const mainLogoGeo = createSculptedAlcheLetterAGeometry();
-        const mainLogoMesh = new THREE.Mesh(mainLogoGeo, mainLogoMaterial);
+        const mainLogoMesh = new THREE.Mesh(mainLogoGeo, [
+            mainLogoMaterial,
+            mainLogoSideMaterial,
+        ]);
         mainLogoMesh.position.set(0, 0, 0);
         mainLogoMesh.rotation.set(0.95, -Math.PI * 1.65, -0.65);
         mainLogoMesh.renderOrder = 1;
@@ -3657,8 +4203,9 @@
             });
             // Hide underlying 3D card mesh so there is no dark overhang behind the HTML viewport frame
             cardMeshes.forEach((m) => { m.visible = false; });
-            const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-            const allowAutoplay = !prefersReduced && !topicVideoUserPaused;
+            const prefersReducedMotion =
+                window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+            const allowAutoplay = !prefersReducedMotion && !topicVideoUserPaused;
             if (allowAutoplay && topicIntroVideo.paused) {
                 topicIntroVideo.play().catch(() => {});
                 if (topicVideoToggle) topicVideoToggle.textContent = "❚❚";
@@ -3842,7 +4389,7 @@
             backTextMesh.scale.set(0.08, 0.08, 1.0);
             backTextMesh.rotation.set(1.5, 0.0, -0.2);
             backTextMat.opacity = 0.0;
-            backTextMat.color.set("#c8ff00");
+            backTextMat.color.set("#f2f6ff");
 
             const tl = gsap.timeline({
                 onComplete: () => {
@@ -4044,8 +4591,8 @@
             tl.to(
                 backTextMat.color,
                 {
-                    r: 1.0,
-                    g: 1.0,
+                    r: 0.95,
+                    g: 0.97,
                     b: 1.0,
                     duration: 1.05,
                     ease: "power2.out",
@@ -5141,6 +5688,7 @@
 
         document.addEventListener("astro:before-swap", () => {
             isRunning = false;
+            logoResourcesDisposed = true;
             if (rafId !== null) {
                 cancelAnimationFrame(rafId);
                 rafId = null;
@@ -5158,8 +5706,16 @@
             renderer.dispose();
             mainLogoGeo.dispose();
             mainLogoMaterial.dispose();
+            mainLogoSideMaterial.dispose();
             normalTex.dispose();
-            colorTex.dispose();
+            roughnessTex.dispose();
+            grooveGlowTex.dispose();
+            if (referenceLogoTexture) {
+                referenceLogoTexture.dispose();
+            } else {
+                colorTex.dispose();
+            }
+            referenceLogoTexture = null;
             innerPrismBevelGeo.dispose();
             innerPrismBevelMat.dispose();
             if (pane) pane.dispose();
