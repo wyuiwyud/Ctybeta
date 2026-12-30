@@ -2221,9 +2221,30 @@
                 );
 
                 // Sắc Tím Lam Indigo chuẩn Alche Studio
-                colData[idx] = Math.floor(150 * darkFactor + 24); // R
-                colData[idx + 1] = Math.floor(132 * darkFactor + 25); // G
-                colData[idx + 2] = Math.floor(226 * darkFactor + 24); // B
+                const cyberWave =
+                    Math.sin((u * 7.2 + v * 4.8 + organicPatch) * Math.PI) *
+                    0.5 +
+                    0.5;
+                const cyanVein = Math.max(
+                    0,
+                    1 -
+                        Math.abs(v - (0.24 + Math.sin(u * 8.0 + nLarge) * 0.08)),
+                );
+                colData[idx] = Math.floor(
+                    62 * darkFactor +
+                        72 * cyberWave +
+                        36 * cyanVein,
+                );
+                colData[idx + 1] = Math.floor(
+                    92 * darkFactor +
+                        72 * cyberWave +
+                        132 * cyanVein,
+                );
+                colData[idx + 2] = Math.floor(
+                    188 * darkFactor +
+                        62 * cyberWave +
+                        82 * cyanVein,
+                );
                 colData[idx + 3] = 255;
             }
         }
@@ -2653,40 +2674,91 @@
             ctx.lineWidth = 4;
             ctx.strokeText("WORKS", cx, cy + 18);
         } else {
-            const fontSize = 190;
-            const centerGap = c.width * 0.28;
-            ctx.font = `900 ${fontSize}px "Syne", "Inter", "Arial Black", sans-serif`;
-            ctx.textAlign = "right";
+            let fontSize = 205;
+            try {
+                (ctx as any).letterSpacing = "18px";
+            } catch (e) {}
+            ctx.font = `900 ${fontSize}px "Syne", "Eurostile", "Inter", "Arial Black", sans-serif`;
+            ctx.textAlign = "center";
             ctx.textBaseline = "middle";
+
+            let textMetrics = ctx.measureText(brandWord);
+            const maxWordWidth = c.width - 210;
+            if (textMetrics.width > maxWordWidth) {
+                fontSize = Math.floor(
+                    fontSize * (maxWordWidth / textMetrics.width),
+                );
+                ctx.font = `900 ${fontSize}px "Syne", "Eurostile", "Inter", "Arial Black", sans-serif`;
+                textMetrics = ctx.measureText(brandWord);
+            }
+
+            // Low-center optical weight, expanded geometric rhythm and a 0.5px
+            // chromatic fringe that keeps the complete ADOLSOFT spine readable.
+            ctx.save();
+            ctx.shadowColor = "rgba(116, 171, 255, 0.56)";
+            ctx.shadowBlur = 18;
+            ctx.globalAlpha = 0.72;
+            ctx.fillStyle = "rgba(245, 113, 255, 0.72)";
+            ctx.fillText(brandWord, cx - 3.2, cy + 9);
+            ctx.fillStyle = "rgba(91, 220, 255, 0.72)";
+            ctx.fillText(brandWord, cx + 3.2, cy + 9);
+            ctx.restore();
+
+            // Indigo chrome extrusion, offset one thin depth step behind the face.
+            ctx.save();
+            ctx.fillStyle = "#0D152D";
+            ctx.shadowColor = "rgba(78, 117, 255, 0.42)";
+            ctx.shadowBlur = 8;
+            ctx.fillText(brandWord, cx + 7, cy + 18);
+            ctx.restore();
+
             const textGrad = ctx.createLinearGradient(
                 0,
-                cy - fontSize * 0.5,
+                cy - fontSize * 0.52,
                 0,
                 cy + fontSize * 0.5,
             );
-            textGrad.addColorStop(0, "#FFFFFF");
-            textGrad.addColorStop(0.55, "#F2F6FF");
-            textGrad.addColorStop(1, "#DEE9FF");
+            textGrad.addColorStop(0, "#F7FAFF");
+            textGrad.addColorStop(0.18, "#EAEFF8");
+            textGrad.addColorStop(0.48, "#C9D8ED");
+            textGrad.addColorStop(0.66, "#F1F6FF");
+            textGrad.addColorStop(1, "#AAB8D1");
             ctx.fillStyle = textGrad;
-            ctx.shadowColor = "rgba(164, 194, 255, 0.34)";
-            ctx.shadowBlur = 14;
-            try {
-                (ctx as any).letterSpacing = "10px";
-            } catch (e) {}
-            ctx.fillText("ADO", cx - centerGap * 0.5, cy + 6);
-            ctx.textAlign = "left";
-            ctx.fillText("OFT", cx + centerGap * 0.5, cy + 6);
+            ctx.shadowColor = "rgba(166, 194, 255, 0.5)";
+            ctx.shadowBlur = 12;
+            ctx.fillText(brandWord, cx, cy + 6);
             ctx.shadowBlur = 0;
 
-            // Clean Alpha Bleeding for ADOLSOFT
-            const imgData = ctx.getImageData(0, 0, c.width, c.height);
-            const data = imgData.data;
-            for (let i = 0; i < data.length; i += 4) {
-                data[i] = 255;
-                data[i + 1] = 255;
-                data[i + 2] = 255;
+            // Ice-violet reflection bands clipped inside the complete word.
+            ctx.save();
+            ctx.globalCompositeOperation = "source-atop";
+            const faceReflection = ctx.createLinearGradient(0, cy - 130, c.width, cy + 130);
+            faceReflection.addColorStop(0, "rgba(82, 183, 255, 0.28)");
+            faceReflection.addColorStop(0.28, "rgba(232, 247, 255, 0.08)");
+            faceReflection.addColorStop(0.52, "rgba(143, 104, 255, 0.22)");
+            faceReflection.addColorStop(0.72, "rgba(235, 246, 255, 0.12)");
+            faceReflection.addColorStop(1, "rgba(89, 214, 255, 0.28)");
+            ctx.fillStyle = faceReflection;
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            ctx.strokeStyle = "rgba(11, 21, 45, 0.32)";
+            ctx.lineWidth = 2;
+            for (let y = cy - 96; y < cy + 112; y += 18) {
+                ctx.beginPath();
+                ctx.moveTo(80, y);
+                ctx.lineTo(c.width - 80, y + 18);
+                ctx.stroke();
             }
-            ctx.putImageData(imgData, 0, 0);
+            ctx.restore();
+
+            // Fine Fresnel edge and a bright zero-cut bevel highlight.
+            ctx.strokeStyle = "rgba(233, 247, 255, 0.96)";
+            ctx.lineWidth = 2.2;
+            ctx.strokeText(brandWord, cx, cy + 6);
+            ctx.strokeStyle = "rgba(112, 145, 255, 0.68)";
+            ctx.lineWidth = 0.9;
+            ctx.strokeText(brandWord, cx + 1.2, cy + 7.2);
+
         }
 
         const texture = new THREE.CanvasTexture(c);
@@ -2705,6 +2777,18 @@
         img.src = `/assets/cards/liquid_full_${i}.jpg`;
         cardBgImages.push(img);
     }
+    const centerCardReference = new Image();
+    centerCardReference.src = "/assets/cards/kidcore-center-card.png";
+    const domain01Reference = new Image();
+    domain01Reference.src = "/assets/cards/custom/domain-01.png";
+    const domain02Reference = new Image();
+    domain02Reference.src = "/assets/cards/custom/domain-02.png";
+    const domain04Reference = new Image();
+    domain04Reference.src = "/assets/cards/custom/domain-04.png";
+    const domain06Reference = new Image();
+    domain06Reference.src = "/assets/cards/custom/domain-06.png";
+    const domain05Reference = new Image();
+    domain05Reference.src = "/assets/cards/custom/domain-05.png";
 
     function drawCardContent(
         ctx: CanvasRenderingContext2D,
@@ -2712,131 +2796,35 @@
         domain: DomainItem,
         idx: number,
     ) {
-        // 1. Draw 100% Full-Cover Liquid Glass Chromatic Sculpture
-        const bgImg = cardBgImages[idx] || cardBgImages[0];
-        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-            ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-        } else {
-            // Fallback dark gradient base
-            const bgGrad = ctx.createLinearGradient(
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const fallback = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        fallback.addColorStop(0, "#dfeaff");
+        fallback.addColorStop(0.5, "#91b9ff");
+        fallback.addColorStop(1, "#4b70d9");
+        ctx.fillStyle = fallback;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const cardReference =
+            idx === 0
+                ? domain01Reference
+                : idx === 1
+                  ? domain02Reference
+                  : idx === 3
+                    ? domain04Reference
+                  : idx === 4
+                    ? domain05Reference
+                  : idx === 5
+                    ? domain06Reference
+                  : centerCardReference;
+        if (cardReference.complete && cardReference.naturalWidth > 0) {
+            ctx.drawImage(
+                cardReference,
                 0,
                 0,
                 canvas.width,
                 canvas.height,
             );
-            bgGrad.addColorStop(0, "#060912");
-            bgGrad.addColorStop(0.5, "#0a0e1c");
-            bgGrad.addColorStop(1, "#04070e");
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
-
-        // 2. Optical Glass Scrim (Tạo độ trong kính tối nhẹ bên trái để chữ nổi bật 100% trên nền chất lỏng)
-        const glassOverlay = ctx.createLinearGradient(0, 0, canvas.width, 0);
-        glassOverlay.addColorStop(0, "rgba(4, 7, 14, 0.72)");
-        glassOverlay.addColorStop(0.48, "rgba(4, 7, 14, 0.42)");
-        glassOverlay.addColorStop(0.85, "rgba(4, 7, 14, 0.08)");
-        glassOverlay.addColorStop(1, "rgba(4, 7, 14, 0.22)");
-        ctx.fillStyle = glassOverlay;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // 3. Subtle CAD architectural background grid
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 64) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, canvas.height);
-            ctx.stroke();
-        }
-        for (let y = 0; y < canvas.height; y += 64) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(canvas.width, y);
-            ctx.stroke();
-        }
-
-        // 4. Subtle dark legibility scrim + minimal CAD corner ticks (rgba(255,255,255,0.35))
-        const scrim = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        scrim.addColorStop(0.0, "rgba(9, 13, 22, 0.55)");
-        scrim.addColorStop(0.5, "rgba(9, 13, 22, 0.25)");
-        scrim.addColorStop(1.0, "rgba(9, 13, 22, 0.75)");
-        ctx.fillStyle = scrim;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const m = 64;
-        const len = 26;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(m, m + len);
-        ctx.lineTo(m, m);
-        ctx.lineTo(m + len, m);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(canvas.width - m - len, m);
-        ctx.lineTo(canvas.width - m, m);
-        ctx.lineTo(canvas.width - m, m + len);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(m, canvas.height - m - len);
-        ctx.lineTo(m, canvas.height - m);
-        ctx.lineTo(m + len, canvas.height - m);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(canvas.width - m - len, canvas.height - m);
-        ctx.lineTo(canvas.width - m, canvas.height - m);
-        ctx.lineTo(canvas.width - m, canvas.height - m - len);
-        ctx.stroke();
-
-        // 5. Razor-Sharp Typography with Drop Shadows for Extreme Legibility over Fluid Art
-        ctx.shadowColor = "rgba(0, 0, 0, 0.96)";
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 6;
-
-        // Category / Domain Index Tag
-        ctx.font = '700 30px "JetBrains Mono", monospace';
-        ctx.fillStyle = domain.accent;
-        ctx.fillText(
-            `■ ${domain.index} // ${domain.label || domain.category}`,
-            120,
-            155,
-        );
-
-        if (idx < 4) {
-            // 4 thẻ đầu: Tên chủ đề đã có ở Header HUD phía trên nên không để tên chủ đề trong thẻ
-            ctx.font = '600 52px "Inter", sans-serif';
-            ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-            const subMaxWidth = canvas.width - 280;
-            const subWidth = ctx.measureText(domain.subtitle).width;
-            if (subWidth > subMaxWidth) {
-                const subFontSize = 52 * (subMaxWidth / subWidth);
-                ctx.font = `600 ${subFontSize}px "Inter", sans-serif`;
-            }
-            ctx.fillText(domain.subtitle, 120, 310);
-        } else {
-            // Title (Solid, Crisp, Architectural Typography)
-            ctx.font = '800 132px "Syne", sans-serif';
-            const titleMaxWidth = canvas.width - 280;
-            const titleWidth = ctx.measureText(domain.title).width;
-            if (titleWidth > titleMaxWidth) {
-                const titleFontSize = 132 * (titleMaxWidth / titleWidth);
-                ctx.font = `800 ${titleFontSize}px "Syne", sans-serif`;
-            }
-            ctx.fillStyle = "#ffffff";
-            ctx.fillText(domain.title, 120, 375);
-
-            // Subtitle
-            ctx.font = '500 40px "Inter", sans-serif';
-            ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-            ctx.fillText(domain.subtitle, 120, 465);
-        }
-
-        ctx.shadowBlur = 0; // reset shadow
-
-        // Metric pill & CTA hint are rendered cleanly by the HTML #topic-video-overlay
-        // to prevent duplicate/ghosted bottom lines underneath the video frame.
     }
 
     function createCurvedCardTexture(
@@ -2858,10 +2846,21 @@
         tex.anisotropy = 8;
         tex.needsUpdate = true;
 
-        // If image was not yet loaded into cache, re-draw once it finishes loading
-        const bgImg = cardBgImages[idx] || cardBgImages[0];
-        if (bgImg && (!bgImg.complete || bgImg.naturalWidth === 0)) {
-            bgImg.addEventListener("load", () => {
+        // Re-draw once the shared reference is available from the asset cache.
+        const cardReference =
+            idx === 0
+                ? domain01Reference
+                : idx === 1
+                  ? domain02Reference
+                  : idx === 3
+                    ? domain04Reference
+                  : idx === 4
+                    ? domain05Reference
+                  : idx === 5
+                    ? domain06Reference
+                  : centerCardReference;
+        if (!cardReference.complete || cardReference.naturalWidth === 0) {
+            cardReference.addEventListener("load", () => {
                 drawCardContent(ctx, canvas, domain, idx);
                 tex.needsUpdate = true;
             });
@@ -2938,6 +2937,16 @@
         const prismAmberLight = new THREE.PointLight(0xff6a00, 36, 6.0);
         prismAmberLight.position.set(0.42, -0.15, -0.65);
         scene.add(prismAmberLight);
+
+        // Thin spectral rim lights: separated wavelengths produce a restrained
+        // glass-prism rainbow without changing the sculpture's base geometry.
+        const prismRedLight = new THREE.PointLight(0xff3b81, 12, 5.2);
+        prismRedLight.position.set(-1.25, -0.85, 1.8);
+        scene.add(prismRedLight);
+
+        const prismGreenLight = new THREE.PointLight(0x62ffce, 10, 5.2);
+        prismGreenLight.position.set(1.25, 0.95, 1.5);
+        scene.add(prismGreenLight);
 
         // 2. Ánh sáng định hướng mặt trước (TUYỆT ĐỐI KHÔNG dùng PointLight phía trước để tránh điểm lóa mắt)
         const frontIndigoDirLight = new THREE.DirectionalLight(0x6366f1, 3.8);
@@ -3223,17 +3232,52 @@
         // C. CRISP VECTOR-GRADE BRAND TEXT ("ADOLSOFT") AT Z = -1.25
         // Perfect Padding & Framing: Zero Edge Clipping, No Halos, DepthWrite: false
         // --------------------------------------------------------------------------
-        const backTextGeo = new THREE.PlaneGeometry(11.2, 2.9);
-        const backTextMat = new THREE.MeshBasicMaterial({
+        const backTextGeo = new THREE.PlaneGeometry(12.8, 3.2);
+        const backTextMat = new THREE.MeshPhysicalMaterial({
             map: createRazorSharpBrandTexture("ADOLSOFT"),
             transparent: true,
             opacity: 0.0,
             toneMapped: false,
             alphaTest: 0.01,
             depthWrite: false,
+            metalness: 0.28,
+            roughness: 0.16,
+            clearcoat: 0.95,
+            clearcoatRoughness: 0.08,
+            iridescence: hardwareTier === "LOW" ? 0 : 0.72,
+            iridescenceIOR: 1.28,
+            iridescenceThicknessRange: [90, 420],
+            specularIntensity: 1.0,
+            specularColor: new THREE.Color("#dbeaff"),
+            envMapIntensity: 2.2,
         });
 
-        const backTextMesh = new THREE.Mesh(backTextGeo, backTextMat);
+        const backTextMesh = new THREE.Group();
+        const backTextFace = new THREE.Mesh(backTextGeo, backTextMat);
+        backTextFace.renderOrder = 3;
+        backTextMesh.add(backTextFace);
+
+        const backTextSideMat = new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color("#0D152D"),
+            map: backTextMat.map,
+            transparent: true,
+            opacity: 0.82,
+            depthWrite: false,
+            metalness: 0.72,
+            roughness: 0.12,
+            clearcoat: 0.8,
+            clearcoatRoughness: 0.1,
+            emissive: new THREE.Color("#1d2e63"),
+            emissiveIntensity: 0.32,
+        });
+        for (const depthStep of [0.12, 0.18]) {
+            const side = new THREE.Mesh(backTextGeo, backTextSideMat);
+            side.position.z = -depthStep;
+            side.position.x = depthStep * 0.32;
+            side.position.y = -depthStep * 0.28;
+            side.renderOrder = 1;
+            backTextMesh.add(side);
+        }
         // Vị trí xuất phát ngầm dưới đường chân trời để kích nổ hiệu ứng phóng vút lên
         backTextMesh.position.set(0, -2.5, -1.25);
         backTextMesh.scale.set(0.08, 0.08, 1.0);
@@ -3471,21 +3515,24 @@
             emissive: new THREE.Color("#2e1a8a"),
             emissiveMap: grooveGlowTex,
             emissiveIntensity: hardwareTier === "LOW" ? 0.24 : 0.48,
-            transmission: hardwareTier === "LOW" ? 0.0 : 0.1,
+            transmission: hardwareTier === "LOW" ? 0.12 : 0.58,
             opacity: hardwareTier === "LOW" ? 0.6 : 1.0,
             transparent: true,
             metalness: 0.0, // BẮT BUỘC = 0.0 (Không làm đục kính)
-            roughness: hardwareTier === "LOW" ? 0.2 : 0.22,
-            ior: 1.46, // Bẻ cong nét chữ trắng phía sau thành vòng cung quanh lỗ tam giác
-            thickness: 3.1, // Độ dày quang học lớn để đẩy mạnh khúc xạ
-            dispersion: hardwareTier === "LOW" ? 0.0 : 18.0,
-            attenuationColor: new THREE.Color("#4338ca"), // Nhuộm tia sáng đi qua thành màu Tím Indigo
-            attenuationDistance: 1.65,
+            roughness: hardwareTier === "LOW" ? 0.18 : 0.075,
+            ior: 1.52, // Lớp thuỷ tinh có độ khúc xạ cao hơn
+            thickness: hardwareTier === "LOW" ? 2.4 : 4.8,
+            dispersion: hardwareTier === "LOW" ? 0.0 : 42.0,
+            attenuationColor: new THREE.Color("#8ea8ff"),
+            attenuationDistance: 2.25,
             specularIntensity: hardwareTier === "LOW" ? 0.75 : 1.0,
             specularColor: new THREE.Color("#a5b4fc"),
-            envMapIntensity: hardwareTier === "LOW" ? 0.9 : 2.2,
-            clearcoat: hardwareTier === "LOW" ? 0.38 : 0.55,
-            clearcoatRoughness: 0.22,
+            envMapIntensity: hardwareTier === "LOW" ? 1.0 : 3.35,
+            clearcoat: hardwareTier === "LOW" ? 0.45 : 1.0,
+            clearcoatRoughness: 0.065,
+            iridescence: hardwareTier === "LOW" ? 0.0 : 0.92,
+            iridescenceIOR: 1.32,
+            iridescenceThicknessRange: [120, 620],
             normalMap: normalTex,
             roughnessMap: roughnessTex,
             normalScale: new THREE.Vector2(0.42, 0.42), // Làm viền vòng cung chữ trắng phía sau xé nhòe tự nhiên như băng đúc
@@ -3529,6 +3576,80 @@
                 return;
             }
             context.drawImage(image, 0, 0, width, height);
+
+            // Hybrid cyberpop surface: retain the sculpted reference silhouette
+            // while compositing neon chrome ribbons and purple-cyan reflections.
+            context.save();
+            context.globalCompositeOperation = "screen";
+
+            const lx = width * 0.24;
+            const ly = height * 0.18;
+            const cyanViolet = context.createRadialGradient(
+                lx,
+                ly,
+                0,
+                lx,
+                ly,
+                width * 0.42,
+            );
+            cyanViolet.addColorStop(0, "rgba(191, 224, 255, 0.72)");
+            cyanViolet.addColorStop(0.22, "rgba(82, 143, 255, 0.5)");
+            cyanViolet.addColorStop(0.58, "rgba(128, 68, 255, 0.32)");
+            cyanViolet.addColorStop(1, "rgba(35, 12, 90, 0)");
+            context.fillStyle = cyanViolet;
+            context.fillRect(0, 0, width, height);
+
+            const ribbonGradient = context.createLinearGradient(
+                width * 0.12,
+                height * 0.1,
+                width * 0.9,
+                height * 0.82,
+            );
+            ribbonGradient.addColorStop(0, "rgba(86, 231, 255, 0.92)");
+            ribbonGradient.addColorStop(0.34, "rgba(98, 118, 255, 0.88)");
+            ribbonGradient.addColorStop(0.62, "rgba(184, 93, 255, 0.78)");
+            ribbonGradient.addColorStop(0.82, "rgba(255, 86, 202, 0.6)");
+            ribbonGradient.addColorStop(1, "rgba(111, 240, 255, 0.82)");
+            context.strokeStyle = ribbonGradient;
+            context.lineCap = "round";
+            context.lineJoin = "round";
+
+            for (let i = 0; i < 9; i++) {
+                const y = height * (0.24 + i * 0.058);
+                context.lineWidth =
+                    (i % 3 === 0 ? 3.2 : 1.25) * Math.max(1, width / 768);
+                context.beginPath();
+                context.moveTo(width * 0.09, y);
+                context.bezierCurveTo(
+                    width * (0.25 + i * 0.008),
+                    y - height * 0.07,
+                    width * (0.54 - i * 0.006),
+                    y + height * (0.11 - i * 0.004),
+                    width * 0.86,
+                    y - height * 0.04,
+                );
+                context.stroke();
+            }
+
+            context.globalCompositeOperation = "lighter";
+            context.lineWidth = 0.9 * Math.max(1, width / 768);
+            context.strokeStyle = "rgba(145, 238, 255, 0.65)";
+            for (let i = 0; i < 7; i++) {
+                const offset = i * width * 0.032;
+                context.beginPath();
+                context.moveTo(width * 0.18 + offset, height * 0.08);
+                context.bezierCurveTo(
+                    width * 0.48,
+                    height * (0.28 + i * 0.045),
+                    width * 0.3,
+                    height * (0.62 + i * 0.025),
+                    width * (0.66 + i * 0.018),
+                    height * 0.92,
+                );
+                context.stroke();
+            }
+
+            context.restore();
 
             const texture = new THREE.CanvasTexture(canvas);
             texture.colorSpace = THREE.SRGBColorSpace;
@@ -3760,13 +3881,13 @@
         float aspect = 1.563636;
         vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
         vec2 b = vec2(aspect * 0.5, 0.5); // Nửa kích thước hộp theo tọa độ chuẩn
-        float radius = 0.092;              // Bán kính bo góc chuẩn Apple Squircle
+        float radius = 0.13;               // Bo góc tròn rõ, không để mép plane lộ góc vuông
 
         // 2. Tính khoảng cách SDF
         float dist = sdRoundedBox(p, b, radius);
 
         // 3. Crisp anti-aliased viewport edge + single hairline stroke (rgba(255,255,255,0.16))
-        float aa = fwidth(dist);
+        float aa = fwidth(dist) * 1.25;
         float cardMask = 1.0 - smoothstep(-aa, aa, dist);
 
         if (cardMask <= 0.0005) {
@@ -3775,13 +3896,30 @@
 
         vec4 texColor = texture2D(uTexture, vUv);
 
-        float borderWidth = 0.0022;
-        float borderDist = abs(dist + borderWidth * 0.5) - borderWidth * 0.5;
-        float borderMask = 1.0 - smoothstep(-aa, aa, borderDist);
-        vec3 finalColor = mix(texColor.rgb, vec3(1.0), borderMask * 0.16);
+        vec3 finalColor = texColor.rgb;
 
-        // Interactive hover brightening
-        finalColor += uHover * 0.08;
+        // Crisp optical bands replace soft scanlines: enough motion for a live
+        // HUD surface without smearing the typography or liquid artwork.
+        float sweep = 1.0 - smoothstep(0.0, 0.055,
+            abs(vUv.x - fract(uTime * 0.105)));
+        float lowerEdge =
+            1.0 - smoothstep(0.0, 0.18, abs(vUv.y - 0.12));
+        float upperEdge =
+            1.0 - smoothstep(0.0, 0.12, abs(vUv.y - 0.88));
+        vec3 iceLight = vec3(0.82, 0.94, 1.0);
+
+        finalColor += iceLight * sweep * uHover * 0.14;
+        finalColor += iceLight * (lowerEdge + upperEdge) * uHover * 0.08;
+
+        float luminance = dot(finalColor, vec3(0.2126, 0.7152, 0.0722));
+        finalColor = mix(
+            vec3(luminance),
+            finalColor,
+            1.08 + uHover * 0.28
+        );
+        finalColor *= 1.0 + uHover * 0.13;
+        finalColor += vec3(0.025, 0.032, 0.040) * uHover;
+        finalColor = clamp(finalColor, 0.0, 1.0);
 
         gl_FragColor = vec4(finalColor, cardMask * texColor.a * uOpacity);
       }
@@ -4072,11 +4210,6 @@
                     .map((item) => {
                         if (item.isCta) {
                             return `
-              <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
-        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
-        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
         <button
                 type="button"
                 class="hud-interactive-tag inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-black transition-colors hover:bg-white/90"
@@ -4089,11 +4222,6 @@
             `;
                         }
                         return `
-            <!-- Subtle 4 CAD corner ticks (flat uniform 1px edges) -->
-        <span class="pointer-events-none absolute top-3 left-3 z-[3] h-3.5 w-3.5 border-t border-l border-white/35"></span>
-        <span class="pointer-events-none absolute top-3 right-3 z-[3] h-3.5 w-3.5 border-t border-r border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 left-3 z-[3] h-3.5 w-3.5 border-b border-l border-white/35"></span>
-        <span class="pointer-events-none absolute bottom-3 right-3 z-[3] h-3.5 w-3.5 border-b border-r border-white/35"></span>
         <button
               type="button"
               class="hud-interactive-tag inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-2 text-white/75 transition-colors hover:bg-white/10 hover:text-white"
@@ -5240,13 +5368,14 @@
             hardwareTier = "LOW";
             renderer.setPixelRatio(1.0);
             mainLogoMaterial.color.set("#1e1b4b");
-            mainLogoMaterial.transmission = 0.0;
+            mainLogoMaterial.transmission = 0.12;
             mainLogoMaterial.dispersion = 0.0;
             mainLogoMaterial.opacity = 0.6;
             mainLogoMaterial.emissiveIntensity = 0.24;
-            mainLogoMaterial.envMapIntensity = 0.9;
+            mainLogoMaterial.envMapIntensity = 1.0;
             mainLogoMaterial.roughness = 0.08;
             mainLogoMaterial.specularIntensity = 0.75;
+            mainLogoMaterial.iridescence = 0.0;
             mainLogoMaterial.needsUpdate = true;
         }
 
@@ -5295,15 +5424,15 @@
 
             // Color targets matching Image 1 (Blue), Image 4 (Cyan), Image 5 (Violet):
             mainLogoMaterial.emissive.setRGB(
-                0.08 * wBlue + 0.02 * wCyan + 0.28 * wViolet,
-                0.16 * wBlue + 0.32 * wCyan + 0.08 * wViolet,
-                0.52 * wBlue + 0.38 * wCyan + 0.52 * wViolet,
+                0.08 * wBlue + 0.02 * wCyan + 0.38 * wViolet,
+                0.16 * wBlue + 0.42 * wCyan + 0.10 * wViolet,
+                0.62 * wBlue + 0.48 * wCyan + 0.68 * wViolet,
             );
 
             mainLogoMaterial.attenuationColor.setRGB(
-                0.12 * wBlue + 0.03 * wCyan + 0.48 * wViolet,
-                0.22 * wBlue + 0.56 * wCyan + 0.12 * wViolet,
-                0.55 * wBlue + 0.68 * wCyan + 0.8 * wViolet,
+                0.12 * wBlue + 0.03 * wCyan + 0.58 * wViolet,
+                0.22 * wBlue + 0.68 * wCyan + 0.16 * wViolet,
+                0.68 * wBlue + 0.82 * wCyan + 0.92 * wViolet,
             );
 
             mainLogoMaterial.specularColor.setRGB(
@@ -5323,6 +5452,20 @@
             );
             prismCyanLight.intensity = 28 + Math.sin(prismCycle) * 6;
             prismAmberLight.intensity = 30 + Math.cos(prismCycle * 0.9) * 5;
+            prismRedLight.intensity =
+                (hardwareTier === "LOW" ? 4 : 12) +
+                Math.max(0, Math.sin(prismCycle + 0.7)) * 7;
+            prismGreenLight.intensity =
+                (hardwareTier === "LOW" ? 3 : 10) +
+                Math.max(0, Math.cos(prismCycle - 1.1)) * 6;
+            mainLogoMaterial.iridescence =
+                hardwareTier === "LOW"
+                    ? 0
+                    : 0.78 + Math.sin(prismCycle * 0.5) * 0.14;
+            mainLogoMaterial.dispersion =
+                hardwareTier === "LOW"
+                    ? 0
+                    : 34 + (Math.sin(prismCycle * 0.5) + 1) * 5;
 
             // 3. Liquid Glass "A" Monolith Continuous 3D Rotation Choreography
             rotationImpulse *= 0.94;
@@ -5555,6 +5698,13 @@
                     mesh.rotation.z = 0;
                     mesh.rotation.x = 0;
 
+                    const mat = cardMaterials[idx];
+                    const isHoveredCard = hoveredCard === mesh;
+                    const targetHoverScale = isHoveredCard ? 1.032 : 1.0;
+                    mesh.scale.x +=
+                        (targetHoverScale - mesh.scale.x) * 0.16;
+                    mesh.scale.y = mesh.scale.x;
+
                     const focusFactor = Math.cos(totalAngle);
                     const baseOpacity = THREE.MathUtils.clamp(
                         THREE.MathUtils.smoothstep(focusFactor, -0.35, 0.35),
@@ -5566,10 +5716,9 @@
                     // Các thẻ 2 bên xung quanh (focusFactor <= 0.88) sẽ mờ dần và ẩn đi khi thẻ giữa xuất hiện vệ tinh
                     const isCenterCard = focusFactor > 0.88;
                     const finalOpacity = isCenterCard
-                        ? baseOpacity
+                        ? 1.0
                         : baseOpacity * neighborCardsFadeFactor;
 
-                    const mat = cardMaterials[idx];
                     mat.uniforms.uTime.value = elapsed;
                     mat.uniforms.uScrollPos.value = scrollState.progress;
                     mat.uniforms.uScrollSpeed.value = 0.0;
