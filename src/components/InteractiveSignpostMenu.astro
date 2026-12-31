@@ -15,7 +15,7 @@ import StudioWorkspace from "./StudioWorkspace.astro";
     <!-- ========================================================================= -->
     <aside
         id="signpost-menu-totem"
-        class="fixed bottom-0 right-3 sm:right-6 md:right-10 z-[115] flex flex-col items-end transition-all duration-500 ease-out origin-bottom-right"
+        class="fixed bottom-0 right-3 sm:right-6 md:right-10 z-[115] flex flex-col items-end transition-all duration-500 ease-out origin-bottom-right is-minimized"
         aria-label="Interactive Navigation Signpost Menu"
     >
         <!-- Thanh điều khiển đỉnh cột (Totem Top Controller Pill) -->
@@ -206,7 +206,7 @@ import StudioWorkspace from "./StudioWorkspace.astro";
     <button
         type="button"
         id="taco-dock-trigger"
-        class="pointer-events-auto fixed bottom-5 right-5 z-[115] hidden items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#090d14]/90 backdrop-blur-md border border-white/20 text-white font-mono text-xs tracking-wider shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:border-white/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        class="pointer-events-auto fixed bottom-5 right-5 z-[115] flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#090d14]/90 backdrop-blur-md border border-white/20 text-white font-mono text-xs tracking-wider shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:border-white/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
         aria-label="Expand TACO Signpost Menu"
     >
         <div class="flex items-center gap-1.5">
@@ -215,10 +215,10 @@ import StudioWorkspace from "./StudioWorkspace.astro";
             <span class="w-2 h-2 rounded-full bg-[#f97316]"></span>
             <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
         </div>
-        <span class="font-['Syne'] font-bold tracking-widest text-[11px]">
+        <span class="taco-dock-label font-['Syne'] font-bold tracking-widest text-[11px]">
             TACO MENU
         </span>
-        <span class="text-white/40 text-[10px]">▲</span>
+        <span class="taco-dock-chevron text-white/40 text-[10px]">▲</span>
     </button>
 
     <!-- ========================================================================= -->
@@ -568,6 +568,147 @@ import StudioWorkspace from "./StudioWorkspace.astro";
 </div>
 
 <style>
+    #taco-dock-trigger {
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 40px;
+        border: 1px solid rgba(205, 229, 255, 0.58);
+        border-radius: 999px;
+        background:
+            linear-gradient(
+                118deg,
+                rgba(8, 18, 34, 0.98),
+                rgba(10, 14, 31, 0.96) 52%,
+                rgba(23, 13, 44, 0.97)
+            );
+        box-shadow:
+            0 10px 32px rgba(0, 0, 0, 0.68),
+            0 0 0 1px rgba(119, 115, 255, 0.2),
+            0 0 22px rgba(55, 155, 255, 0.24),
+            inset 0 1px 0 rgba(255, 255, 255, 0.46),
+            inset 0 -1px 0 rgba(109, 142, 255, 0.3);
+        transition:
+            transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-color 220ms ease,
+            box-shadow 220ms ease;
+    }
+
+    #taco-dock-trigger::before,
+    #taco-dock-trigger::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+    }
+
+    #taco-dock-trigger::before {
+        z-index: 0;
+        background: linear-gradient(
+            108deg,
+            transparent 12%,
+            rgba(111, 226, 255, 0.08) 31%,
+            rgba(255, 255, 255, 0.28) 46%,
+            rgba(177, 145, 255, 0.16) 57%,
+            transparent 78%
+        );
+        background-size: 220% 100%;
+        animation: taco-dock-sheen 6.5s ease-in-out infinite;
+    }
+
+    #taco-dock-trigger::after {
+        z-index: 0;
+        background:
+            radial-gradient(
+                ellipse 70% 190% at 26% 178%,
+                transparent 57%,
+                rgba(84, 224, 255, 0.72) 58%,
+                rgba(84, 224, 255, 0.16) 59%,
+                transparent 61%
+            ),
+            radial-gradient(
+                ellipse 72% 185% at 77% -78%,
+                transparent 58%,
+                rgba(191, 137, 255, 0.76) 59%,
+                rgba(191, 137, 255, 0.14) 60%,
+                transparent 62%
+            );
+        opacity: 0.72;
+        mix-blend-mode: screen;
+        animation: taco-dock-ribbons 7s ease-in-out infinite alternate;
+    }
+
+    #taco-dock-trigger > div,
+    #taco-dock-trigger > span {
+        position: relative;
+        z-index: 1;
+    }
+
+    #taco-dock-trigger > div span {
+        filter: drop-shadow(0 0 5px currentColor);
+    }
+
+    #taco-dock-trigger .taco-dock-label {
+        color: rgba(246, 250, 255, 0.96);
+        letter-spacing: 0.18em;
+        text-shadow:
+            0 0 10px rgba(107, 208, 255, 0.55),
+            0 1px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    #taco-dock-trigger .taco-dock-chevron {
+        color: rgba(173, 200, 255, 0.88);
+        text-shadow: 0 0 9px rgba(131, 151, 255, 0.9);
+    }
+
+    #taco-dock-trigger:hover {
+        transform: translateY(-3px) scale(1.035);
+        border-color: rgba(196, 231, 255, 0.9);
+        box-shadow:
+            0 13px 38px rgba(0, 0, 0, 0.72),
+            0 0 0 1px rgba(149, 132, 255, 0.36),
+            0 0 30px rgba(55, 175, 255, 0.38),
+            0 0 42px rgba(159, 91, 255, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.62),
+            inset 0 -1px 0 rgba(109, 142, 255, 0.38);
+    }
+
+    #taco-dock-trigger:active {
+        transform: scale(0.98);
+    }
+
+    #taco-dock-trigger:focus-visible {
+        outline: 2px solid rgba(123, 219, 255, 0.95);
+        outline-offset: 4px;
+    }
+
+    @keyframes taco-dock-sheen {
+        0%,
+        18% {
+            background-position: 150% 0;
+        }
+        58%,
+        100% {
+            background-position: -80% 0;
+        }
+    }
+
+    @keyframes taco-dock-ribbons {
+        from {
+            transform: translateX(-1.5%) skewX(-2deg);
+        }
+        to {
+            transform: translateX(1.5%) skewX(2deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #taco-dock-trigger::before,
+        #taco-dock-trigger::after {
+            animation: none;
+        }
+    }
+
     #signpost-graphic-wrapper {
         transform-origin: bottom center;
         transition: transform 0.3s ease-out;
@@ -892,6 +1033,9 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         });
 
         // 7. Thu nhỏ / Mở rộng Cột Biển Báo
+        let dockAutoHideTimer: number | undefined;
+        let isHiddenByScroll = false;
+
         if (minimizeBtn) {
             minimizeBtn.addEventListener("click", () => {
                 playSciFiChirp(400, "sine", 0.08);
@@ -906,11 +1050,28 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         if (dockTrigger) {
             dockTrigger.addEventListener("click", () => {
                 playConfirmSound();
-                if (dockTrigger) {
-                    dockTrigger.classList.remove("flex");
-                    dockTrigger.classList.add("hidden");
-                }
-                if (totem) totem.classList.remove("is-minimized");
+                const wasMinimized =
+                    totem?.classList.contains("is-minimized") ?? false;
+                window.clearTimeout(dockAutoHideTimer);
+                dockTrigger.classList.remove("flex");
+                dockTrigger.classList.add("hidden");
+                totem?.classList.remove("is-minimized", "is-scrolled-hidden");
+
+                dockAutoHideTimer = window.setTimeout(() => {
+                    dockAutoHideTimer = undefined;
+                    if (!totem) return;
+
+                    if (isHiddenByScroll) {
+                        totem.classList.remove("is-minimized");
+                        totem.classList.add("is-scrolled-hidden");
+                        dockTrigger.classList.remove("hidden");
+                        dockTrigger.classList.add("flex");
+                    } else if (wasMinimized) {
+                        totem.classList.add("is-minimized");
+                        dockTrigger.classList.remove("hidden");
+                        dockTrigger.classList.add("flex");
+                    }
+                }, 5000);
             });
         }
 
@@ -947,7 +1108,6 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         }
 
         // 10. KHI KÉO XUỐNG CÁC THẺ (DOMAIN CARDS / SCROLL STAGE) -> MENU BIỂN BÁO TỰ ĐỘNG THỤT XUỐNG BIẾN MẤT
-        let isHiddenByScroll = false;
         function checkScrollHide() {
             // Khi scroll ra khỏi hero (tiến vào vùng các thẻ card ở p >= 0.08 hoặc scrollY > 200px)
             const scrollTrack = document.getElementById("scroll-story-track");
