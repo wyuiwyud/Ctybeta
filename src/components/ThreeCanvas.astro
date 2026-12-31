@@ -68,27 +68,45 @@
 <!-- ========================================================================= -->
 
 <!-- PHẦN 1: HEADER OVERLAY (Tiêu đề & Mô tả trung tâm phía trên thẻ 3D) -->
-<div class="fixed top-[84px] sm:top-[90px] md:top-[96px] left-0 right-0 flex justify-center pointer-events-none z-[50]">
+<div class="fixed top-[72px] sm:top-[78px] md:top-[82px] left-0 right-0 flex justify-center pointer-events-none z-[50]">
     <div
         id="header-overlay-hud"
         class="active-domain-header flex flex-col items-center text-center w-full max-w-[800px] px-5 select-none opacity-0 translate-y-3 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hidden"
     >
-        <!-- Heading: TIÊU ĐỀ CỦA THẺ -->
+        <!-- 3-layer reference hierarchy: kicker / title / split spec -->
+        <div class="domain-header-kicker mb-3 flex items-center justify-center gap-2 font-mono text-[8.5px] sm:text-[9px] tracking-[0.16em] text-white/42 uppercase">
+            <span id="header-hud-category">SPACE: ADOLSOFT</span>
+            <span class="text-white/22">·</span>
+            <span>DESIGN SPEC</span>
+        </div>
+
         <h2
             id="header-hud-title"
-            class="font-['Syne',sans-serif] font-extrabold text-[24px] sm:text-[28px] md:text-[30px] text-white tracking-[-0.02em] leading-tight uppercase mb-2 drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+            class="domain-header-title font-['Syne',sans-serif] font-extrabold text-[32px] sm:text-[42px] md:text-[54px] lg:text-[58px] text-white tracking-[0.01em] leading-[0.96] uppercase mb-4"
         >
             TIÊU ĐỀ CỦA THẺ
         </h2>
 
-        <!-- Sub-headline: MÔ TẢ VĂN BẢN Mô tả -->
-        <p
-            id="header-hud-desc"
-            class="font-['JetBrains_Mono',monospace] text-[11px] sm:text-[12px] md:text-[13px] text-white/70 leading-[1.5] max-w-[720px] px-3 mb-6"
-        >
-            MÔ TẢ VĂN BẢN Mô tả: Xây dựng hệ điều hành, công cụ cài đặt và hạ
-            tầng Linux thân thiện cho người dùng phổ thông và doanh nghiệp
-        </p>
+        <div class="domain-header-summary w-full max-w-[720px] grid grid-cols-2 gap-7 px-2">
+            <p
+                id="header-hud-desc"
+                class="font-['Inter',sans-serif] text-[11.5px] sm:text-[12.5px] text-white/68 leading-[1.5] text-right"
+            >
+                Hạ tầng an toàn, 100% offline.
+            </p>
+            <div
+                id="header-hud-highlights"
+                class="font-['Inter',sans-serif] text-[11.5px] sm:text-[12.5px] text-white/68 leading-[1.5] text-left"
+            >
+                Hệ sinh thái ADOLSOFT<br />Bảo mật cục bộ
+            </div>
+        </div>
+
+        <div class="domain-header-meta mt-3 flex items-center justify-center gap-2 font-mono text-[8px] tracking-[0.14em] text-white/30 uppercase">
+            <span id="header-hud-index">‹ 01 / 07 ›</span>
+            <span>·</span>
+            <span>CLUSTER READY</span>
+        </div>
     </div>
 </div>
 
@@ -174,7 +192,7 @@
                 const rendererStr = String(
                     gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "",
                 ).toLowerCase();
-                if (/swiftshader|llvmpipe|software|intel\(r\) hd|intel\(r\) uhd 6/.test(rendererStr)) {
+                if (/swiftshader|llvmpipe|software/.test(rendererStr)) {
                     return "LOW";
                 }
             }
@@ -187,7 +205,7 @@
     gsap.registerPlugin(ScrollTrigger);
 
     // ============================================================================
-    // 1. ADOLSOFT 6 CORE TECHNOLOGY DOMAINS DATA (VERIFIED BENCHMARKS)
+    // 1. ADOLSOFT CORE TECHNOLOGY DOMAINS DATA (VERIFIED BENCHMARKS)
     // ============================================================================
     export interface DomainHUDSubfolders {
         left: {
@@ -1077,12 +1095,27 @@
     const ADOLSOFT_DOMAINS: DomainItem[] = [
         ...DOMAIN_LAYER_DATA,
         ...LEGACY_ADOLSOFT_DOMAINS.slice(4),
+        {
+            id: "blank-card",
+            index: "07",
+            title: "",
+            subtitle: "",
+            category: "",
+            metric: "",
+            accent: "#8a94a8",
+            secondary: "#30384a",
+            summary: "",
+            specs: [],
+            roiImpact: "",
+            date: "",
+            tags: [],
+        },
     ];
 
     (window as any).ADOLSOFT_DOMAINS = ADOLSOFT_DOMAINS;
 
     // ============================================================================
-    // 1.1 DOMAIN SATELLITE SYSTEM: INDEPENDENT SATELLITES FOR EACH OF THE 6 CARDS
+    // 1.1 DOMAIN SATELLITE SYSTEM: INDEPENDENT SATELLITES FOR EACH DOMAIN CARD
     // ============================================================================
     export interface SatelliteItem {
         type: "red" | "blue" | "green" | "white";
@@ -1860,6 +1893,14 @@
                     desc: "Hỗ trợ kỹ thuật",
                 },
             ],
+        },
+        // 07 // Blank card reserved for future content
+        {
+            title: "",
+            summary: "",
+            left: [],
+            right: [],
+            bottom: [],
         },
     ];
 
@@ -2770,25 +2811,25 @@
         return texture;
     }
 
-    // Pre-load the 100% full-cover liquid glass fluid art background images for the 6 cards
+    // Pre-load the 100% full-cover liquid glass fluid art background images
     const cardBgImages: HTMLImageElement[] = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
         const img = new Image();
         img.src = `/assets/cards/liquid_full_${i}.jpg`;
         cardBgImages.push(img);
     }
     const centerCardReference = new Image();
-    centerCardReference.src = "/assets/cards/kidcore-center-card.png";
+    centerCardReference.src = "/assets/cards/kidcore-center-card.png?v=20261230";
     const domain01Reference = new Image();
-    domain01Reference.src = "/assets/cards/custom/domain-01.png";
+    domain01Reference.src = "/assets/cards/custom/domain-01.png?v=20261230";
     const domain02Reference = new Image();
-    domain02Reference.src = "/assets/cards/custom/domain-02.png";
+    domain02Reference.src = "/assets/cards/custom/domain-02.png?v=20261230";
     const domain04Reference = new Image();
-    domain04Reference.src = "/assets/cards/custom/domain-04.png";
+    domain04Reference.src = "/assets/cards/custom/domain-04.png?v=20261230";
     const domain06Reference = new Image();
-    domain06Reference.src = "/assets/cards/custom/domain-06.png";
+    domain06Reference.src = "/assets/cards/custom/domain-06.png?v=20261230";
     const domain05Reference = new Image();
-    domain05Reference.src = "/assets/cards/custom/domain-05.png";
+    domain05Reference.src = "/assets/cards/custom/domain-05.png?v=20261230";
 
     function drawCardContent(
         ctx: CanvasRenderingContext2D,
@@ -2797,6 +2838,20 @@
         idx: number,
     ) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!domain.title) {
+            const blankGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            blankGradient.addColorStop(0, "#11151f");
+            blankGradient.addColorStop(0.5, "#090c12");
+            blankGradient.addColorStop(1, "#151a24");
+            ctx.fillStyle = blankGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = "rgba(180, 194, 220, 0.18)";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([18, 14]);
+            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+            ctx.setLineDash([]);
+            return;
+        }
         const fallback = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
         fallback.addColorStop(0, "#dfeaff");
         fallback.addColorStop(0.5, "#91b9ff");
@@ -2844,6 +2899,7 @@
         tex.minFilter = THREE.LinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.anisotropy = 8;
+        tex.colorSpace = THREE.SRGBColorSpace;
         tex.needsUpdate = true;
 
         // Re-draw once the shared reference is available from the asset cache.
@@ -2900,6 +2956,9 @@
             canvas,
             antialias: hardwareTier === "HIGH",
             powerPreference: hardwareTier === "HIGH" ? "high-performance" : "low-power",
+            alpha: false,
+            stencil: false,
+            preserveDrawingBuffer: false,
         });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(
@@ -2907,6 +2966,7 @@
         );
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color("#040407");
@@ -3930,6 +3990,7 @@
             const mat = new THREE.ShaderMaterial({
                 transparent: true,
                 side: THREE.FrontSide, // Enable GPU hardware backface culling
+                toneMapped: false,
                 uniforms: {
                     uTexture: { value: tex },
                     uAccentColor: { value: new THREE.Color(domain.accent) },
@@ -3949,7 +4010,8 @@
             const geo = new THREE.PlaneGeometry(4.3, 2.75, 32, 2);
             const mesh = new THREE.Mesh(geo, mat);
 
-            const angle = (idx / ADOLSOFT_DOMAINS.length) * Math.PI * 2;
+            const angle =
+                (idx / ADOLSOFT_DOMAINS.length) * Math.PI * 2;
             mesh.position.set(
                 Math.sin(angle) * cardRadius,
                 0,
@@ -4018,6 +4080,10 @@
         );
         const headerHudTitle = document.getElementById("header-hud-title");
         const headerHudDesc = document.getElementById("header-hud-desc");
+        const headerHudHighlights = document.getElementById(
+            "header-hud-highlights",
+        );
+        const headerHudIndex = document.getElementById("header-hud-index");
 
         const leftClusterHud = document.getElementById("left-cluster-hud");
         const rightClusterHud = document.getElementById("right-cluster-hud");
@@ -4103,8 +4169,50 @@
             const rightItems = normalizeHudSlots(d.right);
 
             // Cập nhật Tiêu đề & Mô tả trung tâm của thẻ
-            if (headerHudTitle) headerHudTitle.textContent = d.title;
-            if (headerHudDesc) headerHudDesc.textContent = d.summary;
+            if (headerHudTitle) headerHudTitle.textContent = domain?.title || d.title;
+            if (headerHudDesc) {
+                const shortEnglishSpecs = [
+                    "Arch Linux Core · AI Local · Offline",
+                    "AI Office Tools · Secure Workflows",
+                    "Business Apps · AI Automation",
+                    "Creative AI · Sound & Design",
+                    "AI Research · GPU Nesting",
+                    "Tech Education · 15K Community",
+                ];
+                headerHudDesc.textContent = domain?.title
+                    ? (shortEnglishSpecs[index] || "ADOLSOFT System · Local AI")
+                    : "";
+            }
+            if (headerHudHighlights) {
+                if (!domain?.title) {
+                    headerHudHighlights.innerHTML = "";
+                } else {
+                    const highlights = [
+                        "ADOLSOFT Ecosystem",
+                        domain.metric
+                            .replace(/\|/g, " · ")
+                            .replace(/\s+/g, " ")
+                            .slice(0, 42) || "Secure Local Runtime",
+                    ];
+                    headerHudHighlights.innerHTML =
+                        `${highlights[0]}<br />${highlights[1]}`;
+                }
+            }
+            if (headerHudIndex) {
+                headerHudIndex.textContent = `‹ ${domain?.index || String(index + 1).padStart(2, "0")} / ${String(ADOLSOFT_DOMAINS.length).padStart(2, "0")} ›`;
+            }
+            if (headerHudCategory) {
+                headerHudCategory.textContent = domain?.title
+                    ? `SPACE: ${domain.category || d.title}`
+                    : "";
+            }
+
+            if (!domain?.title) {
+                if (leftClusterHud) leftClusterHud.innerHTML = "";
+                if (rightClusterHud) rightClusterHud.innerHTML = "";
+                if (bottomClusterHud) bottomClusterHud.innerHTML = "";
+                return;
+            }
 
             // Render Vệ tinh cụm Trái (Pill Stack y chang thiết kế mẫu)
             if (leftClusterHud) {
@@ -4365,7 +4473,7 @@
                     detail: {
                         title: `${d.index} // ${d.title}`,
                         videoUrl: d.videoUrl || DEFAULT_TOPIC_VIDEO_URL,
-                        layout: "cinema",
+                        layout: "expand",
                     },
                 }));
             }
@@ -4394,7 +4502,7 @@
 
             const d = ADOLSOFT_DOMAINS[currentDomainIndex];
             if (navDomainCounter)
-                navDomainCounter.textContent = `${d.index} / 06`;
+                navDomainCounter.textContent = `${d.index} / ${String(ADOLSOFT_DOMAINS.length).padStart(2, "0")}`;
             if (sideTelemetryLabel) sideTelemetryLabel.textContent = d.index;
 
             if (d.accent) {
@@ -4406,19 +4514,27 @@
             // Nạp dữ liệu vệ tinh độc lập riêng biệt của thẻ
             renderDomainSatellites(currentDomainIndex);
 
-            headerOverlayHud?.classList.remove("hidden");
-            leftClusterHud?.classList.remove("hidden");
-            rightClusterHud?.classList.remove("hidden");
-            bottomClusterHud?.classList.remove("hidden");
+            const hudElements = [
+                headerOverlayHud,
+                leftClusterHud,
+                rightClusterHud,
+                bottomClusterHud,
+            ];
+            if (!d.title) {
+                gsap.killTweensOf(hudElements);
+                hudElements.forEach((element) =>
+                    element?.classList.add("hidden"),
+                );
+                return;
+            }
+
+            hudElements.forEach((element) =>
+                element?.classList.remove("hidden"),
+            );
 
             // Thẻ đã cố định chính giữa -> Hiển thị các vệ tinh rõ nét và sắc nét
             gsap.fromTo(
-                [
-                    headerOverlayHud,
-                    leftClusterHud,
-                    rightClusterHud,
-                    bottomClusterHud,
-                ],
+                hudElements,
                 { opacity: 0, scale: 0.94, y: 10, x: 0 },
                 {
                     opacity: 1,
@@ -4913,7 +5029,7 @@
                         if (sideTelemetryLabel)
                             sideTelemetryLabel.textContent = "TOP";
                         if (navDomainCounter)
-                            navDomainCounter.textContent = "00 / 06";
+                            navDomainCounter.textContent = `00 / ${String(ADOLSOFT_DOMAINS.length).padStart(2, "0")}`;
                     }
                 }
 
@@ -4943,7 +5059,7 @@
                     );
                     const d = ADOLSOFT_DOMAINS[activeIdx];
                     if (navDomainCounter)
-                        navDomainCounter.textContent = `${d.index} / 06`;
+                        navDomainCounter.textContent = `${d.index} / ${String(ADOLSOFT_DOMAINS.length).padStart(2, "0")}`;
                     if (sideTelemetryLabel)
                         sideTelemetryLabel.textContent = d.index;
                     if (d.accent) cachedTargetActiveColor.set(d.accent);
@@ -4957,11 +5073,17 @@
         let snapTimeout: ReturnType<typeof setTimeout> | null = null;
         let isSnapping = false;
 
-        // Danh sách tọa độ chính xác của 6 thẻ:
-        // Thẻ 0: 0.1800 | Thẻ 1: 0.3320 | Thẻ 2: 0.4840 | Thẻ 3: 0.6360 | Thẻ 4: 0.7880 | Thẻ 5: 0.9400
-        const cardProgressPoints = [0.18, 0.332, 0.484, 0.636, 0.788, 0.94];
+        const firstCardProgress = 0.18;
+        const lastCardProgress = 0.94;
+        const cardProgressPoints = Array.from(
+            { length: ADOLSOFT_DOMAINS.length },
+            (_, index) =>
+                firstCardProgress +
+                (index / (ADOLSOFT_DOMAINS.length - 1)) *
+                    (lastCardProgress - firstCardProgress),
+        );
 
-        function snapToNearestCard(predictive = false) {
+        function snapToNearestCard() {
             const p = scrollState.progress;
             const v = scrollState.scrollVelocity;
 
@@ -4984,15 +5106,14 @@
 
             let targetIdx = currentIdx;
 
-            // Nhận diện hướng lướt đồng bộ cho TẤT CẢ các thẻ (kể cả Thẻ 1 sang Thẻ 2):
-            // - Nếu đang ở Thẻ 1 (idx = 0) và người dùng cuộn xuống (v > 0.04) -> chuyển êm sang Thẻ 2 (targetIdx = 1)
-            // - Nếu vừa lướt từ Hero xuống mà chưa có thẻ nào -> tự động đón vào Thẻ 1
+            // Từ Hero đi xuống thì luôn dừng ở thẻ đầu tiên; còn lại dùng cùng
+            // mốc gần nhất với carousel để tránh HUD lệch khỏi thẻ đang căn giữa.
             if (p < 0.16 && v > 0.03) {
-                targetIdx = 0; // Đón Thẻ 1 khi từ Hero xuống
+                targetIdx = 0;
             } else if (v > 0.04 && currentIdx < cardProgressPoints.length - 1) {
-                targetIdx = currentIdx + 1; // Cuộn xuống -> sang thẻ tiếp theo
+                targetIdx = currentIdx + 1;
             } else if (v < -0.04 && currentIdx > 0) {
-                targetIdx = currentIdx - 1; // Cuộn lên -> về thẻ trước đó
+                targetIdx = currentIdx - 1;
             }
 
             const targetProgress = cardProgressPoints[targetIdx];
@@ -5045,7 +5166,7 @@
             const delayMs = fast ? 20 : 45;
             snapTimeout = setTimeout(() => {
                 if (!isSnapping) {
-                    snapToNearestCard(true);
+                    snapToNearestCard();
                 }
             }, delayMs);
         }
@@ -5072,13 +5193,11 @@
                 hideSatellites();
             }
 
-            // Kích hoạt khi lướt trong vùng chuyển tiếp vào thẻ (p >= 0.10)
             if (!isSnapping && scrollState.progress >= 0.1) {
                 scheduleSnap(false);
             }
         });
 
-        // Khi người dùng nhả chuột hoặc nhấc tay khỏi màn hình -> phản ứng tức thì (fast = true)
         window.addEventListener("mouseup", () => {
             if (scrollState.progress >= 0.1) {
                 scheduleSnap(true);
@@ -5091,7 +5210,6 @@
             }
         });
 
-        // Bắt sự kiện dừng con lăn chuột với độ trễ phản ứng siêu nhạy 40ms
         let wheelIdleTimer: ReturnType<typeof setTimeout> | null = null;
         window.addEventListener(
             "wheel",
@@ -5100,7 +5218,7 @@
                     if (wheelIdleTimer) clearTimeout(wheelIdleTimer);
                     wheelIdleTimer = setTimeout(() => {
                         if (!isSnapping) {
-                            snapToNearestCard(true);
+                            snapToNearestCard();
                         }
                     }, 40);
                 }
@@ -5108,12 +5226,12 @@
             { passive: true },
         );
 
+        // Three appended sections: scrubbed DOM-only transition (no scrollTo/snap).
         document
             .getElementById("hud-prev-btn")
             ?.addEventListener("click", () => {
                 const nextIdx = Math.max(0, currentDomainIndex - 1);
-                const targetP =
-                    0.18 + (nextIdx / (ADOLSOFT_DOMAINS.length - 1)) * 0.76;
+                const targetP = cardProgressPoints[nextIdx];
                 isSnapping = true;
                 hideSatellites();
                 lenis.scrollTo(
@@ -5136,8 +5254,7 @@
                     ADOLSOFT_DOMAINS.length - 1,
                     currentDomainIndex + 1,
                 );
-                const targetP =
-                    0.18 + (nextIdx / (ADOLSOFT_DOMAINS.length - 1)) * 0.76;
+                const targetP = cardProgressPoints[nextIdx];
                 isSnapping = true;
                 hideSatellites();
                 lenis.scrollTo(
@@ -5206,7 +5323,18 @@
                 const isCenterCard = Math.cos(totalAngle) > 0.88;
 
                 if (isCenterCard) {
-                    syncTopicVideo(idx, true, hoveredCard);
+                    const d = ADOLSOFT_DOMAINS[idx];
+                    if (d) {
+                        window.dispatchEvent(
+                            new CustomEvent("open-video-stage", {
+                                detail: {
+                                    title: `${d.index} // ${d.title}`,
+                                    videoUrl: d.videoUrl || DEFAULT_TOPIC_VIDEO_URL,
+                                    layout: "expand",
+                                },
+                            }),
+                        );
+                    }
                     return;
                 }
 
@@ -5388,19 +5516,24 @@
             if (!fpsWatchdogDone) {
                 fpsFrames++;
                 const nowMs = performance.now();
-                if (nowMs - fpsStart >= 3000) {
+                if (nowMs - fpsStart >= 8000) {
                     const avgFps = (fpsFrames * 1000) / (nowMs - fpsStart);
                     fpsWatchdogDone = true;
-                    if (avgFps < 28) applyLowTierFallback();
+                    if (avgFps < 20) applyLowTierFallback();
                 }
             }
             const elapsed = clock.getElapsedTime();
 
             // 1. Camera Parallax
+            const cameraParallaxEnabled = scrollState.progress < 0.16;
             camera.position.x +=
-                (targetCameraOffset.x - camera.position.x) * 0.05;
+                ((cameraParallaxEnabled ? targetCameraOffset.x : 0) -
+                    camera.position.x) *
+                0.05;
             camera.position.y +=
-                (targetCameraOffset.y - camera.position.y) * 0.05;
+                ((cameraParallaxEnabled ? targetCameraOffset.y : 0) -
+                    camera.position.y) *
+                0.05;
             camera.lookAt(0, 0, 0);
 
             // 2. Liquid Glass "A" Dynamic Color-Shifting & Internal Refraction Hue Cycling (synchronized 3.0s cycle)
@@ -5758,6 +5891,7 @@
                         (isHovered - cardMaterials[idx].uniforms.uHover.value) *
                         0.12;
                 }
+
             }
 
             renderer.render(scene, camera);
