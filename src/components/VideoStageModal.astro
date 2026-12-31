@@ -15,7 +15,7 @@
 >
     <div id="video-stage-shell" class="relative w-full max-w-5xl flex flex-col gap-3">
         <!-- Layout Switcher + Close Bar (external, never over video) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <div id="vs-toolbar" class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
             <div class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#090d14] p-1">
                 <button type="button" data-set-layout="cinema" class="vs-layout-btn">CINEMA</button>
                 <button type="button" data-set-layout="split" class="vs-layout-btn">SPLIT</button>
@@ -44,6 +44,12 @@
                     preload="metadata"
                     class="w-full h-full object-cover"
                 ></video>
+                <button id="vs-intro-close-btn" class="vs-intro-close-btn" type="button" aria-label="Close video">
+                    ×
+                </button>
+                <button id="vs-intro-action-btn" class="vs-intro-action-btn" type="button">
+                    TAP TO ENABLE SOUND
+                </button>
             </div>
 
             <!-- Split Layout Sibling Clip Rail (30%, no per-item backdrop-filter) -->
@@ -65,13 +71,14 @@
         </div>
 
         <!-- Minimal External Control Bar below Video -->
-        <div class="vs-glass-control flex flex-wrap items-center justify-between gap-2 rounded-full px-4 py-2 text-xs">
+        <div id="vs-control-bar" class="vs-glass-control flex flex-wrap items-center justify-between gap-2 rounded-full px-4 py-2 text-xs">
             <span id="vs-title" class="font-semibold text-white/95 truncate max-w-[55vw]">ADOLSOFT // VIDEO STAGE</span>
             <div class="flex items-center gap-2 font-mono text-[11px]">
                 <button id="vs-mute-btn" type="button" class="vs-glass-button rounded-full px-3 py-1">UNMUTE</button>
                 <button id="vs-play-btn" type="button" class="vs-glass-button rounded-full px-3 py-1">PAUSE</button>
             </div>
         </div>
+        <audio id="vs-soundtrack" preload="auto"></audio>
     </div>
 </div>
 
@@ -136,6 +143,102 @@
         border-radius: 999px;
         background: rgba(12, 17, 27, 0.72);
     }
+
+    #video-stage-modal.is-fullscreen {
+        padding: 0;
+        background:
+            radial-gradient(ellipse at 50% 50%, rgba(14, 33, 62, 0.24), transparent 62%),
+            #010207;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    #video-stage-modal.is-fullscreen #video-stage-shell {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        gap: 0;
+    }
+
+    #video-stage-modal.is-fullscreen #vs-toolbar,
+    #video-stage-modal.is-fullscreen #vs-split-rail,
+    #video-stage-modal.is-fullscreen #vs-chapters-strip,
+    #video-stage-modal.is-fullscreen #vs-control-bar {
+        display: none;
+    }
+
+    #video-stage-modal.is-fullscreen #vs-body {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    #video-stage-modal.is-fullscreen #vs-video-wrap {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        box-shadow: none;
+    }
+
+    #video-stage-modal.is-fullscreen #vs-player {
+        object-fit: contain;
+    }
+
+    #video-stage-modal .vs-intro-close-btn,
+    #video-stage-modal .vs-intro-action-btn {
+        position: fixed;
+        z-index: 5;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(224, 239, 255, 0.3);
+        background: rgba(3, 7, 14, 0.64);
+        color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    #video-stage-modal.is-fullscreen .vs-intro-close-btn {
+        top: max(20px, env(safe-area-inset-top));
+        right: max(20px, env(safe-area-inset-right));
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    #video-stage-modal.is-fullscreen .vs-intro-action-btn {
+        bottom: max(24px, env(safe-area-inset-bottom));
+        left: 50%;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        transform: translateX(-50%);
+        cursor: pointer;
+    }
+
+    #video-stage-modal.is-fullscreen #vs-intro-close-btn,
+    #video-stage-modal.is-fullscreen.needs-intro-action #vs-intro-action-btn {
+        display: flex;
+    }
+
+    #video-stage-modal .vs-intro-close-btn:hover,
+    #video-stage-modal .vs-intro-action-btn:hover {
+        border-color: rgba(188, 226, 255, 0.7);
+        background: rgba(18, 35, 57, 0.84);
+    }
 </style>
 
 <script>
@@ -144,14 +247,74 @@
     const splitRail = document.getElementById("vs-split-rail");
     const chaptersStrip = document.getElementById("vs-chapters-strip");
     const player = document.getElementById("vs-player") as HTMLVideoElement | null;
+    const soundtrack = document.getElementById("vs-soundtrack") as HTMLAudioElement | null;
     const titleEl = document.getElementById("vs-title");
     const muteBtn = document.getElementById("vs-mute-btn");
     const playBtn = document.getElementById("vs-play-btn");
     const closeBtn = document.getElementById("vs-close-btn");
+    const introCloseBtn = document.getElementById("vs-intro-close-btn");
+    const introActionBtn = document.getElementById("vs-intro-action-btn");
 
     const DEFAULT_SRC = "/assets/videos/topic-intro.mp4";
+    let fullscreenIntroActive = false;
     const prefersReduced = () =>
         window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+
+    function showIntroAction(label: string) {
+        if (!modal || !introActionBtn) return;
+        introActionBtn.textContent = label;
+        modal.classList.add("needs-intro-action");
+    }
+
+    function hideIntroAction() {
+        modal?.classList.remove("needs-intro-action");
+    }
+
+    function handleVideoPlaybackFailure(error: unknown) {
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+            showIntroAction("TAP TO START FILM");
+            return;
+        }
+        console.error("Video stage playback failed.", error);
+        if (fullscreenIntroActive) showIntroAction("VIDEO UNAVAILABLE");
+        else if (playBtn) playBtn.textContent = "PLAY";
+    }
+
+    function handleSoundtrackFailure(error: unknown) {
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+            showIntroAction("TAP TO ENABLE SOUND");
+            return;
+        }
+        console.error("Video stage soundtrack failed.", error);
+        showIntroAction("RETRY SOUNDTRACK");
+    }
+
+    function startIntroPlayback() {
+        if (!player || !fullscreenIntroActive) return;
+        const startVideo = player.paused;
+        if (startVideo) {
+            player.currentTime = 0;
+            if (soundtrack && !soundtrack.paused) {
+                soundtrack.pause();
+                soundtrack.currentTime = 0;
+            }
+        }
+
+        const videoPlayback = startVideo ? player.play() : Promise.resolve();
+        const audioPlayback = soundtrack && soundtrack.paused
+            ? (() => {
+                soundtrack.currentTime = player.currentTime;
+                return soundtrack.play();
+            })()
+            : Promise.resolve();
+
+        videoPlayback.then(() => {
+            if (!soundtrack || !soundtrack.paused) hideIntroAction();
+        }).catch(handleVideoPlaybackFailure);
+        audioPlayback.then(() => {
+            if (!player.paused) hideIntroAction();
+        }).catch(handleSoundtrackFailure);
+    }
 
     function applyLayout(layout: string) {
         if (!modal || !body || !splitRail || !chaptersStrip) return;
@@ -190,34 +353,71 @@
         }
     }
 
-    function openVideoStage(detail?: { title?: string; videoUrl?: string; layout?: string }) {
+    function openVideoStage(detail?: {
+        title?: string;
+        videoUrl?: string;
+        audioUrl?: string;
+        layout?: string;
+        fullscreen?: boolean;
+    }) {
         if (!modal || !player) return;
+        fullscreenIntroActive = detail?.fullscreen === true;
+        modal.classList.toggle("is-fullscreen", fullscreenIntroActive);
+        modal.classList.remove("needs-intro-action");
+
         const src = detail?.videoUrl || DEFAULT_SRC;
         if (player.getAttribute("src") !== src) {
             player.setAttribute("src", src);
             player.load();
         }
+        player.muted = true;
+        player.loop = !fullscreenIntroActive;
+
+        if (soundtrack) {
+            soundtrack.pause();
+            if (fullscreenIntroActive && detail?.audioUrl) {
+                if (soundtrack.getAttribute("src") !== detail.audioUrl) {
+                    soundtrack.setAttribute("src", detail.audioUrl);
+                    soundtrack.load();
+                }
+                soundtrack.currentTime = 0;
+            } else {
+                soundtrack.removeAttribute("src");
+                soundtrack.load();
+            }
+        }
+
         if (titleEl) titleEl.textContent = detail?.title || "ADOLSOFT // VIDEO STAGE";
-        applyLayout(detail?.layout || "expand");
+        applyLayout(detail?.layout || (fullscreenIntroActive ? "expand" : "cinema"));
         modal.classList.remove("hidden");
         modal.setAttribute("aria-hidden", "false");
         requestAnimationFrame(() => modal.classList.remove("opacity-0"));
-        if (!prefersReduced()) {
-            player.play().catch(() => {});
+        if (fullscreenIntroActive || !prefersReduced()) {
+            player.play().catch(handleVideoPlaybackFailure);
+            if (fullscreenIntroActive && soundtrack && detail?.audioUrl) {
+                soundtrack.play().then(() => {
+                    if (!player.paused) hideIntroAction();
+                }).catch(handleSoundtrackFailure);
+            }
             if (playBtn) playBtn.textContent = "PAUSE";
         } else {
             player.pause();
+            soundtrack?.pause();
             if (playBtn) playBtn.textContent = "PLAY";
         }
     }
 
     function closeVideoStage() {
         if (!modal || !player) return;
+        fullscreenIntroActive = false;
         modal.classList.add("opacity-0");
         modal.classList.add("hidden");
+        modal.classList.remove("is-fullscreen", "needs-intro-action");
         modal.setAttribute("aria-hidden", "true");
         player.pause();
         player.currentTime = 0;
+        soundtrack?.pause();
+        if (soundtrack) soundtrack.currentTime = 0;
     }
 
     window.addEventListener("open-video-stage", (e: Event) => {
@@ -225,6 +425,8 @@
     });
 
     closeBtn?.addEventListener("click", closeVideoStage);
+    introCloseBtn?.addEventListener("click", closeVideoStage);
+    introActionBtn?.addEventListener("click", startIntroPlayback);
     modal?.addEventListener("click", (e) => {
         if (e.target === modal) closeVideoStage();
     });
@@ -245,8 +447,9 @@
             if (!player) return;
             const sec = Number(btn.getAttribute("data-clip-time") || "0");
             player.currentTime = sec;
-            player.play().catch(() => {});
-            if (playBtn) playBtn.textContent = "PAUSE";
+            player.play().then(() => {
+                if (playBtn) playBtn.textContent = "PAUSE";
+            }).catch(handleVideoPlaybackFailure);
         });
     });
 
@@ -259,17 +462,24 @@
     playBtn?.addEventListener("click", () => {
         if (!player) return;
         if (player.paused) {
-            player.play().catch(() => {});
-            playBtn.textContent = "PAUSE";
+            player.play().then(() => {
+                playBtn.textContent = "PAUSE";
+            }).catch(handleVideoPlaybackFailure);
         } else {
             player.pause();
             playBtn.textContent = "PLAY";
         }
     });
 
+    player?.addEventListener("ended", () => {
+        soundtrack?.pause();
+        if (playBtn) playBtn.textContent = "PLAY";
+    });
+
     document.addEventListener("visibilitychange", () => {
         if (document.hidden && player && !player.paused) {
             player.pause();
+            soundtrack?.pause();
             if (playBtn) playBtn.textContent = "PLAY";
         }
     });

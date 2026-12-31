@@ -941,11 +941,7 @@ import StudioWorkspace from "./StudioWorkspace.astro";
                 closeDrawer();
                 const preloader = document.getElementById("cad-preloader");
                 if (preloader) {
-                    preloader.classList.remove("loaded");
-                    const dualHandContainer = document.getElementById(
-                        "dual-hand-nexus-container",
-                    );
-                    if (dualHandContainer) dualHandContainer.click();
+                    window.dispatchEvent(new Event("replay-preloader"));
                 }
             });
         }

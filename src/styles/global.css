@@ -484,44 +484,447 @@ html.lenis body {
 }
 
 /* ========================================================================= */
-/* 9. CAD ARCHITECTURAL PRELOADER (Matches ảnh_8.jpg)                       */
+/* 9. ADOLSOFT FABRIC-TEAR LOGO PRELOADER                                   */
 /* ========================================================================= */
 #cad-preloader {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background-color: #040407;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition:
-        transform 0.85s cubic-bezier(0.77, 0, 0.175, 1),
-        opacity 0.85s ease;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #030304;
+    color: #f5f7f5;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease, visibility 0s;
 }
 
 #cad-preloader.loaded {
-    transform: translateY(-100%);
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.8s ease,
+        visibility 0s linear 0.8s;
+}
+
+.preloader-stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #030304;
+}
+
+.preloader-atmosphere,
+.preloader-light-sweep {
+    position: absolute;
+    inset: 0;
     pointer-events: none;
 }
 
-.cad-grid-bg {
+.preloader-atmosphere {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 48%,
+            rgba(58, 68, 65, 0.3) 0%,
+            rgba(14, 17, 17, 0.1) 34%,
+            transparent 65%
+        ),
+        repeating-linear-gradient(
+            112deg,
+            rgba(255, 255, 255, 0.014) 0,
+            rgba(255, 255, 255, 0.014) 1px,
+            transparent 1px,
+            transparent 5px
+        );
+}
+
+.preloader-light-sweep {
+    z-index: 1;
+    background: linear-gradient(
+        112deg,
+        transparent 38%,
+        rgba(224, 255, 244, 0.035) 49.5%,
+        rgba(200, 255, 0, 0.06) 50%,
+        rgba(224, 255, 244, 0.035) 50.5%,
+        transparent 62%
+    );
+    transform: translateX(-100%);
+    animation: preloader-light-sweep 7s 1.2s ease-in-out infinite;
+}
+
+.preloader-logo-stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: min(90vw, 520px, 60vh);
+    aspect-ratio: 1;
+}
+
+.preloader-logo-reveal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(68vw, 350px, 44vh);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #08090a;
+    box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        0 0 46px rgba(255, 255, 255, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 18px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    clip-path: inset(49% 0 round 18px);
+    transform: translate(-50%, -50%) scale(0.94);
+}
+
+#cad-preloader.is-animating .preloader-logo-reveal {
+    animation: preloader-logo-reveal 1.15s 0.5s
+        cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preloader-logo-breath {
     position: absolute;
     inset: 0;
-    background-image:
+    animation: preloader-logo-breath 6s 1.75s ease-in-out infinite;
+}
+
+.preloader-logo-art {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: 174.55%;
+    max-width: none;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+    filter:
+        contrast(1.42)
+        brightness(0.88)
+        saturate(0.7)
+        drop-shadow(0 18px 38px rgba(0, 0, 0, 0.78));
+    transform: translate(-50%, -50%);
+}
+
+.preloader-logo-reveal::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: inherit;
+    background:
         linear-gradient(
-            to right,
-            rgba(255, 255, 255, 0.04) 1px,
-            transparent 1px
+            145deg,
+            rgba(255, 255, 255, 0.2) 0%,
+            rgba(255, 255, 255, 0.04) 17%,
+            transparent 42%,
+            rgba(0, 0, 0, 0.24) 100%
         ),
         linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.04) 1px,
-            transparent 1px
+            180deg,
+            rgba(255, 255, 255, 0.06),
+            transparent 28%,
+            rgba(0, 0, 0, 0.12)
         );
-    background-size: 40px 40px;
+    content: "";
+    mix-blend-mode: screen;
     pointer-events: none;
+}
+
+.preloader-logo-reveal::after {
+    position: absolute;
+    z-index: 2;
+    top: -22%;
+    bottom: -22%;
+    left: -42%;
+    width: 28%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.26),
+        rgba(197, 255, 219, 0.08),
+        transparent
+    );
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: skewX(-18deg);
+}
+
+#cad-preloader.is-animating .preloader-logo-reveal::after {
+    animation: preloader-logo-sheen 5.5s 2.5s ease-in-out infinite;
+}
+
+.preloader-fabric {
+    position: absolute;
+    z-index: 3;
+    left: -2%;
+    width: 104%;
+    height: 54%;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            100deg,
+            transparent 0,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 2px,
+            transparent 5px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.018) 0,
+            transparent 1px,
+            transparent 3px,
+            rgba(0, 0, 0, 0.18) 5px
+        ),
+        linear-gradient(115deg, #050607 0%, #111313 48%, #070809 100%);
+}
+
+.preloader-fabric--top {
+    top: 0;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        87% 97%,
+        76% 100%,
+        63% 96%,
+        51% 100%,
+        39% 96%,
+        26% 100%,
+        13% 96%,
+        0 100%
+    );
+}
+
+.preloader-fabric--bottom {
+    bottom: 0;
+    clip-path: polygon(
+        0 0,
+        13% 4%,
+        26% 0,
+        39% 4%,
+        51% 0,
+        63% 4%,
+        76% 0,
+        87% 3%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+#cad-preloader.is-animating .preloader-fabric--top {
+    animation: preloader-fabric-up 1.15s 0.55s
+        cubic-bezier(0.72, 0, 0.22, 1) forwards;
+}
+
+#cad-preloader.is-animating .preloader-fabric--bottom {
+    animation: preloader-fabric-down 1.15s 0.55s
+        cubic-bezier(0.72, 0, 0.22, 1) forwards;
+}
+
+.preloader-tear-flash {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    width: min(82vw, 720px);
+    height: 1px;
+    opacity: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.85) 38%,
+        rgba(200, 255, 0, 0.95) 50%,
+        rgba(255, 255, 255, 0.85) 62%,
+        transparent
+    );
+    box-shadow: 0 0 18px rgba(113, 255, 193, 0.75);
+    transform: translate(-50%, -50%) scaleX(0.02);
+    pointer-events: none;
+}
+
+#cad-preloader.is-animating .preloader-tear-flash {
+    animation: preloader-tear-flash 0.75s 0.45s ease-out both;
+}
+
+.preloader-status {
+    position: absolute;
+    z-index: 6;
+    bottom: clamp(28px, 7vh, 64px);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(235, 243, 238, 0.58);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.preloader-status-light,
+.preloader-status-dots i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #b9ffc9;
+    box-shadow: 0 0 9px rgba(125, 255, 174, 0.8);
+}
+
+.preloader-status-light {
+    animation: preloader-status-pulse 1.4s ease-in-out infinite;
+}
+
+.preloader-status-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.preloader-status-dots i {
+    width: 3px;
+    height: 3px;
+    opacity: 0.35;
+    animation: preloader-dot-pulse 1.1s ease-in-out infinite;
+}
+
+.preloader-status-dots i:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.preloader-status-dots i:nth-child(3) {
+    animation-delay: 0.32s;
+}
+
+@keyframes preloader-light-sweep {
+    0%,
+    100% {
+        transform: translateX(-100%);
+        opacity: 0.4;
+    }
+    45%,
+    65% {
+        opacity: 1;
+    }
+    72% {
+        transform: translateX(100%);
+        opacity: 0.35;
+    }
+}
+
+@keyframes preloader-logo-reveal {
+    to {
+        opacity: 1;
+        clip-path: inset(0 round 18px);
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes preloader-logo-breath {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) rotate(0.25deg) scale(1.012);
+    }
+}
+
+@keyframes preloader-logo-sheen {
+    0%,
+    10% {
+        left: -42%;
+        opacity: 0;
+    }
+    24% {
+        opacity: 0.9;
+    }
+    42%,
+    100% {
+        left: 120%;
+        opacity: 0;
+    }
+}
+
+@keyframes preloader-fabric-up {
+    to {
+        transform: translateY(-112%) rotate(-1.5deg);
+        opacity: 0.2;
+    }
+}
+
+@keyframes preloader-fabric-down {
+    to {
+        transform: translateY(112%) rotate(1.5deg);
+        opacity: 0.2;
+    }
+}
+
+@keyframes preloader-tear-flash {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scaleX(0.02);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scaleX(0.65);
+    }
+}
+
+@keyframes preloader-status-pulse {
+    50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes preloader-dot-pulse {
+    0%,
+    100% {
+        opacity: 0.28;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-logo-breath,
+    .preloader-logo-reveal::after,
+    .preloader-light-sweep,
+    .preloader-status-light,
+    .preloader-status-dots i {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    #cad-preloader.is-animating .preloader-logo-reveal,
+    #cad-preloader.is-animating .preloader-fabric--top,
+    #cad-preloader.is-animating .preloader-fabric--bottom {
+        animation-duration: 0.35s;
+    }
+
+    #cad-preloader.is-animating .preloader-logo-reveal {
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* ========================================================================= */
@@ -1347,260 +1750,6 @@ html.lenis body {
     .domain-header-summary::before {
         display: none;
     }
-}
-
-/* ========================================================================= */
-/* DUAL-ARM NEXUS ANIMATION (2 CÁNH TAY HỘI TỤ ĐƯA LOGO VÀO TÂM)            */
-/* ========================================================================= */
-@keyframes dualArmFloat {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-@keyframes nexusAuraPulse {
-    0%,
-    100% {
-        opacity: 0.55;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.9;
-        transform: scale(1.08);
-    }
-}
-
-.dual-arm-floating {
-    animation: dualArmFloat 4.2s ease-in-out infinite;
-}
-
-.nexus-aura-pulse {
-    animation: nexusAuraPulse 3.2s ease-in-out infinite;
-}
-
-#dual-hand-nexus-container:hover #hand-center-logo {
-    filter: drop-shadow(0 0 35px #22c55e) drop-shadow(0 0 65px #c8ff00)
-        brightness(1.3);
-    transform: scale(1.06) !important;
-}
-
-#dual-hand-nexus-container:hover #hand-left-arm,
-#dual-hand-nexus-container:hover #hand-right-arm {
-    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.95))
-        drop-shadow(0 0 32px rgba(34, 197, 94, 0.7));
-}
-
-/* EXPLOSION & SHOCKWAVE KEYFRAMES */
-@keyframes shockwaveBlast1 {
-    0% {
-        transform: translate(-50%, -50%) scale(0.05);
-        opacity: 1;
-        border-width: 4px;
-    }
-    50% {
-        opacity: 0.9;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(4.8);
-        opacity: 0;
-        border-width: 1px;
-    }
-}
-
-@keyframes shockwaveBlast2 {
-    0% {
-        transform: translate(-50%, -50%) scale(0.05);
-        opacity: 0.9;
-        border-width: 3px;
-    }
-    60% {
-        opacity: 0.7;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(7);
-        opacity: 0;
-        border-width: 1px;
-    }
-}
-
-@keyframes explosionCoreFlare {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 1;
-    }
-    30% {
-        transform: translate(-50%, -50%) scale(2.5);
-        opacity: 0.95;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(5);
-        opacity: 0;
-    }
-}
-
-.animate-shockwave-1 {
-    animation: shockwaveBlast1 0.85s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
-}
-
-.animate-shockwave-2 {
-    animation: shockwaveBlast2 1.1s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
-}
-
-.animate-explosion-core {
-    animation: explosionCoreFlare 0.75s ease-out forwards;
-}
-
-/* ANAMORPHIC LENS FLARE RAYS & OUTER SHOCKWAVE */
-@keyframes starburstFlareH {
-    0% {
-        transform: translate(-50%, -50%) scaleX(0) scaleY(1);
-        opacity: 0;
-    }
-    25% {
-        transform: translate(-50%, -50%) scaleX(1.4) scaleY(2.2);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -50%) scaleX(3) scaleY(0);
-        opacity: 0;
-    }
-}
-
-@keyframes starburstFlareV {
-    0% {
-        transform: translate(-50%, -50%) scaleY(0) scaleX(1);
-        opacity: 0;
-    }
-    25% {
-        transform: translate(-50%, -50%) scaleY(1.4) scaleX(2.2);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -50%) scaleY(2.8) scaleX(0);
-        opacity: 0;
-    }
-}
-
-@keyframes shockwaveBlast3 {
-    0% {
-        transform: translate(-50%, -50%) scale(0.05);
-        opacity: 0.8;
-        border-width: 2px;
-    }
-    70% {
-        opacity: 0.5;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(9.5);
-        opacity: 0;
-        border-width: 1px;
-    }
-}
-
-/* SPECULAR SHIMMER GLEAM ACROSS LOGO */
-@keyframes specularGleamSweep {
-    0% {
-        transform: translateX(-150%) skewX(-25deg);
-        opacity: 0;
-    }
-    20% {
-        opacity: 0.85;
-    }
-    50% {
-        transform: translateX(150%) skewX(-25deg);
-        opacity: 0.9;
-    }
-    51%,
-    100% {
-        opacity: 0;
-    }
-}
-
-.animate-shockwave-3 {
-    animation: shockwaveBlast3 1.3s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
-}
-
-.animate-flare-h {
-    animation: starburstFlareH 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-flare-v {
-    animation: starburstFlareV 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.logo-specular-shimmer {
-    animation: specularGleamSweep 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite
-        1.2s;
-}
-
-/* GESTURE & BREATHING ANIMATIONS FOR THE TWO ARMS */
-@keyframes armLeftGesture {
-    0%,
-    100% {
-        transform: translateY(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-5px) rotate(-1deg);
-    }
-}
-
-@keyframes armRightGesture {
-    0%,
-    100% {
-        transform: translateY(0) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-5px) rotate(1deg);
-    }
-}
-
-.animate-arm-left-gesture {
-    animation: armLeftGesture 4.4s ease-in-out infinite;
-}
-
-.animate-arm-right-gesture {
-    animation: armRightGesture 4.4s ease-in-out infinite;
-}
-
-/* INFINITY PATH LASER TRACING ANIMATION */
-@keyframes traceInfinityLoop {
-    0% {
-        stroke-dashoffset: 664;
-        opacity: 1;
-    }
-    100% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-    }
-}
-
-.animate-trace-infinity {
-    stroke-dasharray: 664;
-    stroke-dashoffset: 664;
-    animation: traceInfinityLoop 0.72s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes infinityPulseGlow {
-    0%,
-    100% {
-        filter: drop-shadow(0 0 10px #22c55e) drop-shadow(0 0 20px #c8ff00);
-        opacity: 0.85;
-    }
-    50% {
-        filter: drop-shadow(0 0 20px #22c55e) drop-shadow(0 0 35px #c8ff00)
-            drop-shadow(0 0 50px #00f0ff);
-        opacity: 1;
-    }
-}
-
-.infinity-loop-glowing {
-    stroke-dasharray: none !important;
-    stroke-dashoffset: 0 !important;
-    animation: infinityPulseGlow 3s ease-in-out infinite;
 }
 
 /* ========================================================================= */
