@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StudioWorkspace from "../components/StudioWorkspace.astro";
+---
+
+<BaseLayout
+    title="AdolSoft Workspace — SOP & Hardware Lock"
+    description="Cổng đăng nhập AdolSoft Workspace cho tài liệu vận hành và hệ thống nội bộ."
+>
+    <main class="workspace-route">
+        <a href="/" aria-label="Trở về AdolSoft">
+            <img src="/logo.svg" alt="AdolSoft" />
+            <span>Quay về AdolSoft</span>
+        </a>
+        <p>Đang mở cổng Workspace…</p>
+    </main>
+
+    <StudioWorkspace />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            window.dispatchEvent(
+                new CustomEvent("studio:open", { detail: { key: "a" } }),
+            );
+        });
+    </script>
+
+    <style>
+        .workspace-route {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 18px;
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(39, 103, 153, 0.15), transparent 48%),
+                #05080e;
+            color: rgba(222, 233, 246, 0.72);
+            font: 11px/1.4 "JetBrains Mono", monospace;
+        }
+
+        .workspace-route > a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .workspace-route img {
+            width: 132px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .workspace-route p {
+            margin: 0;
+        }
+    </style>
+</BaseLayout>

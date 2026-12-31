@@ -1,0 +1,3365 @@
+---
+type TeamMember = {
+    id: string;
+    name: string;
+    title: string;
+    badge: string;
+    secondBadge: string;
+    focus: string;
+    summary: string;
+    avatarIndex: number;
+    accent: string;
+    sparkline: string;
+    stages: string[];
+    related: string[];
+    duties: string[];
+    raci: string[];
+};
+
+const teamMembers: TeamMember[] = [
+    {
+        id: "duy",
+        name: "DUY LE",
+        title: "FOUNDER & AI ARCHITECT",
+        badge: "Top 250 AI Young Guru",
+        secondBadge: "Kiến trúc thuật toán",
+        focus: "R&D Lead // Genetic Auto-Nesting // 0559.879.392",
+        summary:
+            "Nghiên cứu Combinatorial Optimization, No-Fit Polygon, Minkowski Sum; định hướng kiến trúc AI và chiến lược B2B.",
+        avatarIndex: 0,
+        accent: "#69d9ff",
+        sparkline: "M1 16 L7 15 L12 11 L17 13 L22 6 L27 9 L33 3",
+        stages: ["survey", "setup", "deploy", "maintain"],
+        related: ["phuc", "khang", "minh", "vy"],
+        duties: [
+            "Dẫn dắt R&D và kiến trúc giải pháp AI, tập trung vào Combinatorial Optimization, Genetic Auto-Nesting, No-Fit Polygon và Minkowski Sum.",
+            "Định hướng chiến lược B2B, xác định yêu cầu và phạm vi giải pháp cùng khách hàng.",
+            "Đưa ra quyết định kiến trúc cho AI Print-Cut, Q-SYNC Edge và AI OS Edge.",
+        ],
+        raci: [
+            "A/R — R&D, tối ưu hóa tổ hợp và kiến trúc AI.",
+            "A — Định hướng GUI/License và AI OS Edge.",
+            "A — Khảo sát/demo, hợp đồng và chiến lược B2B.",
+            "A — Phê duyệt triển khai, nội dung sản phẩm và bảo trì.",
+        ],
+    },
+    {
+        id: "phuc",
+        name: "PHUC HO",
+        title: "TECHNICAL IMPLEMENTATION",
+        badge: "Founder Assistant",
+        secondBadge: "Field Operations",
+        focus: "Systems Deployment // Edge AI // Field Ops",
+        summary:
+            "Khảo sát thực địa, demo Q-SYNC, tối ưu hóa Edge AI; phân tích telemetry và bảo trì hệ thống.",
+        avatarIndex: 1,
+        accent: "#5ce6d4",
+        sparkline: "M1 14 L6 14 L11 8 L16 11 L21 5 L27 7 L33 2",
+        stages: ["survey", "setup", "deploy", "maintain"],
+        related: ["duy", "khang", "quan", "linh", "thanh"],
+        duties: [
+            "Phối hợp Founder khảo sát thực địa, chuẩn bị và trình diễn giải pháp.",
+            "Cài đặt hệ thống Order thông minh cho F&B và tiếp tục các dự án đang triển khai.",
+            "Bảo trì, xử lý sự cố, thu thập telemetry và điều phối lịch trình.",
+            "Sản xuất nội dung xây dựng thương hiệu cá nhân và hỗ trợ truyền thông kỹ thuật.",
+        ],
+        raci: [
+            "R — Khảo sát/demo và điều phối lịch triển khai.",
+            "R — Cài đặt hệ thống Order F&B, Edge AI và hỗ trợ vận hành.",
+            "R — Bảo trì, xử lý sự cố và thu thập telemetry.",
+            "R — Nội dung trải nghiệm thực tế; C — hợp đồng và R&D.",
+        ],
+    },
+    {
+        id: "thanh",
+        name: "DUY NG",
+        title: "B2B CONTENT & GROWTH",
+        badge: "Media & SME Relations",
+        secondBadge: "Client Success",
+        focus: "Content Production // Brand Strategy",
+        summary:
+            "Xây dựng tư liệu thực chiến, truyền thông B2B và phát triển cộng đồng khách hàng SME, đối tác.",
+        avatarIndex: 2,
+        accent: "#5be1d6",
+        sparkline: "M1 13 L7 12 L12 14 L18 8 L23 10 L29 5 L33 6",
+        stages: ["survey", "deploy", "maintain"],
+        related: ["phuc", "vy", "duy"],
+        duties: [
+            "Sản xuất nội dung về sản phẩm, triển khai thực tế và câu chuyện khách hàng.",
+            "Phát triển quan hệ truyền thông, cộng đồng SME và đối tác.",
+            "Hỗ trợ truyền tải giá trị giải pháp trong demo và chăm sóc sau triển khai.",
+        ],
+        raci: [
+            "C — Khảo sát/demo và thu thập câu chuyện khách hàng.",
+            "I/C — GUI/License và lắp đặt.",
+            "C — Hợp đồng, quan hệ B2B và OEM.",
+            "R — Nội dung, truyền thông và tăng trưởng cộng đồng.",
+        ],
+    },
+    {
+        id: "quan",
+        name: "QUAN LAM",
+        title: "NETWORKING & CYBER SECURITY",
+        badge: "Local Edge Security",
+        secondBadge: "Offline Systems",
+        focus: "Local Edge OS // Walled Garden Routing",
+        summary:
+            "Thiết lập tường lửa, định tuyến cục bộ an toàn và bảo mật hệ thống Offline.",
+        avatarIndex: 6,
+        accent: "#66d8ff",
+        sparkline: "M1 12 L7 11 L12 13 L17 6 L22 8 L27 3 L33 4",
+        stages: ["setup", "deploy", "maintain"],
+        related: ["phuc", "khang", "linh", "duy"],
+        duties: [
+            "Thiết kế mạng nội bộ, định tuyến cục bộ và cấu hình tường lửa.",
+            "Gia cố bảo mật cho hệ thống AI OS Edge hoạt động Offline.",
+            "Phối hợp kiểm thử an toàn mạng, xử lý sự cố kết nối và hỗ trợ vận hành.",
+        ],
+        raci: [
+            "C — Yêu cầu bảo mật trong R&D và khảo sát.",
+            "C — GUI/License; R — cấu hình an ninh mạng.",
+            "R — Mạng nội bộ, tường lửa và triển khai AI OS Edge.",
+            "R — Bảo trì an toàn mạng; C — telemetry chẩn đoán.",
+        ],
+    },
+    {
+        id: "vy",
+        name: "VY",
+        title: "INDUSTRIAL PARTNERSHIPS",
+        badge: "B2B Accounts",
+        secondBadge: "OEM Relations",
+        focus: "Enterprise Relations // Client Success",
+        summary:
+            "Quản lý quan hệ khách hàng doanh nghiệp, hợp tác nhà máy và phân phối giải pháp hạ tầng.",
+        avatarIndex: 3,
+        accent: "#8fc7ff",
+        sparkline: "M1 16 L7 12 L13 13 L18 7 L23 9 L28 4 L33 5",
+        stages: ["survey", "deploy", "maintain"],
+        related: ["thanh", "duy", "phuc"],
+        duties: [
+            "Phát triển và chăm sóc tài khoản doanh nghiệp, đối tác OEM và nhà máy.",
+            "Phối hợp khảo sát nhu cầu, xác định cơ hội hợp tác và phạm vi triển khai.",
+            "Theo dõi trải nghiệm khách hàng và phối hợp xử lý các nhu cầu sau bàn giao.",
+        ],
+        raci: [
+            "C — Khảo sát/demo và xác nhận nhu cầu doanh nghiệp.",
+            "C — GUI/License, AI OS Edge và phạm vi tích hợp.",
+            "R — Tài khoản B2B, OEM và phối hợp hợp đồng.",
+            "C — Triển khai và chăm sóc khách hàng.",
+        ],
+    },
+    {
+        id: "khang",
+        name: "KHANG",
+        title: "APPLICATION ENGINEER",
+        badge: "PyQt / PySide",
+        secondBadge: "Hardware Integration",
+        focus: "UI/UX & Hardware Integration",
+        summary:
+            "Phát triển giao diện điều khiển máy cắt bế, tích hợp thiết bị ngoại vi và tối ưu trải nghiệm.",
+        avatarIndex: 4,
+        accent: "#5ee4dc",
+        sparkline: "M1 15 L8 15 L13 13 L18 5 L22 10 L27 9 L33 2",
+        stages: ["setup", "deploy", "maintain"],
+        related: ["duy", "phuc", "minh", "quan", "linh"],
+        duties: [
+            "Phát triển ứng dụng desktop bằng PyQt/PySide và tối ưu luồng thao tác.",
+            "Tích hợp phần mềm với máy cắt bế, thiết bị ngoại vi và hardware lock.",
+            "Phối hợp kiểm thử, cài đặt, chẩn đoán lỗi ứng dụng và hỗ trợ tài liệu SOP.",
+        ],
+        raci: [
+            "R — GUI/License và tích hợp phần cứng.",
+            "C — Khảo sát/demo; R — hỗ trợ kỹ thuật tại điểm triển khai.",
+            "R — Lắp đặt, kiểm thử giao diện và thiết bị ngoại vi.",
+            "C — Nội dung kỹ thuật; R — chẩn đoán lỗi ứng dụng.",
+        ],
+    },
+    {
+        id: "minh",
+        name: "MINH",
+        title: "DEEP LEARNING & COMPUTER VISION",
+        badge: "AI Vision Engineer",
+        secondBadge: "Edge Detection",
+        focus: "Auto-Contour & Edge Detection",
+        summary:
+            "Huấn luyện mô hình nhận diện biên dạng, bóc tách contour chính xác cho AI Print-Cut.",
+        avatarIndex: 5,
+        accent: "#c48cff",
+        sparkline: "M1 16 L6 14 L11 7 L16 11 L22 4 L27 8 L33 2",
+        stages: ["setup", "deploy"],
+        related: ["duy", "khang", "phuc", "linh"],
+        duties: [
+            "Nghiên cứu Deep Learning và Computer Vision cho nhận diện biên dạng.",
+            "Huấn luyện, đánh giá mô hình Auto-Contour và Edge Detection trên dữ liệu thực tế.",
+            "Tối ưu mô hình để chạy ổn định trên môi trường Edge/Offline.",
+        ],
+        raci: [
+            "R — R&D thị giác máy tính và contour AI Print-Cut.",
+            "C — GUI/License và tích hợp ứng dụng.",
+            "C — Demo; R — kiểm thử mô hình khi triển khai.",
+            "I/C — Bảo trì mô hình và chẩn đoán chất lượng dữ liệu.",
+        ],
+    },
+    {
+        id: "linh",
+        name: "LINH",
+        title: "DATA TELEMETRY & ANALYTICS",
+        badge: "Telemetry",
+        secondBadge: "Diagnostics",
+        focus: "Predictive Maintenance // Diagnostics",
+        summary:
+            "Thu thập và phân tích dữ liệu hiệu năng thiết bị, giám sát tải hệ thống, dự báo bảo trì.",
+        avatarIndex: 7,
+        accent: "#65dfe5",
+        sparkline: "M1 15 L6 13 L11 14 L16 9 L21 11 L27 4 L33 3",
+        stages: ["setup", "deploy", "maintain"],
+        related: ["phuc", "khang", "quan", "minh", "duy"],
+        duties: [
+            "Xây dựng pipeline thu thập và phân tích telemetry hệ thống.",
+            "Theo dõi hiệu năng thiết bị, tải hệ thống và dấu hiệu bất thường.",
+            "Hỗ trợ chẩn đoán nguyên nhân lỗi và dự báo nhu cầu bảo trì.",
+        ],
+        raci: [
+            "C — Chỉ số R&D và yêu cầu dữ liệu đo lường.",
+            "C — Telemetry GUI/License và thiết lập giám sát.",
+            "C — Triển khai; R — pipeline telemetry và dữ liệu vận hành.",
+            "R — Diagnostics, dự báo bảo trì và phân tích dữ liệu.",
+        ],
+    },
+];
+
+const phases = [
+    { id: "survey", label: "KHẢO SÁT" },
+    { id: "setup", label: "THIẾT LẬP" },
+    { id: "deploy", label: "TRIỂN KHAI" },
+    { id: "maintain", label: "BẢO TRÌ" },
+];
+
+const openRoles = [
+    {
+        id: "backend",
+        code: "ADOL-DEV-01",
+        title: "SENIOR BACKEND & API INTEGRATION",
+        subtitle: "Core Tech // Cloud · POS · Q-SYNC",
+        milestone: "21–50+ ĐIỂM BÁN",
+        summary:
+            "Mở rộng backend Q-SYNC và kết nối hệ thống POS, giữ luồng nhận đơn ổn định khi mạng chập chờn.",
+        compensation: "12–18 triệu/tháng · thưởng mốc tích hợp · ESOP đề xuất 1–2% (vesting 24 tháng)",
+        responsibilities: [
+            "Phát triển Webhooks, API Gateway và luồng nhận đơn về máy in/POS.",
+            "Thiết kế Idempotency, Reconciliation; tối ưu Supabase/PostgreSQL với mục tiêu phản hồi dưới 200 ms.",
+        ],
+        requirements:
+            "Từ 2 năm Backend Node.js/Python/Go; hiểu REST, Webhooks, Microservices và nền tảng LAN/WAN/DNS.",
+        accent: "#67d9ff",
+    },
+    {
+        id: "frontend",
+        code: "ADOL-DEV-02",
+        title: "FRONTEND & UI/UX DEVELOPER",
+        subtitle: "Digital Product // Mobile-first F&B",
+        milestone: "21–50+ ĐIỂM BÁN",
+        summary:
+            "Xây menu điện tử tốc độ cao, landing page Editorial Tech và dashboard cho chủ quán.",
+        compensation: "6–10 triệu/tháng · part-time/CTV · thưởng theo dự án",
+        responsibilities: [
+            "Chuyển thiết kế Figma/Design AI thành giao diện HTML/CSS/JavaScript thân thiện thao tác một tay.",
+            "Tối ưu Splash Page/Menu tải dưới 1,5 giây trên Wi-Fi yếu; xây thành phần Scrollytelling.",
+        ],
+        requirements:
+            "Thành thạo HTML/CSS/Tailwind và JavaScript/React/Vue; có tư duy UI/UX, kinh nghiệm F&B là lợi thế.",
+        accent: "#72e5d2",
+    },
+    {
+        id: "customer-success",
+        code: "ADOL-OPS-01",
+        title: "F&B CUSTOMER SUCCESS & TECH SUPPORT",
+        subtitle: "Operations // Chăm sóc & giữ chân khách hàng",
+        milestone: "6–20 ĐIỂM BÁN",
+        summary:
+            "Đồng hành sau bán, hướng dẫn chủ quán và giữ hệ thống hoạt động ổn định trong giờ cao điểm.",
+        compensation: "5–8 triệu/tháng · phụ cấp ca tối · thưởng 10% doanh thu gia hạn SaaS",
+        responsibilities: [
+            "Xử lý yêu cầu về bill, giá món, giao diện menu và hướng dẫn sử dụng.",
+            "Khảo sát NPS định kỳ, phối hợp đối soát phí SaaS; mục tiêu Retention trên 90%.",
+        ],
+        requirements:
+            "Giao tiếp kiên nhẫn; ưu tiên kinh nghiệm vận hành/CSKH F&B hoặc POS/SaaS, linh hoạt theo ca.",
+        accent: "#c498ff",
+    },
+    {
+        id: "field-ops",
+        code: "ADOL-OPS-02",
+        title: "FIELD OPERATIONS TECHNICIAN",
+        subtitle: "CTV kỹ thuật thực địa // Network & Hardware",
+        milestone: "6–20 ĐIỂM BÁN",
+        summary:
+            "Hỗ trợ khảo sát, lắp đặt hạ tầng mạng và xử lý sự cố thiết bị tại các điểm bán.",
+        compensation: "3–5 triệu/tháng part-time · 150.000đ/điểm lắp · phụ cấp di chuyển",
+        responsibilities: [
+            "Thi công CAT6, gá lắp AP/Router và nạp cấu hình OpenWrt/pfSense.",
+            "Hỗ trợ kỹ thuật tại quán trong ngày khai trương hoặc chạy thử Pilot.",
+        ],
+        requirements:
+            "Sinh viên/kỹ thuật viên Điện-Điện tử, Mạng hoặc CNTT; cẩn thận, có phương tiện và sẵn sàng di chuyển.",
+        accent: "#f1bd75",
+    },
+    {
+        id: "finance",
+        code: "ADOL-FIN-01",
+        title: "FINANCIAL CONTROLLER & OPERATIONS",
+        subtitle: "Finance // Dòng tiền · Vật tư · Công nợ",
+        milestone: "21–50+ ĐIỂM BÁN",
+        summary:
+            "Kiểm soát thu chi, giá vốn phần cứng, hợp đồng và công nợ trong giai đoạn mở rộng.",
+        compensation: "4–6 triệu/tháng part-time · thưởng tối ưu chi phí",
+        responsibilities: [
+            "Quản lý tồn kho Router/Mini PC/Switch; theo dõi cọc Setup, hóa đơn và doanh thu SaaS.",
+            "Đối soát công nợ, chi phí COGS và bảng lương/phụ cấp.",
+        ],
+        requirements:
+            "1–2 năm kế toán/quản trị tài chính startup; minh bạch, cẩn thận và sử dụng tốt Excel/phần mềm kế toán.",
+        accent: "#66d8ff",
+    },
+    {
+        id: "data",
+        code: "ADOL-DAT-01",
+        title: "DATA & TELEMETRY ANALYST",
+        subtitle: "Data // Product Analytics · F&B",
+        milestone: "21–50+ ĐIỂM BÁN",
+        summary:
+            "Biến dữ liệu Q-SYNC thành báo cáo hành vi gọi món và ROI hữu ích cho chủ chuỗi F&B.",
+        compensation: "5–8 triệu/tháng CTV dự án · thưởng theo hiệu quả dữ liệu",
+        responsibilities: [
+            "Phân tích chuyển đổi Wi-Fi sang đơn hàng, khung giờ cao điểm và món được xem nhưng chưa chọn.",
+            "Xây báo cáo trực quan, phối hợp đóng gói Case Study và ROI cho khách hàng.",
+        ],
+        requirements:
+            "Thành thạo SQL, Python/R và Metabase/Power BI/Looker Studio; có tư duy phân tích kinh doanh.",
+        accent: "#b58cff",
+    },
+];
+
+const jobGallery = [
+    {
+        src: "/assets/cafe-comic-test.png",
+        alt: "Truyện tranh quán cà phê tại Sài Gòn về khách gặp sự cố Wi-Fi và chờ món lâu",
+        label: "01 // CAFE WI-FI STORY",
+    },
+];
+
+---
+
+<div
+    id="adolsoft-team-core"
+    class="team-core-shell"
+    aria-hidden="true"
+    inert
+>
+    <div class="team-core-backdrop" aria-hidden="true">
+        <svg class="team-core-wavefield" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="team-wave-cyan" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#55dfff" stop-opacity="0" />
+                    <stop offset=".32" stop-color="#55dfff" stop-opacity=".78" />
+                    <stop offset=".54" stop-color="#e5fbff" stop-opacity=".44" />
+                    <stop offset=".76" stop-color="#8d83ff" stop-opacity=".74" />
+                    <stop offset="1" stop-color="#8d83ff" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="team-wave-violet" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a98cff" stop-opacity="0" />
+                    <stop offset=".3" stop-color="#a98cff" stop-opacity=".7" />
+                    <stop offset=".52" stop-color="#f3eaff" stop-opacity=".42" />
+                    <stop offset=".74" stop-color="#54dfff" stop-opacity=".64" />
+                    <stop offset="1" stop-color="#54dfff" stop-opacity="0" />
+                </linearGradient>
+                <filter id="team-wave-glow" x="-30%" y="-100%" width="160%" height="300%">
+                    <feGaussianBlur stdDeviation="5" result="glow" />
+                    <feMerge>
+                        <feMergeNode in="glow" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+            <g fill="none" stroke-linecap="round" filter="url(#team-wave-glow)">
+                <path
+                    d="M-120 530 C80 420 115 275 305 330 S520 565 680 425 850 190 1015 310 1225 585 1390 450 1540 260 1730 365"
+                    stroke="url(#team-wave-cyan)"
+                    stroke-width="2.2"
+                />
+                <path
+                    d="M-90 600 C80 480 180 335 330 390 S520 640 700 490 855 250 1030 365 1220 635 1405 500 1570 320 1710 420"
+                    stroke="url(#team-wave-violet)"
+                    stroke-width="1.4"
+                />
+                <path
+                    d="M-130 295 C50 385 145 520 300 465 S525 245 685 355 845 600 1020 500 1230 245 1390 345 1550 535 1740 455"
+                    stroke="url(#team-wave-violet)"
+                    stroke-width="1.8"
+                />
+                <path
+                    d="M-100 240 C85 335 155 455 325 405 S525 205 705 320 860 555 1045 455 1235 205 1415 310 1575 485 1720 400"
+                    stroke="url(#team-wave-cyan)"
+                    stroke-width="1"
+                />
+            </g>
+        </svg>
+        <span class="team-core-orb team-core-orb--blue"></span>
+        <span class="team-core-orb team-core-orb--violet"></span>
+    </div>
+    <section class="team-core-stage" aria-label="AdolSoft Core Team">
+        <nav class="team-phase-bar" aria-label="Bộ lọc chu trình dự án">
+            {
+                phases.map((phase, index) => (
+                    <>
+                        <button
+                            type="button"
+                            class="team-phase-button"
+                            data-team-phase={phase.id}
+                            aria-pressed="false"
+                        >
+                            {phase.label}
+                        </button>
+                        {index < phases.length - 1 && (
+                            <span class="team-phase-chevron" aria-hidden="true">
+                                →
+                            </span>
+                        )}
+                    </>
+                ))
+            }
+        </nav>
+
+        <div class="team-core-heading">
+            <div>
+                <h1>ADOLSOFT CORE TEAM // NHÂN SỰ & PHÂN CÔNG THỰC CHIẾN</h1>
+                <p>Hệ sinh thái AI OS Edge · Tối ưu thuật toán · Triển khai hạ tầng 100% Offline</p>
+                <span class="team-core-count">
+                    <i aria-hidden="true"></i>
+                    08 CORE MEMBERS // NO-LINE ARCHITECTURE
+                </span>
+            </div>
+
+            <div class="team-core-controls">
+                <div class="team-view-switch" role="tablist" aria-label="Chế độ xem nhân sự">
+                    <button
+                        type="button"
+                        role="tab"
+                        id="team-tab-grid"
+                        aria-controls="team-panel-grid"
+                        aria-selected="true"
+                        data-team-view="grid"
+                    >GRID</button>
+                    <button
+                        type="button"
+                        role="tab"
+                        id="team-tab-jobs"
+                        aria-controls="team-panel-jobs"
+                        aria-selected="false"
+                        data-team-view="jobs"
+                    >TUYỂN DỤNG / JD</button>
+                </div>
+                <button
+                    type="button"
+                    class="team-sound-toggle"
+                    data-team-sound-toggle
+                    aria-label="Tắt hiệu ứng âm thanh"
+                    aria-pressed="true"
+                    title="Bật/tắt hiệu ứng âm thanh"
+                >
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 8v4h3l4 3V5L6 8H3Z" />
+                        <path d="M13 7.2a4 4 0 0 1 0 5.6M15.5 4.8a7.4 7.4 0 0 1 0 10.4" />
+                    </svg>
+                    <span data-team-sound-label>SFX ON</span>
+                </button>
+            </div>
+        </div>
+
+        <div
+            id="team-panel-grid"
+            class="team-core-panel"
+            role="tabpanel"
+            aria-labelledby="team-tab-grid"
+            data-team-panel="grid"
+            data-lenis-prevent
+        >
+            <div class="team-member-grid">
+                {
+                    teamMembers.map((member) => (
+                        <button
+                            type="button"
+                            class="team-member-card"
+                            data-team-card
+                            data-member-id={member.id}
+                            data-stages={member.stages.join(" ")}
+                            data-related={member.related.join(" ")}
+                            style={`--member-accent:${member.accent};--avatar-position:${(member.avatarIndex / 8) * 100}%;`}
+                            aria-label={`Mở hồ sơ ${member.name}, ${member.title}`}
+                            aria-haspopup="dialog"
+                            aria-controls="team-member-drawer"
+                        >
+                            <span class="team-card-top">
+                                <span
+                                    class="team-avatar"
+                                    role="img"
+                                    aria-label={`Ảnh đại diện ${member.name}`}
+                                />
+                                <span class="team-card-identity">
+                                    <strong>{member.name}</strong>
+                                    <span class="team-card-title">{member.title}</span>
+                                    <span class="team-badges">
+                                        <i>{member.badge}</i>
+                                        <i>{member.secondBadge}</i>
+                                    </span>
+                                </span>
+                                <svg
+                                    class="team-card-sparkline"
+                                    viewBox="0 0 34 20"
+                                    aria-hidden="true"
+                                >
+                                    <path d={member.sparkline} />
+                                </svg>
+                            </span>
+                            <span class="team-card-focus">{member.focus}</span>
+                            <span class="team-card-summary">{member.summary}</span>
+                        </button>
+                    ))
+                }
+            </div>
+        </div>
+
+        <div
+            id="team-panel-jobs"
+            class="team-core-panel team-jobs-panel"
+            role="tabpanel"
+            aria-labelledby="team-tab-jobs"
+            data-team-panel="jobs"
+            hidden
+            data-lenis-prevent
+        >
+            <div class="team-open-roles">
+                {openRoles.map((role) => (
+                    <button
+                        type="button"
+                        class="team-job-card"
+                        style={`--job-accent:${role.accent};`}
+                        data-job-open={role.id}
+                        data-job-title={role.title}
+                        aria-haspopup="dialog"
+                        aria-controls="team-job-dialog"
+                        aria-label={`Xem chi tiết vị trí ${role.title}`}
+                    >
+                        <div class="team-job-meta">
+                            <span class="team-job-code">{role.code}</span>
+                            <span class="team-job-milestone">{role.milestone}</span>
+                        </div>
+                        <span class="team-job-title">{role.title}</span>
+                        <p class="team-job-subtitle">{role.subtitle}</p>
+                        <p class="team-job-summary">{role.summary}</p>
+                        <span class="team-job-open-label">XEM VỊ TRÍ <span aria-hidden="true">↗</span></span>
+                    </button>
+                ))}
+            </div>
+            {
+                openRoles.map((role) => (
+                    <template id={`team-job-detail-${role.id}`}>
+                        <div class="team-job-dialog-layout" style={`--job-accent:${role.accent};`}>
+                            <section class="team-job-gallery" aria-label={`Hình ảnh giới thiệu ${role.title}`}>
+                                <div
+                                    class="team-job-gallery-track"
+                                    tabindex="0"
+                                    aria-label="Cuộn dọc để xem ảnh"
+                                    data-lenis-prevent
+                                >
+                                    {jobGallery.map((image, index) => (
+                                        <figure class="team-job-gallery-slide">
+                                            <img src={image.src} alt={image.alt} loading="lazy" />
+                                            <span class="team-job-gallery-index">
+                                                {String(index + 1).padStart(2, "0")} / {String(jobGallery.length).padStart(2, "0")}
+                                            </span>
+                                            <figcaption class="team-job-gallery-caption">{image.label}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            </section>
+                            <section class="team-job-info" aria-label={`Thông tin vị trí ${role.title}`}>
+                                <header class="team-job-info-header">
+                                    <div>
+                                        <span class="team-job-code">{role.code}</span>
+                                        <span class="team-job-milestone">{role.milestone}</span>
+                                    </div>
+                                    <button type="button" data-close-job-dialog class="team-job-close" aria-label="Đóng chi tiết vị trí">×</button>
+                                </header>
+                                <div class="team-job-info-scroll">
+                                    <p class="team-job-subtitle">{role.subtitle}</p>
+                                    <h2>{role.title}</h2>
+                                    <p class="team-job-dialog-summary">{role.summary}</p>
+                                    <section class="team-job-compensation">
+                                        <span>ĐÃI NGỘ THAM CHIẾU</span>
+                                        <p>{role.compensation}</p>
+                                    </section>
+                                    <section class="team-job-detail-content">
+                                        <h3>TRÁCH NHIỆM CHÍNH</h3>
+                                        <ul>{role.responsibilities.map((item) => <li>{item}</li>)}</ul>
+                                        <h3>YÊU CẦU</h3>
+                                        <p>{role.requirements}</p>
+                                    </section>
+                                </div>
+                                <footer class="team-job-dialog-footer">
+                                    <a
+                                        class="team-job-contact team-job-contact--hr"
+                                        href="https://zalo.me/0559879392"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-job-copy
+                                        data-job-title={role.title}
+                                        data-job-code={role.code}
+                                        data-job-recipient="hr"
+                                    >COPY · ZALO HR <span aria-hidden="true">↗</span></a>
+                                    <a
+                                        class="team-job-contact team-job-contact--ceo"
+                                        href="https://zalo.me/0559879392"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-job-copy
+                                        data-job-title={role.title}
+                                        data-job-code={role.code}
+                                        data-job-recipient="ceo"
+                                    >COPY · CEO <span aria-hidden="true">↗</span></a>
+                                    <p class="team-jobs-copy-status" data-team-jobs-copy-status role="status" aria-live="polite"></p>
+                                </footer>
+                            </section>
+                        </div>
+                    </template>
+                ))
+            }
+        </div>
+    </section>
+
+    {
+        teamMembers.map((member, index) => (
+            <template id={`team-profile-${member.id}`}>
+                <div class="team-profile-content">
+                    <div
+                        class="team-profile-hero"
+                        style={`--profile-accent:${member.accent};--avatar-position:${(member.avatarIndex / 8) * 100}%;`}
+                    >
+                        <div
+                            class="team-profile-avatar"
+                            role="img"
+                            aria-label={`Ảnh đại diện ${member.name}`}
+                        >
+                            <span class="team-profile-avatar-index">0{index + 1}</span>
+                        </div>
+                        <div class="team-profile-identity">
+                            <span class="team-profile-kicker">{member.title}</span>
+                            <h3>{member.name}</h3>
+                            <p class="team-profile-summary">{member.summary}</p>
+                            <div class="team-profile-status">
+                                <span><i></i> CORE MEMBER</span>
+                                <span>ADOLSOFT / 0{index + 1}</span>
+                            </div>
+                        </div>
+                        <svg class="team-profile-orbit" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle cx="60" cy="60" r="43" />
+                            <circle cx="60" cy="60" r="31" />
+                            <path d="M13 69 C34 14 83 16 108 45 S78 104 38 95 17 49 60 35 101 53 80 75" />
+                            <circle class="team-profile-orbit-node" cx="101" cy="42" r="3" />
+                        </svg>
+                    </div>
+                    <section class="team-profile-section">
+                        <h4><span>01</span> NHIỆM VỤ & PHẠM VI</h4>
+                        <ul>{member.duties.map((duty) => <li>{duty}</li>)}</ul>
+                    </section>
+                    <section class="team-profile-section">
+                        <h4><span>02</span> RACI // TRÁCH NHIỆM</h4>
+                        <ul>{member.raci.map((entry) => <li>{entry}</li>)}</ul>
+                    </section>
+                    <section class="team-profile-section team-profile-projects">
+                        <h4><span>03</span> DỰ ÁN LIÊN QUAN</h4>
+                        <div class="team-project-tags">
+                            <span>AI Print-Cut</span>
+                            <span>Q-SYNC Edge</span>
+                            <span>AI OS Edge</span>
+                        </div>
+                    </section>
+                </div>
+            </template>
+        ))
+    }
+</div>
+
+<div id="team-job-dialog" class="team-job-dialog" aria-hidden="true" hidden>
+    <button type="button" class="team-job-dialog-backdrop" data-close-job-dialog aria-label="Đóng chi tiết tuyển dụng"></button>
+    <section class="team-job-dialog-panel" role="dialog" aria-modal="true" aria-label="Chi tiết vị trí tuyển dụng" tabindex="-1">
+        <div class="team-job-dialog-content" data-job-dialog-content></div>
+    </section>
+</div>
+
+<div id="team-member-drawer" class="team-drawer" aria-hidden="true" hidden>
+    <button type="button" class="team-drawer-backdrop" aria-label="Đóng hồ sơ nhân sự"></button>
+    <aside class="team-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="team-drawer-title" tabindex="-1">
+        <div class="team-drawer-ambient" aria-hidden="true">
+            <svg viewBox="0 0 700 1100" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="team-drawer-wave-a" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#70e4ff" stop-opacity="0" />
+                        <stop offset=".42" stop-color="#70e4ff" stop-opacity=".62" />
+                        <stop offset=".7" stop-color="#e5faff" stop-opacity=".24" />
+                        <stop offset="1" stop-color="#a18aff" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="team-drawer-wave-b" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#a18aff" stop-opacity="0" />
+                        <stop offset=".46" stop-color="#b59bff" stop-opacity=".58" />
+                        <stop offset=".76" stop-color="#72e4ff" stop-opacity=".3" />
+                        <stop offset="1" stop-color="#72e4ff" stop-opacity="0" />
+                    </linearGradient>
+                    <filter id="team-drawer-wave-blur">
+                        <feGaussianBlur stdDeviation="4" />
+                    </filter>
+                </defs>
+                <g fill="none" stroke-linecap="round">
+                    <path d="M-90 365 C70 215 185 270 300 390 S485 560 790 300" stroke="url(#team-drawer-wave-a)" stroke-width="2" />
+                    <path d="M-90 420 C80 260 190 325 315 440 S495 610 790 355" stroke="url(#team-drawer-wave-b)" stroke-width="1.2" />
+                    <path d="M-80 570 C120 430 205 485 330 585 S530 730 790 500" stroke="url(#team-drawer-wave-b)" stroke-width="1.6" />
+                    <path d="M-90 635 C105 490 210 550 350 650 S525 795 790 565" stroke="url(#team-drawer-wave-a)" stroke-width="1" />
+                </g>
+                <g fill="none" stroke-linecap="round" filter="url(#team-drawer-wave-blur)" opacity=".4">
+                    <path d="M-90 365 C70 215 185 270 300 390 S485 560 790 300" stroke="url(#team-drawer-wave-a)" stroke-width="8" />
+                    <path d="M-80 570 C120 430 205 485 330 585 S530 730 790 500" stroke="url(#team-drawer-wave-b)" stroke-width="8" />
+                </g>
+            </svg>
+        </div>
+        <header class="team-drawer-header">
+            <div>
+                <span>ADOLSOFT // CORE TEAM</span>
+                <h2 id="team-drawer-title">HỒ SƠ NHÂN SỰ</h2>
+            </div>
+            <button type="button" class="team-drawer-close" data-close-team-drawer aria-label="Đóng hồ sơ">
+                ĐÓNG <span aria-hidden="true">×</span>
+            </button>
+        </header>
+        <div class="team-drawer-content" id="team-drawer-content"></div>
+        <footer class="team-drawer-footer">
+            <div class="team-drawer-contact">
+                <a href="mailto:duy@adolsoft.com">duy@adolsoft.com</a>
+                <a href="https://zalo.me/0559879392" target="_blank" rel="noreferrer">Zalo 0559 879 392</a>
+                <a href="tel:0559879392">Hotline 0559 879 392</a>
+            </div>
+            <div class="team-drawer-links">
+                <a href="/contact">ĐẶT LỊCH KHẢO SÁT / DEMO</a>
+                <a href="/workspace">SOP / HARDWARE LOCK</a>
+            </div>
+        </footer>
+    </aside>
+</div>
+
+<script>
+    const teamCore = document.querySelector<HTMLElement>("#adolsoft-team-core");
+    const teamDrawer = document.querySelector<HTMLElement>("#team-member-drawer");
+    const teamDrawerPanel = teamDrawer?.querySelector<HTMLElement>(".team-drawer-panel");
+    const teamDrawerContent = document.querySelector<HTMLElement>("#team-drawer-content");
+    const jobDialog = document.querySelector<HTMLElement>("#team-job-dialog");
+    const jobDialogPanel = jobDialog?.querySelector<HTMLElement>(".team-job-dialog-panel");
+    const jobDialogContent = jobDialog?.querySelector<HTMLElement>("[data-job-dialog-content]");
+    const teamCoreStage = teamCore?.querySelector<HTMLElement>(".team-core-stage");
+    const teamCards = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-team-card]"),
+    );
+    const teamSoundToggle = teamCore?.querySelector<HTMLButtonElement>(
+        "[data-team-sound-toggle]",
+    );
+    const teamSoundLabel = teamSoundToggle?.querySelector<HTMLElement>(
+        "[data-team-sound-label]",
+    );
+    const teamProfiles = Array.from(
+        document.querySelectorAll<HTMLTemplateElement>('template[id^="team-profile-"]'),
+    );
+    let lastFocusedTeamCard: HTMLElement | null = null;
+    let lastFocusedJobCard: HTMLButtonElement | null = null;
+    let teamCoreVisible = false;
+    let teamSfxEnabled = true;
+    let teamAudioContext: AudioContext | null = null;
+    let teamMasterGain: GainNode | null = null;
+    let lastTeamHoverSoundAt = 0;
+
+    type TeamSfx = "hover" | "phase" | "tab" | "open" | "close" | "enable" | "confirm";
+
+    function getTeamAudioContext() {
+        if (!teamSfxEnabled) return null;
+        if (!teamAudioContext) {
+            if (!window.AudioContext) {
+                console.warn("Web Audio is unavailable; team sound effects are disabled.");
+                return null;
+            }
+            teamAudioContext = new window.AudioContext();
+            teamMasterGain = teamAudioContext.createGain();
+            teamMasterGain.gain.setValueAtTime(0.42, teamAudioContext.currentTime);
+            teamMasterGain.connect(teamAudioContext.destination);
+        }
+        if (teamAudioContext.state === "suspended") {
+            void teamAudioContext.resume().catch((error: unknown) => {
+                console.warn("Unable to resume team sound effects.", error);
+            });
+        }
+        return teamAudioContext;
+    }
+
+    function playTeamSfx(kind: TeamSfx) {
+        if (!teamSfxEnabled) return;
+        if (kind === "hover") {
+            if (!teamAudioContext) return;
+            const now = performance.now();
+            if (now - lastTeamHoverSoundAt < 90) return;
+            lastTeamHoverSoundAt = now;
+        }
+
+        const ctx = getTeamAudioContext();
+        if (!ctx) return;
+        const patterns: Record<TeamSfx, Array<[number, number, number, number, OscillatorType]>> = {
+            hover: [[860, 1120, 0.045, 0.012, "sine"]],
+            phase: [[480, 720, 0.095, 0.026, "triangle"]],
+            tab: [[620, 920, 0.075, 0.022, "sine"]],
+            open: [
+                [420, 640, 0.12, 0.03, "triangle"],
+                [740, 1100, 0.1, 0.018, "sine"],
+            ],
+            close: [[760, 430, 0.14, 0.025, "sine"]],
+            enable: [
+                [540, 760, 0.08, 0.022, "sine"],
+                [780, 1120, 0.1, 0.025, "triangle"],
+            ],
+            confirm: [[680, 980, 0.12, 0.03, "triangle"]],
+        };
+        const startAt = ctx.currentTime;
+
+        patterns[kind].forEach(([startHz, endHz, duration, volume, wave], index) => {
+            const startTime = startAt + index * 0.045;
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+            oscillator.type = wave;
+            oscillator.frequency.setValueAtTime(startHz, startTime);
+            oscillator.frequency.exponentialRampToValueAtTime(
+                endHz,
+                startTime + duration,
+            );
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.008);
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                startTime + duration,
+            );
+            oscillator.connect(gain);
+            gain.connect(teamMasterGain || ctx.destination);
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration + 0.01);
+        });
+    }
+
+    teamSoundToggle?.addEventListener("click", () => {
+        teamSfxEnabled = !teamSfxEnabled;
+        teamSoundToggle.setAttribute("aria-pressed", String(teamSfxEnabled));
+        teamSoundToggle.setAttribute(
+            "aria-label",
+            teamSfxEnabled ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh",
+        );
+        teamSoundLabel?.replaceChildren(
+            document.createTextNode(teamSfxEnabled ? "SFX ON" : "SFX OFF"),
+        );
+        teamSoundToggle.classList.toggle("is-muted", !teamSfxEnabled);
+        if (teamAudioContext && teamMasterGain) {
+            teamMasterGain.gain.setTargetAtTime(
+                teamSfxEnabled ? 0.42 : 0,
+                teamAudioContext.currentTime,
+                0.012,
+            );
+        }
+        if (teamSfxEnabled) playTeamSfx("enable");
+    });
+
+    function setTeamCoreVisible(visible: boolean) {
+        if (!teamCore || teamCoreVisible === visible) return;
+        teamCoreVisible = visible;
+        teamCore.classList.toggle("is-visible", visible);
+        teamCore.setAttribute("aria-hidden", String(!visible));
+        teamCore.inert = !visible;
+        if (!visible && teamDrawer && !teamDrawer.hidden) {
+            closeTeamDrawer();
+        }
+    }
+
+    function clearTeamRelations() {
+        teamCards.forEach((card) => {
+            card.classList.remove("is-active", "is-related", "is-unrelated");
+        });
+    }
+
+    function highlightTeamRelations(card: HTMLButtonElement | null) {
+        clearTeamRelations();
+        if (!card) return;
+        const relatedIds = new Set((card.dataset.related || "").split(/\s+/));
+        teamCards.forEach((candidate) => {
+            if (candidate === card) {
+                candidate.classList.add("is-active");
+            } else if (relatedIds.has(candidate.dataset.memberId || "")) {
+                candidate.classList.add("is-related");
+            } else {
+                candidate.classList.add("is-unrelated");
+            }
+        });
+    }
+
+    function closeTeamDrawer() {
+        if (!teamDrawer || teamDrawer.hidden) return;
+        playTeamSfx("close");
+        teamDrawer.hidden = true;
+        teamDrawer.setAttribute("aria-hidden", "true");
+        if (teamCore) teamCore.inert = !teamCoreVisible;
+        window.dispatchEvent(
+            new CustomEvent("adolsoft:team-core-scroll-lock", { detail: false }),
+        );
+        lastFocusedTeamCard?.focus();
+        lastFocusedTeamCard = null;
+    }
+
+    function openTeamDrawer(memberId: string, card: HTMLElement) {
+        if (!teamDrawer || !teamDrawerPanel || !teamDrawerContent || !teamCore) return;
+        const template = teamProfiles.find(
+            (profile) => profile.id === `team-profile-${memberId}`,
+        );
+        if (!template) {
+            console.error(`Missing team profile template for "${memberId}".`);
+            return;
+        }
+        teamDrawerContent.replaceChildren(template.content.cloneNode(true));
+        playTeamSfx("open");
+        lastFocusedTeamCard = card;
+        teamCore.inert = true;
+        teamDrawer.hidden = false;
+        teamDrawer.setAttribute("aria-hidden", "false");
+        window.dispatchEvent(
+            new CustomEvent("adolsoft:team-core-scroll-lock", { detail: true }),
+        );
+        teamDrawerPanel.focus();
+        teamDrawer.querySelector<HTMLButtonElement>("[data-close-team-drawer]")?.focus();
+    }
+
+    function closeJobDialog() {
+        if (!jobDialog || jobDialog.hidden) return;
+        playTeamSfx("close");
+        jobDialog.hidden = true;
+        jobDialog.setAttribute("aria-hidden", "true");
+        if (teamCore) teamCore.inert = !teamCoreVisible;
+        window.dispatchEvent(
+            new CustomEvent("adolsoft:team-core-scroll-lock", { detail: false }),
+        );
+        lastFocusedJobCard?.focus();
+        lastFocusedJobCard = null;
+    }
+
+    function openJobDialog(jobId: string, title: string, card: HTMLButtonElement) {
+        if (!jobDialog || !jobDialogPanel || !jobDialogContent || !teamCore) return;
+        const template = document.querySelector<HTMLTemplateElement>(`#team-job-detail-${jobId}`);
+        if (!template) {
+            console.error(`Missing hiring detail template for "${jobId}".`);
+            return;
+        }
+        jobDialogContent.replaceChildren(template.content.cloneNode(true));
+        jobDialogPanel.setAttribute("aria-label", `Chi tiết vị trí ${title}`);
+        playTeamSfx("open");
+        lastFocusedJobCard = card;
+        teamCore.inert = true;
+        jobDialog.hidden = false;
+        jobDialog.setAttribute("aria-hidden", "false");
+        window.dispatchEvent(
+            new CustomEvent("adolsoft:team-core-scroll-lock", { detail: true }),
+        );
+        jobDialogPanel.focus();
+        jobDialog.querySelector<HTMLButtonElement>("[data-close-job-dialog]")?.focus();
+    }
+
+    window.addEventListener("adolsoft:team-core-visibility", (event) => {
+        const detail = (event as CustomEvent<{ visible: boolean }>).detail;
+        setTeamCoreVisible(detail.visible);
+    });
+
+    teamCore?.querySelectorAll<HTMLButtonElement>("[data-team-phase]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const selectedPhase = button.dataset.teamPhase;
+            const clearSelection = button.getAttribute("aria-pressed") === "true";
+            playTeamSfx("phase");
+            teamCore.querySelectorAll<HTMLButtonElement>("[data-team-phase]").forEach((phaseButton) => {
+                phaseButton.setAttribute(
+                    "aria-pressed",
+                    String(!clearSelection && phaseButton === button),
+                );
+            });
+            teamCards.forEach((card) => {
+                const matches = clearSelection || (card.dataset.stages || "").split(" ").includes(selectedPhase || "");
+                card.classList.toggle("is-stage-muted", !matches);
+                card.classList.toggle("is-stage-match", !clearSelection && matches);
+            });
+        });
+    });
+
+    const teamPanels = Array.from(
+        teamCore?.querySelectorAll<HTMLElement>("[data-team-panel]") || [],
+    );
+    teamCore?.querySelectorAll<HTMLButtonElement>("[data-team-view]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const view = tab.dataset.teamView;
+            if (tab.getAttribute("aria-selected") !== "true") {
+                playTeamSfx("tab");
+            }
+            teamCore.querySelectorAll<HTMLButtonElement>("[data-team-view]").forEach((candidate) => {
+                candidate.setAttribute("aria-selected", String(candidate === tab));
+            });
+            teamPanels.forEach((panel) => {
+                panel.hidden = panel.dataset.teamPanel !== view;
+            });
+            if (teamCoreStage) teamCoreStage.scrollTop = 0;
+        });
+    });
+
+    teamCore?.addEventListener("pointerover", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const control = target.closest("button, a, summary");
+        if (
+            control &&
+            !control.contains(event.relatedTarget as Node | null)
+        ) {
+            playTeamSfx("hover");
+        }
+        const card = target.closest<HTMLButtonElement>("[data-team-card]");
+        if (card && !card.contains(event.relatedTarget as Node | null)) {
+            highlightTeamRelations(card);
+        }
+    });
+    teamCore?.addEventListener("pointerout", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest<HTMLButtonElement>("[data-team-card]");
+        if (card && !card.contains(event.relatedTarget as Node | null)) {
+            highlightTeamRelations(null);
+        }
+    });
+    teamCore?.addEventListener("focusin", (event) => {
+        const target = event.target;
+        if (target instanceof Element) {
+            const card = target.closest<HTMLButtonElement>("[data-team-card]");
+            if (card) highlightTeamRelations(card);
+        }
+    });
+    teamCore?.addEventListener("focusout", (event) => {
+        const nextTarget = event.relatedTarget;
+        if (!(nextTarget instanceof Element) || !nextTarget.closest("[data-team-card]")) {
+            highlightTeamRelations(null);
+        }
+    });
+    teamCore?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest<HTMLButtonElement>("[data-team-card]");
+        if (card?.dataset.memberId) openTeamDrawer(card.dataset.memberId, card);
+        const jobCard = target.closest<HTMLButtonElement>("[data-job-open]");
+        if (jobCard?.dataset.jobOpen && jobCard.dataset.jobTitle) {
+            openJobDialog(jobCard.dataset.jobOpen, jobCard.dataset.jobTitle, jobCard);
+        }
+    });
+
+    jobDialog?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest("[data-close-job-dialog]")) {
+            closeJobDialog();
+        }
+    });
+    jobDialog?.addEventListener("pointerover", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const control = target.closest("button, a");
+        if (control && !control.contains(event.relatedTarget as Node | null)) {
+            playTeamSfx("hover");
+        }
+    });
+    jobDialogPanel?.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab" || !jobDialogPanel) return;
+        const focusable = Array.from(
+            jobDialogPanel.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    });
+
+    teamDrawer?.querySelectorAll<HTMLButtonElement>("[data-close-team-drawer], .team-drawer-backdrop").forEach((button) => {
+        button.addEventListener("click", closeTeamDrawer);
+    });
+    teamDrawer?.addEventListener("pointerover", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const control = target.closest("button, a");
+        if (control && !control.contains(event.relatedTarget as Node | null)) {
+            playTeamSfx("hover");
+        }
+    });
+    teamDrawer?.addEventListener("click", (event) => {
+        if (event.target === teamDrawer) closeTeamDrawer();
+    });
+    teamDrawerPanel?.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab" || !teamDrawerPanel) return;
+        const focusable = Array.from(
+            teamDrawerPanel.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && jobDialog && !jobDialog.hidden) {
+            closeJobDialog();
+            return;
+        }
+        if (event.key === "Escape" && teamDrawer && !teamDrawer.hidden) {
+            closeTeamDrawer();
+        }
+    });
+
+    jobDialog?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>("[data-job-copy]");
+        if (!link) return;
+        const title = link.dataset.jobTitle;
+        const code = link.dataset.jobCode;
+        const recipient = link.dataset.jobRecipient;
+        const jobCopyStatus = jobDialog.querySelector<HTMLElement>("[data-team-jobs-copy-status]");
+        if (!title || !code || (recipient !== "hr" && recipient !== "ceo")) {
+            event.preventDefault();
+            if (jobCopyStatus) jobCopyStatus.textContent = "Không thể tạo tin nhắn ứng tuyển cho vị trí này.";
+            console.error("[TeamCore] Missing job or recipient details for Zalo message.");
+            return;
+        }
+
+        const greeting = recipient === "ceo" ? "anh Duy" : "bộ phận HR AdolSoft";
+        const message = [
+            `Chào ${greeting},`,
+            `Mình muốn ứng tuyển vị trí ${title} (${code}).`,
+            "Kinh nghiệm liên quan: [viết 1–2 dòng]",
+            "CV/Portfolio: [dán liên kết]",
+            "SĐT/Email: [điền thông tin liên hệ]",
+            "Cảm ơn anh/chị!",
+        ].join("\n");
+
+        playTeamSfx("confirm");
+        if (jobCopyStatus) jobCopyStatus.textContent = "Đang sao chép tin nhắn ứng tuyển…";
+
+        try {
+            if (!navigator.clipboard) {
+                throw new Error("Clipboard API is unavailable in this browser context.");
+            }
+            void navigator.clipboard.writeText(message).then(() => {
+                if (jobCopyStatus) {
+                    jobCopyStatus.textContent = `Đã sao chép tin nhắn cho ${recipient === "ceo" ? "CEO" : "HR"}. Dán tin nhắn vào Zalo đang mở rồi bổ sung thông tin trong ngoặc vuông.`;
+                }
+            }).catch((error: unknown) => {
+                if (jobCopyStatus) {
+                    jobCopyStatus.textContent = "Không sao chép được tự động. Hãy thử lại; Zalo đã mở để bạn gửi tin nhắn.";
+                }
+                console.error("[TeamCore] Unable to copy the Zalo application message.", error);
+            });
+        } catch (error) {
+            if (jobCopyStatus) {
+                jobCopyStatus.textContent = "Không sao chép được tự động. Hãy thử lại; Zalo đã mở để bạn gửi tin nhắn.";
+            }
+            console.error("[TeamCore] Unable to copy the Zalo application message.", error);
+        }
+    });
+
+</script>
+
+<style>
+    .team-core-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            visibility 0s linear 420ms;
+        color: #f3f6fb;
+        font-family: Inter, system-ui, sans-serif;
+    }
+
+    .team-core-shell.is-visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+            opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            visibility 0s;
+    }
+
+    .team-core-backdrop {
+        position: absolute;
+        inset: 0;
+        isolation: isolate;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 48% 36%, rgba(255, 255, 255, 0.035), transparent 46%),
+            radial-gradient(ellipse at 52% 100%, rgba(255, 255, 255, 0.018), transparent 58%),
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px),
+            repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px),
+            linear-gradient(180deg, rgba(3, 3, 3, 0.96), rgba(5, 5, 5, 0.93) 60%, rgba(5, 5, 5, 0.8) 74%, rgba(5, 5, 5, 0.38) 88%, rgba(5, 5, 5, 0.1));
+        background-size: auto, auto, 3px 3px, 3px 3px, auto;
+    }
+
+    .team-core-backdrop::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background-image:
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px),
+            repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+            url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+        background-size: auto, auto, 180px 180px;
+        content: "";
+        opacity: 0.18;
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+    }
+
+    .team-core-wavefield {
+        position: absolute;
+        inset: -8% -4%;
+        width: 108%;
+        height: 116%;
+        overflow: visible;
+        opacity: 0.16;
+        mix-blend-mode: screen;
+        filter: grayscale(1);
+        animation: team-wave-drift 26s ease-in-out infinite alternate;
+        animation-play-state: paused;
+        transform-origin: 50% 50%;
+    }
+
+    .team-core-shell.is-visible .team-core-wavefield {
+        animation-play-state: running;
+    }
+
+    .team-core-orb {
+        position: absolute;
+        width: min(36vw, 440px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        filter: blur(22px) grayscale(1);
+        opacity: 0.05;
+        mix-blend-mode: screen;
+        animation: none;
+    }
+
+    .team-core-orb--blue {
+        top: 18%;
+        left: 10%;
+        background:
+            radial-gradient(circle at 35% 29%, rgba(255, 255, 255, 0.72) 0 1.3%, rgba(255, 255, 255, 0.28) 2.5%, transparent 11%),
+            radial-gradient(circle at 46% 46%, rgba(255, 255, 255, 0.34), rgba(180, 180, 180, 0.16) 30%, rgba(32, 32, 32, 0) 70%);
+    }
+
+    .team-core-orb--violet {
+        right: 10%;
+        bottom: 8%;
+        background:
+            radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.68) 0 1.2%, rgba(255, 255, 255, 0.24) 2.4%, transparent 11%),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28), rgba(170, 170, 170, 0.14) 32%, rgba(32, 32, 32, 0) 70%);
+    }
+
+    @keyframes team-wave-drift {
+        from {
+            transform: translate3d(-1.2%, -0.8%, 0) scale(1);
+        }
+        to {
+            transform: translate3d(1.2%, 0.8%, 0) scale(1.035);
+        }
+    }
+
+    @keyframes team-orb-breathe {
+        from {
+            opacity: 0.12;
+            transform: scale(0.92);
+        }
+        to {
+            opacity: 0.24;
+            transform: scale(1.08);
+        }
+    }
+
+    .team-core-stage {
+        position: absolute;
+        inset: clamp(76px, 11.5vh, 104px) max(24px, calc((100vw - 1204px) / 2)) 16vh;
+        max-width: 1204px;
+        margin-inline: auto;
+        pointer-events: none;
+        scroll-behavior: smooth;
+    }
+
+    .team-phase-bar {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        width: fit-content;
+        min-height: 35px;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(8px, 1.2vw, 18px);
+        margin: 0 auto;
+        padding: 4px 14px;
+        border: 1px solid rgba(180, 205, 239, 0.35);
+        border-radius: 10px;
+        background:
+            linear-gradient(112deg, rgba(12, 22, 38, 0.94), rgba(17, 19, 37, 0.92) 52%, rgba(19, 14, 35, 0.94));
+        box-shadow:
+            0 0 28px rgba(78, 166, 235, 0.12),
+            0 10px 30px rgba(0, 0, 0, 0.3),
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 -1px rgba(128, 159, 255, 0.14);
+        pointer-events: auto;
+        -webkit-backdrop-filter: blur(18px) saturate(138%);
+        backdrop-filter: blur(18px) saturate(138%);
+    }
+
+    .team-phase-bar::before,
+    .team-view-switch::before {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(105deg, transparent 12%, rgba(202, 241, 255, 0.22) 32%, transparent 46%, rgba(204, 178, 255, 0.16) 68%, transparent 84%);
+        content: "";
+        opacity: 0.7;
+        pointer-events: none;
+        mix-blend-mode: screen;
+    }
+
+    .team-phase-button {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        padding: 5px 2px;
+        background: transparent;
+        color: rgba(238, 244, 252, 0.84);
+        font: 600 11px/1.2 Inter, system-ui, sans-serif;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: color 180ms ease, text-shadow 180ms ease;
+    }
+
+    .team-phase-button:hover,
+    .team-phase-button[aria-pressed="true"] {
+        color: #fff;
+        text-shadow: 0 0 13px rgba(103, 224, 255, 0.8);
+    }
+
+    .team-phase-chevron {
+        color: rgba(185, 207, 228, 0.58);
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    .team-core-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: clamp(38px, 6vh, 48px);
+        pointer-events: none;
+    }
+
+    .team-core-heading > div:first-child {
+        min-width: 0;
+    }
+
+    .team-core-heading h1 {
+        margin: 0;
+        background: linear-gradient(100deg, #fff 4%, #c9f4ff 32%, #fff 54%, #d6c8ff 82%, #fff);
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(16px, 1.45vw, 19px);
+        font-weight: 760;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+        filter: drop-shadow(0 0 12px rgba(103, 195, 255, 0.16));
+    }
+
+    .team-core-heading p {
+        margin: 6px 0 10px;
+        color: rgba(204, 216, 231, 0.79);
+        font-size: 11.5px;
+        line-height: 1.45;
+    }
+
+    .team-core-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 9px;
+        border: 1px solid rgba(167, 192, 220, 0.2);
+        border-radius: 999px;
+        background: rgba(7, 13, 24, 0.78);
+        color: rgba(209, 222, 237, 0.8);
+        font: 9px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.035em;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+    }
+
+    .team-core-count i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #55ead3;
+        box-shadow: 0 0 9px rgba(85, 234, 211, 0.82);
+    }
+
+    .team-view-switch {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex: 0 0 auto;
+        gap: 3px;
+        padding: 4px;
+        border: 1px solid rgba(177, 199, 232, 0.36);
+        border-radius: 10px;
+        background: linear-gradient(130deg, rgba(9, 17, 30, 0.95), rgba(15, 12, 29, 0.94));
+        box-shadow:
+            0 10px 28px rgba(0, 0, 0, 0.3),
+            inset 0 1px rgba(255, 255, 255, 0.18),
+            inset 0 -1px rgba(131, 157, 205, 0.1);
+        pointer-events: auto;
+        -webkit-backdrop-filter: blur(18px) saturate(135%);
+        backdrop-filter: blur(18px) saturate(135%);
+    }
+
+    .team-core-controls {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 7px;
+        pointer-events: auto;
+    }
+
+    .team-sound-toggle {
+        display: inline-flex;
+        min-height: 37px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 9px;
+        border: 1px solid rgba(129, 220, 246, 0.42);
+        border-radius: 9px;
+        background:
+            linear-gradient(118deg, rgba(115, 222, 255, 0.12), transparent 48%, rgba(190, 151, 255, 0.13)),
+            rgba(6, 12, 23, 0.92);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.16),
+            inset 0 -1px rgba(136, 168, 215, 0.1),
+            0 7px 20px rgba(0, 0, 0, 0.26);
+        color: #c7f6ff;
+        font: 700 7px/1 "JetBrains Mono", monospace;
+        white-space: nowrap;
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(16px) saturate(135%);
+        backdrop-filter: blur(16px) saturate(135%);
+        transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .team-sound-toggle svg {
+        width: 14px;
+        height: 14px;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.4;
+        filter: drop-shadow(0 0 4px rgba(108, 224, 255, 0.56));
+    }
+
+    .team-sound-toggle:hover,
+    .team-sound-toggle:focus-visible {
+        border-color: rgba(164, 235, 255, 0.8);
+        box-shadow: 0 0 18px rgba(87, 198, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.22);
+        color: #fff;
+        outline: none;
+    }
+
+    .team-sound-toggle.is-muted {
+        border-color: rgba(159, 170, 196, 0.22);
+        background: rgba(16, 20, 31, 0.76);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+        color: rgba(190, 202, 220, 0.62);
+    }
+
+    .team-sound-toggle.is-muted svg {
+        filter: none;
+        opacity: 0.7;
+    }
+
+    .team-view-switch button {
+        position: relative;
+        z-index: 1;
+        min-height: 29px;
+        padding: 0 10px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: transparent;
+        color: rgba(195, 210, 228, 0.72);
+        font: 600 8px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.045em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+            color 220ms ease,
+            background 220ms ease,
+            border-color 220ms ease,
+            box-shadow 220ms ease;
+    }
+
+    .team-view-switch button:hover,
+    .team-view-switch button[aria-selected="true"] {
+        border-color: rgba(115, 206, 255, 0.26);
+        background: linear-gradient(120deg, rgba(46, 130, 194, 0.23), rgba(102, 93, 183, 0.19));
+        color: #eaf8ff;
+    }
+
+    .team-core-panel {
+        position: relative;
+        margin-top: 22px;
+        pointer-events: auto;
+    }
+
+    .team-core-panel:not([hidden]) {
+        animation: team-panel-enter 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @keyframes team-panel-enter {
+        from {
+            opacity: 0;
+            filter: blur(2px);
+            transform: translateY(5px);
+        }
+        to {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+    }
+
+    .team-core-panel::before {
+        position: absolute;
+        top: -10px;
+        right: 5%;
+        left: 5%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(100, 216, 255, 0.18), rgba(222, 237, 255, 0.34), rgba(167, 126, 255, 0.24), transparent);
+        content: "";
+        filter: drop-shadow(0 0 5px rgba(97, 197, 255, 0.48));
+        pointer-events: none;
+    }
+
+    .team-core-panel[hidden] {
+        display: none;
+    }
+
+    .team-member-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px 14px;
+    }
+
+    .team-member-card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-width: 0;
+        min-height: 144px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 14px 13px;
+        overflow: hidden;
+        border: 1px solid rgba(169, 199, 235, 0.33);
+        border-radius: 14px;
+        background:
+            radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--member-accent) 12%, transparent), transparent 52%),
+            radial-gradient(ellipse at 100% 110%, rgba(144, 89, 236, 0.08), transparent 56%),
+            linear-gradient(138deg, rgba(11, 20, 34, 0.95), rgba(7, 13, 24, 0.96) 52%, rgba(13, 12, 28, 0.95));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.17),
+            inset 1px 0 rgba(202, 229, 255, 0.055),
+            inset 0 -1px rgba(116, 146, 193, 0.1),
+            0 16px 36px rgba(0, 0, 0, 0.32),
+            0 0 20px color-mix(in srgb, var(--member-accent) 6%, transparent);
+        color: #f1f5fa;
+        text-align: left;
+        font: inherit;
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(20px) saturate(132%);
+        backdrop-filter: blur(20px) saturate(132%);
+        transition:
+            opacity 180ms ease,
+            filter 180ms ease,
+            border-color 240ms ease,
+            box-shadow 260ms ease,
+            transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .team-member-card::before,
+    .team-member-card::after {
+        position: absolute;
+        z-index: 0;
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-card-top,
+    .team-card-focus,
+    .team-card-summary {
+        position: relative;
+        z-index: 1;
+    }
+
+    .team-member-card::before {
+        inset: 0;
+        background:
+            linear-gradient(118deg, rgba(227, 250, 255, 0.1), transparent 24%, transparent 60%, rgba(181, 151, 255, 0.09)),
+            linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.035) 44%, transparent 55%);
+        opacity: 0.9;
+    }
+
+    .team-member-card::after {
+        top: -75%;
+        left: -38%;
+        width: 25%;
+        height: 250%;
+        background: linear-gradient(90deg, transparent, rgba(206, 240, 255, 0.16), rgba(255, 255, 255, 0.045), transparent);
+        opacity: 0.34;
+        transform: rotate(17deg);
+        transition: left 680ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 250ms ease;
+    }
+
+    .team-member-card:hover::after,
+    .team-member-card:focus-visible::after,
+    .team-member-card.is-active::after {
+        left: 112%;
+        opacity: 0.78;
+    }
+
+    .team-member-card:hover,
+    .team-member-card:focus-visible,
+    .team-member-card.is-active {
+        z-index: 1;
+        border-color: color-mix(in srgb, var(--member-accent) 62%, rgba(231, 246, 255, 0.56));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            0 0 26px color-mix(in srgb, var(--member-accent) 22%, transparent),
+            0 10px 34px rgba(0, 0, 0, 0.26);
+        transform: translateY(-2px);
+        outline: none;
+    }
+
+    .team-member-card.is-related {
+        border-color: color-mix(in srgb, var(--member-accent) 52%, rgba(196, 220, 246, 0.3));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.13),
+            0 0 20px color-mix(in srgb, var(--member-accent) 15%, transparent);
+    }
+
+    .team-member-card.is-unrelated,
+    .team-member-card.is-stage-muted {
+        opacity: 0.48;
+        filter: saturate(0.65);
+    }
+
+    .team-member-card.is-stage-match {
+        border-color: color-mix(in srgb, var(--member-accent) 50%, rgba(181, 209, 237, 0.25));
+    }
+
+    .team-card-top {
+        display: flex;
+        min-width: 0;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .team-avatar {
+        display: block;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(207, 228, 255, 0.48);
+        border-radius: 50%;
+        background-color: rgba(47, 61, 82, 0.72);
+        background-image: url("/assets/team-members-lineup.png?v=20261231");
+        background-repeat: no-repeat;
+        background-position: var(--avatar-position) 48%;
+        background-size: 900% auto;
+        box-shadow:
+            inset 0 0 0 3px rgba(4, 10, 20, 0.55),
+            0 0 14px color-mix(in srgb, var(--member-accent) 25%, transparent),
+            0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .team-card-identity {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .team-card-identity strong {
+        max-width: 100%;
+        overflow: hidden;
+        color: #f4f6fa;
+        font-size: 13px;
+        font-weight: 760;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .team-card-title {
+        color: rgba(216, 226, 239, 0.86);
+        font-size: 9.5px;
+        font-weight: 450;
+        line-height: 1.25;
+    }
+
+    .team-badges {
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 2px;
+    }
+
+    .team-badges i {
+        max-width: 100%;
+        padding: 3px 6px;
+        overflow: hidden;
+        border: 1px solid rgba(170, 199, 231, 0.2);
+        border-radius: 999px;
+        background: linear-gradient(120deg, rgba(127, 167, 206, 0.14), rgba(126, 112, 183, 0.11));
+        color: rgba(218, 230, 245, 0.82);
+        font-size: 8px;
+        font-style: normal;
+        line-height: 1.1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .team-card-sparkline {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 20px;
+        margin: 1px 0 0 auto;
+        overflow: visible;
+    }
+
+    .team-card-sparkline path {
+        fill: none;
+        stroke: color-mix(in srgb, var(--member-accent) 78%, white);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.25;
+        filter: drop-shadow(0 0 3px color-mix(in srgb, var(--member-accent) 62%, transparent));
+    }
+
+    .team-card-focus {
+        margin-top: 10px;
+        color: rgba(246, 248, 251, 0.96);
+        font-size: 9.5px;
+        font-weight: 650;
+        line-height: 1.3;
+    }
+
+    .team-card-summary {
+        display: -webkit-box;
+        margin-top: 5px;
+        overflow: hidden;
+        color: rgba(214, 224, 237, 0.86);
+        font-size: 9.5px;
+        font-weight: 400;
+        line-height: 1.45;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .team-jobs-panel {
+        max-height: calc(100% - 4px);
+        overflow: auto;
+        padding-right: 3px;
+        overscroll-behavior: contain;
+        scroll-behavior: smooth;
+        scrollbar-color: rgba(105, 160, 205, 0.45) rgba(255, 255, 255, 0.04);
+    }
+
+    .team-open-roles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .team-job-card {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        padding: 10px 11px;
+        border: 1px solid rgba(169, 198, 232, 0.27);
+        border-top-color: color-mix(in srgb, var(--job-accent) 58%, rgba(143, 172, 206, 0.18));
+        border-radius: 13px;
+        background:
+            linear-gradient(115deg, rgba(220, 246, 255, 0.045), transparent 29%, transparent 67%, rgba(195, 161, 255, 0.045)),
+            linear-gradient(145deg, rgba(9, 17, 30, 0.96), rgba(5, 10, 19, 0.96));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.13),
+            inset 0 -1px rgba(116, 146, 193, 0.08),
+            0 10px 24px rgba(0, 0, 0, 0.23);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+            border-color 240ms ease,
+            transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            box-shadow 280ms ease;
+        -webkit-backdrop-filter: blur(18px) saturate(132%);
+        backdrop-filter: blur(18px) saturate(132%);
+    }
+
+    .team-job-card:hover {
+        border-color: color-mix(in srgb, var(--job-accent) 50%, rgba(226, 241, 255, 0.4));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.18),
+            0 0 22px color-mix(in srgb, var(--job-accent) 10%, transparent),
+            0 16px 36px rgba(0, 0, 0, 0.32);
+        transform: translateY(-2px);
+    }
+
+    .team-job-card:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--job-accent) 76%, white);
+        outline-offset: 2px;
+    }
+
+    .team-job-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        margin-bottom: 6px;
+    }
+
+    .team-job-code,
+    .team-job-milestone {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .team-job-code {
+        color: var(--job-accent);
+        font: 700 7px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.06em;
+    }
+
+    .team-job-milestone {
+        padding: 3px 6px;
+        border: 1px solid color-mix(in srgb, var(--job-accent) 24%, rgba(165, 190, 221, 0.12));
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--job-accent) 7%, rgba(4, 10, 19, 0.7));
+        color: rgba(212, 228, 245, 0.74);
+        font: 6px/1.1 "JetBrains Mono", monospace;
+    }
+
+    .team-job-title {
+        display: -webkit-box;
+        overflow: hidden;
+        color: #f2f6fb;
+        font-size: 9px;
+        font-weight: 720;
+        line-height: 1.35;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .team-job-card p,
+    .team-job-info p {
+        margin: 0;
+        color: rgba(192, 210, 230, 0.69);
+        font-size: 8px;
+        line-height: 1.45;
+    }
+
+    .team-job-subtitle {
+        color: color-mix(in srgb, var(--job-accent) 78%, #edf5ff) !important;
+        font-size: 7px !important;
+        letter-spacing: 0.025em;
+    }
+
+    .team-job-summary {
+        display: -webkit-box;
+        min-height: 23px;
+        margin-top: 5px !important;
+        overflow: hidden;
+        color: rgba(209, 222, 237, 0.82) !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .team-profile-content ul {
+        display: grid;
+        gap: 5px;
+        margin: 9px 0;
+        padding-left: 15px;
+        color: rgba(215, 225, 238, 0.81);
+        font-size: 9px;
+        line-height: 1.45;
+    }
+
+    .team-profile-content li::marker {
+        color: var(--job-accent, #71d9ff);
+    }
+
+    .team-job-open-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 7px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(156, 184, 215, 0.12);
+        color: rgba(212, 229, 246, 0.72);
+        font: 700 6px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+    }
+
+    .team-job-open-label span {
+        color: var(--job-accent);
+        font-size: 10px;
+        transition: transform 180ms ease;
+    }
+
+    .team-job-card:hover .team-job-open-label span {
+        transform: translate(2px, -2px);
+    }
+
+    .team-job-dialog[hidden] {
+        display: none;
+    }
+
+    .team-job-dialog {
+        position: fixed;
+        z-index: 140;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 8px clamp(12px, 3vw, 36px);
+        color: #edf3fa;
+        font-family: Inter, system-ui, sans-serif;
+    }
+
+    .team-job-dialog-backdrop {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        background: rgba(1, 4, 10, 0.78);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+    }
+
+    .team-job-dialog-panel {
+        position: relative;
+        isolation: isolate;
+        width: min(1400px, 100%);
+        height: min(780px, calc(100dvh - 16px));
+        overflow: hidden;
+        border: 1px solid rgba(177, 209, 239, 0.33);
+        border-radius: 18px;
+        background:
+            radial-gradient(ellipse at 12% 0%, rgba(55, 155, 211, 0.14), transparent 42%),
+            linear-gradient(145deg, rgba(12, 21, 36, 0.99), rgba(5, 9, 18, 0.99) 60%, rgba(13, 10, 27, 0.99));
+        box-shadow:
+            0 32px 100px rgba(0, 0, 0, 0.64),
+            inset 0 1px rgba(255, 255, 255, 0.13);
+        outline: none;
+    }
+
+    .team-job-dialog-panel::before {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(103, 222, 255, 0.78), rgba(244, 250, 255, 0.66), rgba(180, 143, 255, 0.7), transparent);
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-job-dialog-content,
+    .team-job-dialog-layout {
+        width: 100%;
+        height: 100%;
+    }
+
+    .team-job-dialog-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .team-job-gallery {
+        display: grid;
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr);
+        padding: 0;
+        overflow: hidden;
+        border-left: 1px solid rgba(154, 187, 223, 0.17);
+    }
+
+    .team-job-gallery-track {
+        display: grid;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        grid-auto-rows: max-content;
+        justify-items: stretch;
+        gap: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+        scrollbar-color: rgba(105, 160, 205, 0.5) rgba(255, 255, 255, 0.04);
+        scrollbar-width: thin;
+    }
+
+    .team-job-gallery-slide {
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+        place-items: center;
+        border: 1px solid rgba(170, 206, 238, 0.24);
+        border-radius: 13px;
+        background:
+            radial-gradient(ellipse at 50% 45%, rgba(58, 109, 165, 0.15), transparent 58%),
+            rgba(1, 5, 12, 0.86);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 18px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .team-job-gallery-slide::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 90px;
+        background: linear-gradient(180deg, transparent, rgba(2, 5, 12, 0.86));
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-job-gallery-slide img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .team-job-gallery-index,
+    .team-job-gallery-caption {
+        position: absolute;
+        z-index: 1;
+    }
+
+    .team-job-gallery-index {
+        top: 15px;
+        left: 16px;
+        padding: 6px 8px;
+        border: 1px solid rgba(190, 216, 242, 0.2);
+        border-radius: 6px;
+        background: rgba(5, 10, 19, 0.58);
+        color: rgba(220, 237, 252, 0.88);
+        font: 700 8px/1.2 "JetBrains Mono", monospace;
+        backdrop-filter: blur(10px);
+    }
+
+    .team-job-gallery-caption {
+        bottom: 16px;
+        left: 17px;
+        margin: 0;
+        color: rgba(232, 243, 255, 0.92);
+        font: 700 9px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: 0.1em;
+        text-shadow: 0 2px 10px #000;
+    }
+
+    .team-job-gallery-track:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--job-accent) 76%, white);
+        outline-offset: 3px;
+    }
+
+    .team-job-close {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border: 1px solid rgba(181, 211, 240, 0.34);
+        border-radius: 9px;
+        background: rgba(8, 16, 29, 0.76);
+        color: #edf8ff;
+        font-size: 16px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .team-job-close:hover,
+    .team-job-close:focus-visible {
+        border-color: color-mix(in srgb, var(--job-accent) 70%, white);
+        background: color-mix(in srgb, var(--job-accent) 20%, rgba(8, 16, 29, 0.9));
+        outline: none;
+    }
+
+    .team-job-info {
+        display: flex;
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        min-height: 0;
+        flex-direction: column;
+        padding: 20px 21px 16px;
+        border-right: 1px solid rgba(154, 187, 223, 0.17);
+        background:
+            radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--job-accent) 9%, transparent), transparent 46%),
+            rgba(6, 11, 20, 0.4);
+    }
+
+    .team-job-info-header {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .team-job-info-header > div {
+        display: grid;
+        justify-items: start;
+        gap: 7px;
+    }
+
+    .team-job-close {
+        flex: 0 0 auto;
+        width: 31px;
+        height: 31px;
+        font-size: 20px;
+    }
+
+    .team-job-info-scroll {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow: auto;
+        padding: 22px 2px 18px 0;
+        overscroll-behavior: contain;
+        scrollbar-color: rgba(105, 160, 205, 0.45) rgba(255, 255, 255, 0.04);
+        scrollbar-width: thin;
+    }
+
+    .team-job-info-scroll h2 {
+        margin: 8px 0 10px;
+        color: #f2f6fb;
+        font-size: clamp(17px, 1.55vw, 22px);
+        font-weight: 740;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+
+    .team-job-info .team-job-subtitle {
+        margin-top: 12px;
+        font-size: 8px !important;
+    }
+
+    .team-job-dialog-summary {
+        color: rgba(215, 228, 243, 0.82) !important;
+        font-size: 10px !important;
+        line-height: 1.6 !important;
+    }
+
+    .team-job-compensation {
+        margin-top: 16px;
+        padding: 11px 12px;
+        border: 1px solid color-mix(in srgb, var(--job-accent) 24%, rgba(149, 184, 220, 0.12));
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--job-accent) 5%, rgba(3, 9, 18, 0.7));
+    }
+
+    .team-job-compensation > span {
+        display: block;
+        margin-bottom: 6px;
+        color: rgba(153, 181, 211, 0.58);
+        font: 700 7px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.06em;
+    }
+
+    .team-job-info .team-job-compensation p {
+        color: rgba(230, 240, 251, 0.9);
+        font-size: 9px;
+        font-weight: 580;
+    }
+
+    .team-job-detail-content {
+        margin-top: 19px;
+    }
+
+    .team-job-detail-content h3 {
+        margin: 16px 0 7px;
+        color: var(--job-accent);
+        font: 700 8px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: 0.07em;
+    }
+
+    .team-job-detail-content ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding-left: 16px;
+        color: rgba(215, 225, 238, 0.83);
+        font-size: 9px;
+        line-height: 1.55;
+    }
+
+    .team-job-detail-content li::marker {
+        color: var(--job-accent);
+    }
+
+    .team-job-detail-content > p {
+        color: rgba(205, 220, 237, 0.78);
+        font-size: 9px;
+        line-height: 1.55;
+    }
+
+    .team-job-dialog-footer {
+        display: grid;
+        flex: 0 0 auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(156, 184, 215, 0.13);
+    }
+
+    .team-job-contact {
+        display: flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 7px 6px;
+        border: 1px solid color-mix(in srgb, var(--job-accent) 30%, rgba(164, 192, 222, 0.16));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--job-accent) 8%, rgba(4, 10, 19, 0.82));
+        color: rgba(230, 243, 255, 0.88);
+        font: 700 7px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.015em;
+        text-align: center;
+        text-decoration: none;
+        transition:
+            border-color 220ms ease,
+            background 220ms ease,
+            box-shadow 220ms ease,
+            color 220ms ease;
+    }
+
+    .team-job-contact span {
+        color: var(--job-accent);
+        font-size: 9px;
+    }
+
+    .team-job-contact:hover,
+    .team-job-contact:focus-visible {
+        border-color: color-mix(in srgb, var(--job-accent) 64%, white);
+        background: color-mix(in srgb, var(--job-accent) 16%, rgba(4, 10, 19, 0.9));
+        box-shadow: 0 0 16px color-mix(in srgb, var(--job-accent) 17%, transparent);
+        color: #fff;
+        outline: none;
+    }
+
+    .team-jobs-copy-status {
+        grid-column: 1 / -1;
+        min-height: 14px;
+        margin: 0 2px;
+        color: #85ead5;
+        font-size: 8px;
+        line-height: 1.4;
+    }
+
+    .team-drawer[hidden] {
+        display: none;
+    }
+
+    .team-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 130;
+        display: flex;
+        justify-content: flex-end;
+        color: #edf3fa;
+        font-family: Inter, system-ui, sans-serif;
+    }
+
+    .team-drawer-backdrop {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        background: rgba(1, 4, 10, 0.7);
+        backdrop-filter: blur(5px);
+        cursor: pointer;
+    }
+
+    .team-drawer-panel {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        width: min(560px, 100%);
+        height: 100%;
+        flex-direction: column;
+        padding: clamp(20px, 4vw, 34px);
+        overflow: hidden;
+        border-left: 1px solid rgba(195, 224, 252, 0.42);
+        background:
+            radial-gradient(ellipse at 93% 4%, rgba(48, 158, 225, 0.18), transparent 37%),
+            radial-gradient(ellipse at 12% 59%, rgba(67, 75, 184, 0.15), transparent 42%),
+            radial-gradient(ellipse at 95% 92%, rgba(41, 163, 183, 0.12), transparent 40%),
+            linear-gradient(145deg, rgba(12, 22, 38, 0.99), rgba(6, 11, 21, 0.99) 58%, rgba(10, 10, 26, 0.99));
+        box-shadow:
+            -28px 0 90px rgba(0, 0, 0, 0.52),
+            inset 1px 0 rgba(255, 255, 255, 0.12),
+            inset 18px 0 40px rgba(81, 166, 225, 0.035);
+        outline: none;
+    }
+
+    .team-drawer-panel::before,
+    .team-drawer-panel::after {
+        position: absolute;
+        z-index: 0;
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-drawer-panel::before {
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(103, 222, 255, 0.8), rgba(239, 249, 255, 0.72), rgba(180, 143, 255, 0.68), transparent);
+        box-shadow: 0 0 18px rgba(104, 201, 255, 0.55);
+    }
+
+    .team-drawer-panel::after {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 1px;
+        background: linear-gradient(180deg, transparent, rgba(102, 216, 255, 0.58) 24%, rgba(233, 244, 255, 0.56) 54%, rgba(180, 135, 255, 0.46) 76%, transparent);
+        box-shadow: 0 0 14px rgba(105, 194, 255, 0.35);
+    }
+
+    .team-drawer-ambient {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+        background:
+            linear-gradient(rgba(128, 174, 221, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(128, 174, 221, 0.025) 1px, transparent 1px);
+        background-size: 28px 28px;
+        pointer-events: none;
+    }
+
+    .team-drawer-ambient::before {
+        position: absolute;
+        top: -20%;
+        right: -45%;
+        width: 85%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(59, 172, 232, 0.13), rgba(115, 90, 219, 0.07) 35%, transparent 70%);
+        content: "";
+        filter: blur(28px);
+    }
+
+    .team-drawer-ambient svg {
+        position: absolute;
+        inset: 0 -10%;
+        width: 120%;
+        height: 100%;
+        opacity: 0.54;
+        mix-blend-mode: screen;
+        animation: team-drawer-wave-drift 30s ease-in-out infinite alternate;
+    }
+
+    .team-drawer-panel > :not(.team-drawer-ambient) {
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes team-drawer-wave-drift {
+        from {
+            transform: translate3d(-1%, -0.5%, 0);
+        }
+        to {
+            transform: translate3d(1%, 0.5%, 0);
+        }
+    }
+
+    .team-drawer-header {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid transparent;
+        background: linear-gradient(90deg, rgba(123, 203, 241, 0.22), rgba(202, 221, 250, 0.16), rgba(165, 132, 240, 0.2)) bottom / 100% 1px no-repeat;
+    }
+
+    .team-drawer-header span,
+    .team-profile-kicker {
+        color: #8ce8ff;
+        font: 9px/1.4 "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+        text-shadow: 0 0 12px rgba(89, 206, 255, 0.48);
+    }
+
+    .team-drawer-header h2 {
+        margin: 5px 0 0;
+        background: linear-gradient(105deg, #fff, #c8f1ff 42%, #eee7ff 78%, #fff);
+        background-clip: text;
+        color: transparent;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.045em;
+    }
+
+    .team-drawer-close {
+        padding: 8px 10px;
+        border: 1px solid rgba(174, 207, 239, 0.34);
+        border-radius: 8px;
+        background: linear-gradient(125deg, rgba(154, 205, 238, 0.1), rgba(136, 119, 206, 0.1));
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 5px 18px rgba(0, 0, 0, 0.18);
+        color: rgba(231, 242, 252, 0.85);
+        font: 9px/1.2 "JetBrains Mono", monospace;
+        cursor: pointer;
+        transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .team-drawer-close:hover,
+    .team-drawer-close:focus-visible {
+        border-color: rgba(153, 225, 255, 0.72);
+        background: linear-gradient(125deg, rgba(86, 179, 226, 0.2), rgba(146, 114, 226, 0.18));
+        box-shadow: 0 0 18px rgba(94, 190, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.24);
+        outline: none;
+    }
+
+    .team-drawer-close span {
+        margin-left: 5px;
+        color: #fff;
+        font: 16px/0.5 Inter, sans-serif;
+    }
+
+    .team-drawer-content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 20px 0 24px;
+        overscroll-behavior: contain;
+        scrollbar-color: rgba(116, 193, 234, 0.42) rgba(255, 255, 255, 0.035);
+        scrollbar-width: thin;
+    }
+
+    .team-profile-content {
+        display: grid;
+        gap: 12px;
+    }
+
+    .team-profile-hero {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        min-height: 150px;
+        padding: 17px;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--profile-accent) 38%, rgba(193, 220, 247, 0.27));
+        border-radius: 14px;
+        background:
+            radial-gradient(ellipse at 100% 4%, color-mix(in srgb, var(--profile-accent) 17%, transparent), transparent 48%),
+            linear-gradient(115deg, rgba(22, 41, 62, 0.85), rgba(14, 20, 37, 0.84) 54%, rgba(29, 20, 48, 0.82));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.17),
+            inset 0 -1px rgba(167, 151, 255, 0.12),
+            0 12px 35px rgba(0, 0, 0, 0.2),
+            0 0 28px color-mix(in srgb, var(--profile-accent) 8%, transparent);
+    }
+
+    .team-profile-hero::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(112deg, rgba(231, 249, 255, 0.09), transparent 35%, transparent 65%, rgba(195, 174, 255, 0.1));
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-profile-avatar {
+        position: relative;
+        display: grid;
+        width: 76px;
+        aspect-ratio: 1;
+        align-self: start;
+        place-items: end;
+        overflow: hidden;
+        border: 1px solid rgba(228, 243, 255, 0.8);
+        border-radius: 50%;
+        background-color: rgba(18, 28, 43, 0.9);
+        background-image:
+            linear-gradient(180deg, transparent 48%, rgba(3, 8, 16, 0.7)),
+            url("/assets/team-members-lineup.png?v=20261231");
+        background-repeat: no-repeat;
+        background-position: center, var(--avatar-position) 48%;
+        background-size: cover, 900% auto;
+        box-shadow:
+            0 0 0 4px rgba(198, 232, 255, 0.06),
+            0 0 24px color-mix(in srgb, var(--profile-accent) 34%, transparent),
+            inset 0 1px rgba(255, 255, 255, 0.64);
+    }
+
+    .team-profile-avatar::before {
+        position: absolute;
+        inset: 4px;
+        border: 1px solid rgba(230, 248, 255, 0.3);
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-profile-avatar-index {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 7px 8px;
+        color: white;
+        font: 700 8px/1 "JetBrains Mono", monospace;
+        text-shadow: 0 1px 5px #000;
+    }
+
+    .team-profile-identity {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+    }
+
+    .team-profile-identity h3 {
+        margin: 6px 0 5px;
+        background: linear-gradient(102deg, #fff 10%, #d6f4ff 48%, #e2d7ff 84%);
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(23px, 5vw, 32px);
+        font-weight: 790;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        filter: drop-shadow(0 0 14px rgba(110, 202, 255, 0.18));
+    }
+
+    .team-profile-summary {
+        max-width: 46ch;
+        margin: 0;
+        color: rgba(213, 226, 240, 0.82);
+        font-size: 10.5px;
+        line-height: 1.55;
+    }
+
+    .team-profile-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin-top: 10px;
+        color: rgba(191, 211, 233, 0.74);
+        font: 7px/1.3 "JetBrains Mono", monospace;
+        letter-spacing: 0.035em;
+    }
+
+    .team-profile-status span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .team-profile-status i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #65efdc;
+        box-shadow: 0 0 8px rgba(101, 239, 220, 0.8);
+    }
+
+    .team-profile-orbit {
+        position: absolute;
+        top: -32px;
+        right: -24px;
+        width: 146px;
+        height: 146px;
+        overflow: visible;
+        opacity: 0.16;
+        pointer-events: none;
+        animation: team-orbit-turn 32s linear infinite;
+    }
+
+    .team-profile-orbit circle,
+    .team-profile-orbit path {
+        fill: none;
+        stroke: color-mix(in srgb, var(--profile-accent) 68%, white);
+        stroke-width: 0.7;
+    }
+
+    .team-profile-orbit circle:first-child {
+        stroke-dasharray: 2 4;
+    }
+
+    .team-profile-orbit path {
+        stroke-width: 1;
+    }
+
+    .team-profile-orbit .team-profile-orbit-node {
+        fill: #e9fbff;
+        filter: drop-shadow(0 0 4px var(--profile-accent));
+    }
+
+    @keyframes team-orbit-turn {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .team-profile-content section {
+        position: relative;
+        padding: 13px 14px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 183, 220, 0.2);
+        border-radius: 11px;
+        background:
+            linear-gradient(112deg, rgba(211, 239, 255, 0.045), transparent 34%, transparent 68%, rgba(187, 159, 255, 0.045)),
+            linear-gradient(135deg, rgba(17, 29, 46, 0.78), rgba(9, 16, 29, 0.83));
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.09), 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .team-profile-content section::before {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 0;
+        width: 2px;
+        border-radius: 0 2px 2px 0;
+        background: linear-gradient(180deg, #70e4ff, #a58cff 55%, rgba(111, 226, 255, 0.12));
+        box-shadow: 0 0 10px rgba(105, 202, 255, 0.46);
+        content: "";
+    }
+
+    .team-profile-content section.team-profile-projects {
+        background:
+            radial-gradient(ellipse at 100% 0%, rgba(106, 116, 219, 0.12), transparent 65%),
+            linear-gradient(135deg, rgba(17, 29, 46, 0.78), rgba(9, 16, 29, 0.83));
+    }
+
+    .team-profile-content h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        color: rgba(190, 232, 255, 0.96);
+        font: 700 9px/1.4 "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+        text-shadow: 0 0 10px rgba(96, 190, 255, 0.18);
+    }
+
+    .team-profile-content h4 span {
+        display: inline-grid;
+        width: 19px;
+        height: 19px;
+        place-items: center;
+        border: 1px solid rgba(127, 204, 255, 0.3);
+        border-radius: 5px;
+        background: linear-gradient(145deg, rgba(86, 169, 219, 0.18), rgba(138, 107, 202, 0.14));
+        color: #9deaff;
+        font-size: 7px;
+    }
+
+    .team-profile-content ul {
+        gap: 7px;
+        margin: 10px 0 0;
+        color: rgba(218, 230, 243, 0.84);
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .team-profile-content li::marker {
+        color: #7cdbff;
+    }
+
+    .team-project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 12px;
+    }
+
+    .team-project-tags span {
+        position: relative;
+        padding: 7px 10px;
+        overflow: hidden;
+        border: 1px solid rgba(150, 203, 240, 0.3);
+        border-radius: 999px;
+        background: linear-gradient(115deg, rgba(46, 123, 169, 0.2), rgba(82, 70, 148, 0.19));
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 0 14px rgba(90, 174, 232, 0.07);
+        color: rgba(225, 243, 255, 0.94);
+        font: 8px/1.2 "JetBrains Mono", monospace;
+    }
+
+    .team-project-tags span::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 18%, rgba(235, 250, 255, 0.1) 45%, transparent 68%);
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-drawer-footer {
+        display: grid;
+        flex: 0 0 auto;
+        gap: 11px;
+        margin-top: 0;
+        padding-top: 16px;
+        border-top: 1px solid transparent;
+        background: linear-gradient(90deg, transparent, rgba(130, 200, 236, 0.26), rgba(198, 173, 249, 0.24), transparent) top / 100% 1px no-repeat;
+    }
+
+    .team-drawer-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px 8px;
+    }
+
+    .team-drawer-contact a {
+        padding: 5px 8px;
+        border: 1px solid rgba(149, 185, 222, 0.19);
+        border-radius: 999px;
+        background: rgba(120, 163, 203, 0.07);
+        color: rgba(210, 228, 246, 0.82);
+        font-size: 9px;
+        text-decoration: none;
+        transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .team-drawer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .team-drawer-links a {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        min-height: 44px;
+        place-items: center;
+        padding: 8px;
+        border: 1px solid rgba(149, 215, 249, 0.42);
+        border-radius: 8px;
+        background:
+            linear-gradient(110deg, rgba(134, 218, 255, 0.12), transparent 46%, rgba(187, 156, 255, 0.12)),
+            linear-gradient(140deg, rgba(22, 61, 82, 0.72), rgba(24, 22, 53, 0.75));
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 -1px rgba(115, 167, 255, 0.12),
+            0 7px 20px rgba(0, 0, 0, 0.19);
+        color: #e6f8ff;
+        font: 700 8px/1.4 "JetBrains Mono", monospace;
+        text-align: center;
+        text-decoration: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .team-drawer-links a::before {
+        position: absolute;
+        top: -100%;
+        bottom: -100%;
+        left: -45%;
+        width: 22%;
+        background: linear-gradient(90deg, transparent, rgba(235, 250, 255, 0.22), transparent);
+        content: "";
+        transform: rotate(18deg);
+        transition: left 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .team-drawer-links a:hover::before,
+    .team-drawer-links a:focus-visible::before {
+        left: 125%;
+    }
+
+    .team-drawer-links a:hover,
+    .team-drawer-contact a:hover {
+        border-color: rgba(162, 232, 255, 0.76);
+        background-color: rgba(65, 145, 190, 0.22);
+        box-shadow: 0 0 22px rgba(89, 194, 255, 0.18), inset 0 1px rgba(255, 255, 255, 0.28);
+        color: #fff;
+    }
+
+    .team-drawer-links a:hover {
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 1050px) {
+        .team-core-stage {
+            inset-inline: 28px;
+        }
+
+        .team-core-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .team-core-panel {
+            margin-top: 14px;
+        }
+
+        .team-member-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .team-member-card {
+            min-height: 132px;
+        }
+
+        .team-open-roles {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .team-job-dialog-layout {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .team-job-dialog {
+            padding: 10px;
+        }
+
+        .team-job-dialog-panel {
+            width: min(620px, 100%);
+            height: calc(100dvh - 20px);
+            border-radius: 14px;
+        }
+
+        .team-job-dialog-layout {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1.1fr) minmax(190px, 0.9fr);
+            overflow: hidden;
+        }
+
+        .team-job-gallery {
+            grid-column: 1;
+            grid-row: 2;
+            padding: 10px 11px 11px;
+            border-top: 1px solid rgba(154, 187, 223, 0.17);
+            border-left: 0;
+        }
+
+        .team-job-gallery-caption {
+            bottom: 14px;
+            left: 14px;
+            font-size: 7px;
+        }
+
+        .team-job-info {
+            grid-column: 1;
+            grid-row: 1;
+            padding: 12px 15px 11px;
+            border-right: 0;
+        }
+
+        .team-job-info-scroll {
+            padding-top: 12px;
+            padding-bottom: 10px;
+        }
+
+        .team-job-info .team-job-subtitle {
+            margin-top: 8px;
+        }
+
+        .team-job-info-scroll h2 {
+            margin: 5px 0 7px;
+            font-size: 16px;
+        }
+
+        .team-job-compensation {
+            margin-top: 10px;
+            padding: 8px 10px;
+        }
+
+        .team-job-detail-content {
+            margin-top: 10px;
+        }
+
+        .team-job-detail-content h3 {
+            margin-top: 10px;
+        }
+
+        .team-job-dialog-footer {
+            padding-top: 8px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .team-core-backdrop {
+            background:
+                radial-gradient(ellipse at 48% 36%, rgba(255, 255, 255, 0.03), transparent 46%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+                linear-gradient(180deg, rgba(3, 3, 3, 0.97), rgba(5, 5, 5, 0.94) 60%, rgba(5, 5, 5, 0.82) 74%, rgba(5, 5, 5, 0.4) 88%, rgba(5, 5, 5, 0.12));
+            background-size: auto, 3px 3px, 3px 3px, auto;
+        }
+
+        .team-core-wavefield {
+            inset: 0 -24%;
+            width: 148%;
+            opacity: 0.1;
+        }
+
+        .team-core-orb {
+            width: 72vw;
+            filter: blur(24px) grayscale(1);
+            opacity: 0.04;
+        }
+
+        .team-core-stage {
+            inset: 76px 14px 118px;
+            max-width: none;
+            overflow: auto;
+            padding: 0 0 16px;
+            scrollbar-width: thin;
+        }
+
+        .team-phase-bar {
+            width: 100%;
+            gap: 0;
+            justify-content: space-around;
+            padding-inline: 7px;
+        }
+
+        .team-phase-button {
+            font-size: 8px;
+        }
+
+        .team-phase-chevron {
+            font-size: 12px;
+        }
+
+        .team-core-heading {
+            margin-top: 20px;
+        }
+
+        .team-core-heading h1 {
+            font-size: 15px;
+        }
+
+        .team-core-heading p {
+            max-width: 38ch;
+            font-size: 10px;
+        }
+
+        .team-view-switch {
+            width: auto;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .team-core-controls {
+            width: 100%;
+        }
+
+        .team-view-switch button {
+            flex: 1;
+            padding-inline: 5px;
+            font-size: 7px;
+        }
+
+        .team-core-panel {
+            margin-top: 12px;
+        }
+
+        .team-member-grid {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .team-member-card {
+            min-height: 0;
+            padding: 11px;
+        }
+
+        .team-card-summary {
+            -webkit-line-clamp: 3;
+        }
+
+        .team-open-roles {
+            grid-template-columns: 1fr;
+        }
+
+        .team-job-card {
+            padding: 10px 11px;
+        }
+
+        .team-job-summary {
+            min-height: 0;
+        }
+
+        .team-profile-hero {
+            grid-template-columns: 62px minmax(0, 1fr);
+            min-height: 128px;
+            gap: 12px;
+            padding: 13px;
+        }
+
+        .team-profile-avatar {
+            width: 60px;
+        }
+
+        .team-profile-orbit {
+            top: -40px;
+            right: -42px;
+        }
+
+        .team-profile-summary {
+            font-size: 10px;
+        }
+
+        .team-profile-content section {
+            padding: 11px 12px;
+        }
+
+        .team-profile-content ul {
+            font-size: 9.5px;
+        }
+    }
+
+    .team-phase-bar,
+    .team-view-switch {
+        border-color: rgba(224, 224, 224, 0.22);
+        background:
+            linear-gradient(118deg, rgba(255, 255, 255, 0.07), transparent 34%, rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.045)),
+            linear-gradient(135deg, rgba(22, 22, 22, 0.88), rgba(8, 8, 8, 0.86));
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.32),
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 -1px rgba(133, 173, 216, 0.12);
+        -webkit-backdrop-filter: blur(20px) saturate(155%);
+        backdrop-filter: blur(20px) saturate(155%);
+    }
+
+    .team-core-count,
+    .team-sound-toggle {
+        border-color: rgba(224, 224, 224, 0.24);
+        background:
+            linear-gradient(120deg, rgba(255, 255, 255, 0.055), transparent 48%, rgba(255, 255, 255, 0.025)),
+            rgba(8, 8, 8, 0.82);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.17),
+            0 8px 22px rgba(0, 0, 0, 0.24);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        backdrop-filter: blur(16px) saturate(150%);
+    }
+
+    .team-member-card {
+        border: 1px solid transparent;
+        border-radius: 30px;
+        background:
+            radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.045), transparent 54%),
+            radial-gradient(ellipse at 100% 110%, rgba(255, 255, 255, 0.025), transparent 58%),
+            linear-gradient(138deg, rgba(28, 28, 28, 0.88), rgba(7, 7, 7, 0.93) 52%, rgba(18, 18, 18, 0.9));
+        box-shadow:
+            inset 0 0 0 1px rgba(1, 4, 10, 0.58),
+            inset 0 2px 4px rgba(255, 255, 255, 0.35),
+            inset 0 6px 14px rgba(0, 0, 0, 0.6),
+            inset 0 -2px 6px rgba(255, 255, 255, 0.15),
+            inset 0 8px 20px rgba(255, 255, 255, 0.06),
+            inset 0 0 18px rgba(0, 0, 0, 0.48),
+            inset 1px 0 rgba(201, 231, 255, 0.08),
+            0 18px 40px rgba(0, 0, 0, 0.34),
+            0 0 18px rgba(255, 255, 255, 0.025);
+        -webkit-backdrop-filter: blur(18px) saturate(165%);
+        backdrop-filter: url(#liquid-refraction-filter) blur(12px) saturate(165%);
+    }
+
+    .team-member-card::before {
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.9),
+            rgba(235, 235, 235, 0.5) 14%,
+            transparent 36%,
+            transparent 66%,
+            rgba(190, 190, 190, 0.3) 88%,
+            rgba(255, 255, 255, 0.72)
+        );
+        opacity: 0.92;
+        filter: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+
+    .team-member-card:hover,
+    .team-member-card:focus-visible,
+    .team-member-card.is-active,
+    .team-member-card.is-related,
+    .team-member-card.is-stage-match {
+        border-color: transparent;
+        box-shadow:
+        inset 0 0 0 1px rgba(1, 4, 10, 0.55),
+            inset 0 2px 4px rgba(255, 255, 255, 0.38),
+            inset 0 6px 14px rgba(0, 0, 0, 0.56),
+            inset 0 -2px 6px rgba(255, 255, 255, 0.18),
+            inset 0 8px 20px rgba(255, 255, 255, 0.07),
+            inset 0 0 18px rgba(0, 0, 0, 0.42),
+            0 0 24px rgba(255, 255, 255, 0.08),
+            0 12px 36px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-job-card {
+        overflow: hidden;
+        border: 1px solid transparent;
+        border-radius: 28px;
+        background:
+            radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.04), transparent 54%),
+            linear-gradient(115deg, rgba(255, 255, 255, 0.035), transparent 33%, transparent 68%, rgba(255, 255, 255, 0.025)),
+            linear-gradient(145deg, rgba(24, 24, 24, 0.88), rgba(5, 5, 5, 0.92));
+        box-shadow:
+            inset 0 0 0 1px rgba(1, 4, 10, 0.56),
+            inset 0 2px 4px rgba(255, 255, 255, 0.32),
+            inset 0 6px 14px rgba(0, 0, 0, 0.58),
+            inset 0 -2px 6px rgba(255, 255, 255, 0.14),
+            inset 0 8px 20px rgba(255, 255, 255, 0.055),
+            inset 0 0 18px rgba(0, 0, 0, 0.46),
+            0 12px 28px rgba(0, 0, 0, 0.27);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: url(#liquid-refraction-filter) blur(12px) saturate(160%);
+    }
+
+    .team-job-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .team-job-card::before,
+    .team-job-card::after {
+        position: absolute;
+        z-index: 0;
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-job-card::before {
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.86),
+            rgba(235, 235, 235, 0.45) 16%,
+            transparent 38%,
+            transparent 66%,
+            rgba(190, 190, 190, 0.26) 88%,
+            rgba(255, 255, 255, 0.66)
+        );
+        opacity: 0.9;
+        filter: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+
+    .team-job-card::after {
+        top: -75%;
+        left: -40%;
+        width: 28%;
+        height: 250%;
+        background: linear-gradient(90deg, transparent, rgba(206, 240, 255, 0.22), rgba(255, 255, 255, 0.06), transparent);
+        opacity: 0.28;
+        transform: rotate(17deg);
+        transition: left 680ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 250ms ease;
+    }
+
+    .team-job-card:hover::after,
+    .team-job-card:focus-visible::after {
+        left: 112%;
+        opacity: 0.72;
+    }
+
+    .team-job-card:hover {
+        border-color: transparent;
+        box-shadow:
+            inset 0 0 0 1px rgba(1, 4, 10, 0.52),
+            inset 0 2px 4px rgba(255, 255, 255, 0.36),
+            inset 0 6px 14px rgba(0, 0, 0, 0.54),
+            inset 0 -2px 6px rgba(255, 255, 255, 0.18),
+            inset 0 8px 20px rgba(255, 255, 255, 0.07),
+            inset 0 0 18px rgba(0, 0, 0, 0.4),
+            0 0 20px rgba(255, 255, 255, 0.06),
+            0 16px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    .team-job-card:focus-visible {
+        border-color: transparent;
+    }
+
+    .team-profile-hero,
+    .team-profile-content section,
+    .team-job-compensation {
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        backdrop-filter: blur(18px) saturate(150%);
+    }
+
+    .team-profile-hero {
+        background:
+            radial-gradient(ellipse at 100% 4%, rgba(255, 255, 255, 0.05), transparent 48%),
+            linear-gradient(115deg, rgba(30, 30, 30, 0.9), rgba(12, 12, 12, 0.9) 54%, rgba(22, 22, 22, 0.9));
+    }
+
+    .team-profile-content section {
+        background:
+            linear-gradient(135deg, rgba(28, 28, 28, 0.88), rgba(9, 9, 9, 0.9));
+    }
+
+    .team-profile-content section.team-profile-projects {
+        background:
+            linear-gradient(135deg, rgba(28, 28, 28, 0.88), rgba(9, 9, 9, 0.9));
+    }
+
+    .team-drawer-panel {
+        background:
+            radial-gradient(ellipse at 93% 4%, rgba(255, 255, 255, 0.045), transparent 37%),
+            radial-gradient(ellipse at 12% 59%, rgba(255, 255, 255, 0.02), transparent 42%),
+            linear-gradient(145deg, rgba(20, 20, 20, 0.97), rgba(6, 6, 6, 0.97) 58%, rgba(14, 14, 14, 0.97));
+        -webkit-backdrop-filter: blur(26px) saturate(155%);
+        backdrop-filter: blur(26px) saturate(155%);
+    }
+
+    .team-drawer-ambient svg {
+        filter: grayscale(1);
+        opacity: 0.16;
+    }
+
+    .team-job-dialog-panel {
+        background:
+            radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.045), transparent 42%),
+            radial-gradient(ellipse at 90% 100%, rgba(255, 255, 255, 0.02), transparent 48%),
+            linear-gradient(145deg, rgba(20, 20, 20, 0.97), rgba(5, 5, 5, 0.97) 60%, rgba(14, 14, 14, 0.97));
+        -webkit-backdrop-filter: blur(28px) saturate(155%);
+        backdrop-filter: blur(28px) saturate(155%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .team-core-shell,
+        .team-phase-button,
+        .team-view-switch button,
+        .team-sound-toggle,
+        .team-member-card,
+        .team-job-card,
+        .team-job-open-label span,
+        .team-job-contact,
+        .team-job-gallery-track,
+        .team-job-close,
+        .team-core-panel:not([hidden]),
+        .team-core-wavefield,
+        .team-core-orb,
+        .team-job-dialog-panel,
+        .team-drawer-ambient svg,
+        .team-profile-orbit {
+            transition: none !important;
+            animation: none !important;
+        }
+
+        .team-member-card::after {
+            transition: none !important;
+        }
+
+        .team-job-card::after {
+            transition: none !important;
+        }
+
+        .team-job-card:hover {
+            transform: none;
+        }
+
+        .team-core-stage,
+        .team-jobs-panel,
+        .team-job-gallery-track {
+            scroll-behavior: auto;
+        }
+
+        .team-drawer-close,
+        .team-drawer-links a,
+        .team-drawer-links a::before,
+        .team-drawer-contact a {
+            transition: none !important;
+        }
+
+        .team-member-card:hover,
+        .team-member-card:focus-visible,
+        .team-member-card.is-active {
+            transform: none;
+        }
+    }
+</style>

@@ -192,7 +192,11 @@
                 const rendererStr = String(
                     gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "",
                 ).toLowerCase();
-                if (/swiftshader|llvmpipe|software/.test(rendererStr)) {
+                if (
+                    /swiftshader|llvmpipe|software|radeon graphics|radeon vega|intel.*uhd/.test(
+                        rendererStr,
+                    )
+                ) {
                     return "LOW";
                 }
             }
@@ -1096,19 +1100,24 @@
         ...DOMAIN_LAYER_DATA,
         ...LEGACY_ADOLSOFT_DOMAINS.slice(4),
         {
-            id: "blank-card",
+            id: "team-introduction",
             index: "07",
-            title: "",
-            subtitle: "",
-            category: "",
-            metric: "",
-            accent: "#8a94a8",
-            secondary: "#30384a",
-            summary: "",
-            specs: [],
-            roiImpact: "",
-            date: "",
-            tags: [],
+            title: "MEET THE TEAM",
+            subtitle: "Những con người đứng sau AdolSoft",
+            category: "TEAM INTRODUCTION",
+            metric: "PEOPLE • IDEAS • IMPACT",
+            accent: "#72ddff",
+            secondary: "#9875ff",
+            summary:
+                "Gặp gỡ những gương mặt và cá tính cùng tạo nên các giải pháp của AdolSoft.",
+            specs: [
+                "Những góc nhìn khác biệt cùng gặp nhau",
+                "Sáng tạo và công nghệ song hành",
+                "Cùng kiến tạo những trải nghiệm tốt hơn",
+            ],
+            roiImpact: "Con người là nền tảng cho mọi ý tưởng và giải pháp.",
+            date: "2026.12.31",
+            tags: ["OUR PEOPLE", "TEAM", "COLLABORATION"],
         },
     ];
 
@@ -2830,6 +2839,105 @@
     domain06Reference.src = "/assets/cards/custom/domain-06.png?v=20261230";
     const domain05Reference = new Image();
     domain05Reference.src = "/assets/cards/custom/domain-05.png?v=20261230";
+    const teamMembersReference = new Image();
+    teamMembersReference.src = "/assets/team-members-lineup.png?v=20261231";
+    teamMembersReference.addEventListener(
+        "error",
+        () => console.error("Unable to load the team introduction artwork."),
+        { once: true },
+    );
+
+    function getCardReference(domain: DomainItem, idx: number) {
+        if (domain.id === "team-introduction") return teamMembersReference;
+        if (idx === 0) return domain01Reference;
+        if (idx === 1) return domain02Reference;
+        if (idx === 3) return domain04Reference;
+        if (idx === 4) return domain05Reference;
+        if (idx === 5) return domain06Reference;
+        return centerCardReference;
+    }
+
+    function drawTeamIntroductionCard(
+        ctx: CanvasRenderingContext2D,
+        canvas: HTMLCanvasElement,
+        image: HTMLImageElement,
+    ) {
+        const { width, height } = canvas;
+        const background = ctx.createLinearGradient(0, 0, width, height);
+        background.addColorStop(0, "#080d1b");
+        background.addColorStop(0.52, "#0b0a1b");
+        background.addColorStop(1, "#05070e");
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, width, height);
+
+        const cyanGlow = ctx.createRadialGradient(
+            width * 0.14,
+            height * 0.52,
+            0,
+            width * 0.14,
+            height * 0.52,
+            width * 0.62,
+        );
+        cyanGlow.addColorStop(0, "rgba(30, 153, 255, 0.2)");
+        cyanGlow.addColorStop(1, "rgba(30, 153, 255, 0)");
+        ctx.fillStyle = cyanGlow;
+        ctx.fillRect(0, 0, width, height);
+
+        const violetGlow = ctx.createRadialGradient(
+            width * 0.86,
+            height * 0.48,
+            0,
+            width * 0.86,
+            height * 0.48,
+            width * 0.52,
+        );
+        violetGlow.addColorStop(0, "rgba(145, 69, 255, 0.19)");
+        violetGlow.addColorStop(1, "rgba(145, 69, 255, 0)");
+        ctx.fillStyle = violetGlow;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(126, 187, 255, 0.055)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 80; x < width; x += 112) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+        }
+        for (let y = 72; y < height; y += 112) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = "rgba(79, 205, 255, 0.4)";
+        ctx.strokeStyle = "rgba(82, 210, 255, 0.24)";
+        ctx.beginPath();
+        ctx.moveTo(0, 630);
+        ctx.bezierCurveTo(450, 490, 820, 760, 1260, 580);
+        ctx.bezierCurveTo(1540, 470, 1800, 520, width, 420);
+        ctx.stroke();
+        ctx.shadowColor = "rgba(176, 107, 255, 0.36)";
+        ctx.strokeStyle = "rgba(174, 116, 255, 0.2)";
+        ctx.beginPath();
+        ctx.moveTo(0, 500);
+        ctx.bezierCurveTo(520, 720, 950, 420, 1450, 620);
+        ctx.bezierCurveTo(1670, 710, 1870, 570, width, 650);
+        ctx.stroke();
+        ctx.restore();
+
+        if (image.complete && image.naturalWidth > 0) {
+            const imageHeight = width * (image.naturalHeight / image.naturalWidth);
+            const imageTop = height - imageHeight;
+            ctx.save();
+            ctx.globalCompositeOperation = "screen";
+            ctx.globalAlpha = 0.96;
+            ctx.drawImage(image, 0, imageTop, width, imageHeight);
+            ctx.restore();
+        }
+    }
 
     function drawCardContent(
         ctx: CanvasRenderingContext2D,
@@ -2838,6 +2946,10 @@
         idx: number,
     ) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (domain.id === "team-introduction") {
+            drawTeamIntroductionCard(ctx, canvas, teamMembersReference);
+            return;
+        }
         if (!domain.title) {
             const blankGradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             blankGradient.addColorStop(0, "#11151f");
@@ -2859,18 +2971,7 @@
         ctx.fillStyle = fallback;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const cardReference =
-            idx === 0
-                ? domain01Reference
-                : idx === 1
-                  ? domain02Reference
-                  : idx === 3
-                    ? domain04Reference
-                  : idx === 4
-                    ? domain05Reference
-                  : idx === 5
-                    ? domain06Reference
-                  : centerCardReference;
+        const cardReference = getCardReference(domain, idx);
         if (cardReference.complete && cardReference.naturalWidth > 0) {
             ctx.drawImage(
                 cardReference,
@@ -2903,18 +3004,7 @@
         tex.needsUpdate = true;
 
         // Re-draw once the shared reference is available from the asset cache.
-        const cardReference =
-            idx === 0
-                ? domain01Reference
-                : idx === 1
-                  ? domain02Reference
-                  : idx === 3
-                    ? domain04Reference
-                  : idx === 4
-                    ? domain05Reference
-                  : idx === 5
-                    ? domain06Reference
-                  : centerCardReference;
+        const cardReference = getCardReference(domain, idx);
         if (!cardReference.complete || cardReference.naturalWidth === 0) {
             cardReference.addEventListener("load", () => {
                 drawCardContent(ctx, canvas, domain, idx);
@@ -3927,6 +4017,7 @@
       uniform float uTime;
       uniform float uScrollPos;
       uniform float uScrollSpeed;
+      uniform float uCornerRadius;
       varying vec2 vUv;
 
       // Hàm khoảng cách hộp bo tròn chuẩn toán học (Aspect Ratio Corrected)
@@ -3941,7 +4032,7 @@
         float aspect = 1.563636;
         vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
         vec2 b = vec2(aspect * 0.5, 0.5); // Nửa kích thước hộp theo tọa độ chuẩn
-        float radius = 0.13;               // Bo góc tròn rõ, không để mép plane lộ góc vuông
+        float radius = uCornerRadius;
 
         // 2. Tính khoảng cách SDF
         float dist = sdRoundedBox(p, b, radius);
@@ -4000,6 +4091,7 @@
                     uTime: { value: 0.0 },
                     uScrollPos: { value: 0.0 },
                     uScrollSpeed: { value: 0.0 },
+                    uCornerRadius: { value: 0.13 },
                 },
                 vertexShader: cardVertexShader,
                 fragmentShader: cardFragmentShader,
@@ -4520,7 +4612,7 @@
                 rightClusterHud,
                 bottomClusterHud,
             ];
-            if (!d.title) {
+            if (!d.title || d.id === "team-introduction") {
                 gsap.killTweensOf(hudElements);
                 hudElements.forEach((element) =>
                     element?.classList.add("hidden"),
@@ -4880,6 +4972,15 @@
             smoothWheel: true,
         });
 
+        window.addEventListener("adolsoft:team-core-scroll-lock", (event) => {
+            const locked = (event as CustomEvent<boolean>).detail;
+            if (locked) {
+                lenis.stop();
+            } else {
+                lenis.start();
+            }
+        });
+
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
@@ -5082,6 +5183,14 @@
                 (index / (ADOLSOFT_DOMAINS.length - 1)) *
                     (lastCardProgress - firstCardProgress),
         );
+        const teamCardIndex = ADOLSOFT_DOMAINS.findIndex(
+            (domain) => domain.id === "team-introduction",
+        );
+        const teamCardProgress =
+            cardProgressPoints[teamCardIndex] ?? lastCardProgress;
+        const teamCardZoomStart = teamCardProgress - 0.07;
+        const teamCardZoomEnd = teamCardProgress - 0.02;
+        let teamCoreOverlayVisible = false;
 
         function snapToNearestCard() {
             const p = scrollState.progress;
@@ -5834,8 +5943,89 @@
                     const mat = cardMaterials[idx];
                     const isHoveredCard = hoveredCard === mesh;
                     const targetHoverScale = isHoveredCard ? 1.032 : 1.0;
+                    const isTeamCard = idx === teamCardIndex;
+                    const teamZoomProgress = isTeamCard
+                        ? THREE.MathUtils.smoothstep(
+                              scrollState.progress,
+                              teamCardZoomStart,
+                              teamCardZoomEnd,
+                          )
+                        : 0;
+                    if (isTeamCard) {
+                        const shouldShowTeamCore = teamZoomProgress >= 0.98;
+                        if (shouldShowTeamCore !== teamCoreOverlayVisible) {
+                            teamCoreOverlayVisible = shouldShowTeamCore;
+                            window.dispatchEvent(
+                                new CustomEvent("adolsoft:team-core-visibility", {
+                                    detail: { visible: shouldShowTeamCore },
+                                }),
+                            );
+                        }
+                    }
+                    let targetScale = targetHoverScale;
+
+                    if (isTeamCard) {
+                        const focusDistance = Math.max(
+                            camera.near,
+                            camera.position.z -
+                                (cardsGroup.position.z + 1.1),
+                        );
+                        const viewHeight =
+                            2 *
+                            focusDistance *
+                            Math.tan(
+                                THREE.MathUtils.degToRad(camera.fov * 0.5),
+                            );
+                        const fullscreenScale =
+                            Math.max(
+                                viewHeight / 2.75,
+                                (viewHeight * camera.aspect) / 4.3,
+                            ) * 1.02;
+                        const flatProgress = THREE.MathUtils.smoothstep(
+                            scrollState.progress,
+                            teamCardZoomEnd,
+                            teamCardProgress,
+                        );
+
+                        mesh.position.x = THREE.MathUtils.lerp(
+                            mesh.position.x,
+                            0,
+                            teamZoomProgress,
+                        );
+                        mesh.position.y = THREE.MathUtils.lerp(
+                            mesh.position.y,
+                            -cardsGroup.position.y,
+                            teamZoomProgress,
+                        );
+                        mesh.position.z = THREE.MathUtils.lerp(
+                            mesh.position.z,
+                            1.1,
+                            teamZoomProgress,
+                        );
+                        mesh.rotation.y = THREE.MathUtils.lerp(
+                            totalAngle,
+                            0,
+                            teamZoomProgress,
+                        );
+                        mat.uniforms.uCurvature.value = THREE.MathUtils.lerp(
+                            0.38,
+                            0,
+                            flatProgress,
+                        );
+                        mat.uniforms.uCornerRadius.value = THREE.MathUtils.lerp(
+                            0.13,
+                            0,
+                            flatProgress,
+                        );
+                        targetScale = THREE.MathUtils.lerp(
+                            targetHoverScale,
+                            fullscreenScale,
+                            teamZoomProgress,
+                        );
+                    }
+
                     mesh.scale.x +=
-                        (targetHoverScale - mesh.scale.x) * 0.16;
+                        (targetScale - mesh.scale.x) * 0.16;
                     mesh.scale.y = mesh.scale.x;
 
                     const focusFactor = Math.cos(totalAngle);

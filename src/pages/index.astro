@@ -12,6 +12,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import ThreeCanvas from '../components/ThreeCanvas.astro';
+import TeamCoreInteractive from '../components/TeamCoreInteractive.astro';
 import InteractiveSignpostMenu from '../components/InteractiveSignpostMenu.astro';
 import VideoStageModal from '../components/VideoStageModal.astro';
 ---
@@ -25,6 +26,9 @@ import VideoStageModal from '../components/VideoStageModal.astro';
 
   <!-- FIXED THREE.JS WEBGL STORYTELLING STAGE -->
   <ThreeCanvas />
+
+  <!-- TEAM CORE EXPERIENCE: DOM overlay on the existing seventh card -->
+  <TeamCoreInteractive />
 
   <!-- SCROLL STORY TRACK (600vh drives the GSAP ScrollTrigger Scrubbing) -->
   <main class="relative w-full pointer-events-none" aria-hidden="true">
@@ -221,75 +225,75 @@ import VideoStageModal from '../components/VideoStageModal.astro';
         <!-- COLUMN 1: OUTER-LEFT (5 Stamped Portrait Cards) -->
         <div class="apprec-col apprec-col-outer-left">
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[68px] sm:w-[80px] md:w-[88px] aspect-[64/71]" style="--card-glow: #eab308;" title="Avatar Giraffe">
-            <img src="/assets/appreciations/c1_1.png" alt="Avatar Giraffe" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c1_1.png" alt="Avatar Giraffe" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[72px] sm:w-[84px] md:w-[92px] aspect-[70/76]" style="--card-glow: #ef4444;" title="Wolf Bandana">
-            <img src="/assets/appreciations/c1_2.png" alt="Wolf Bandana" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c1_2.png" alt="Wolf Bandana" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[72px] sm:w-[84px] md:w-[92px] aspect-[70/82]" style="--card-glow: #f97316;" title="Santa Girl Portrait">
-            <img src="/assets/appreciations/c1_3.png" alt="Santa Girl" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c1_3.png" alt="Santa Girl" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[58px] sm:w-[70px] aspect-[69/73]" style="--card-glow: #a855f7;" title="White Hair Anime">
-            <img src="/assets/appreciations/c1_4.png" alt="White Hair Anime" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c1_4.png" alt="White Hair Anime" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[54px] sm:w-[66px] aspect-[61/66]" style="--card-glow: #ec4899;" title="Boy Round Glasses">
-            <img src="/assets/appreciations/c1_5.png" alt="Boy Glasses" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c1_5.png" alt="Boy Glasses" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
         </div>
 
         <!-- COLUMN 2: INNER-LEFT (3 Medium Squircle Cards) -->
         <div class="apprec-col apprec-col-inner-left">
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[100px] sm:w-[122px] md:w-[136px] aspect-[98/107]" style="--card-glow: #f97316;" title="The Creative Verse (OV)">
-            <img src="/assets/appreciations/c2_top.png" alt="The Creative Verse" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c2_top.png" alt="The Creative Verse" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[104px] sm:w-[126px] md:w-[140px] aspect-[101/108]" style="--card-glow: #e2e8f0;" title="Boy In White Cap">
-            <img src="/assets/appreciations/c2_mid.png" alt="Boy In White Cap" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c2_mid.png" alt="Boy In White Cap" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[98px] sm:w-[120px] md:w-[134px] aspect-[95/106]" style="--card-glow: #38bdf8;" title="Geometric Neo-Shapes">
-            <img src="/assets/appreciations/c2_bot.png" alt="Geometric Neo-Shapes" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c2_bot.png" alt="Geometric Neo-Shapes" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
         </div>
 
         <!-- COLUMN 3: CENTER HERO MONOLITH COLUMN (3 Prominent Cards) -->
         <div class="apprec-col apprec-col-center">
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[106px] sm:w-[130px] md:w-[144px] aspect-[103/110]" style="--card-glow: #a855f7;" title="Afro Character Purple">
-            <img src="/assets/appreciations/c3_top.png" alt="Afro Character Purple" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c3_top.png" alt="Afro Character Purple" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <!-- HERO MONOLITH CENTERPIECE (Tall, High Specular White Halo) -->
           <div id="apprec-hero-monolith" class="apprec-card apprec-hero-card rounded-2xl sm:rounded-3xl w-[126px] sm:w-[156px] md:w-[172px] aspect-[120/136]" style="--card-glow: #ffffff;" title="Center Core Monolith">
-            <img src="/assets/appreciations/c3_mid.png" alt="Core Monolith Centerpiece" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c3_mid.png" alt="Core Monolith Centerpiece" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[104px] sm:w-[128px] md:w-[142px] aspect-[100/109]" style="--card-glow: #f97316;" title="Halo Orange Sunglasses">
-            <img src="/assets/appreciations/c3_bot.png" alt="Halo Orange Sunglasses" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c3_bot.png" alt="Halo Orange Sunglasses" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
         </div>
 
         <!-- COLUMN 4: INNER-RIGHT (3 Medium Squircle Cards) -->
         <div class="apprec-col apprec-col-inner-right">
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[104px] sm:w-[126px] md:w-[140px] aspect-[102/107]" style="--card-glow: #3b82f6;" title="FCC Blue Logo">
-            <img src="/assets/appreciations/c4_top.png" alt="FCC Blue Logo" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c4_top.png" alt="FCC Blue Logo" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[106px] sm:w-[128px] md:w-[142px] aspect-[104/109]" style="--card-glow: #f43f5e;" title="Pink Hair Warrior">
-            <img src="/assets/appreciations/c4_mid.png" alt="Pink Hair Warrior" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c4_mid.png" alt="Pink Hair Warrior" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-2xl sm:rounded-3xl w-[98px] sm:w-[120px] md:w-[134px] aspect-[98/125]" style="--card-glow: #06b6d4;" title="Butterfly Archer Silhouette">
-            <img src="/assets/appreciations/c4_bot.png" alt="Butterfly Archer Silhouette" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c4_bot.png" alt="Butterfly Archer Silhouette" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
         </div>
 
         <!-- COLUMN 5: OUTER-RIGHT (4 Stamped Portrait Cards) -->
         <div class="apprec-col apprec-col-outer-right">
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[74px] sm:w-[88px] md:w-[96px] aspect-[75/90]" style="--card-glow: #eab308;" title="Flame Star Hair">
-            <img src="/assets/appreciations/c5_1.png" alt="Flame Star Hair" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c5_1.png" alt="Flame Star Hair" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[70px] sm:w-[84px] md:w-[92px] aspect-[69/85]" style="--card-glow: #ef4444;" title="Masked Ninja">
-            <img src="/assets/appreciations/c5_2.png" alt="Masked Ninja" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c5_2.png" alt="Masked Ninja" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[70px] sm:w-[84px] md:w-[92px] aspect-[70/84]" style="--card-glow: #3b82f6;" title="Cyan Headphones">
-            <img src="/assets/appreciations/c5_3.png" alt="Cyan Headphones" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c5_3.png" alt="Cyan Headphones" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
           <div class="apprec-card rounded-xl sm:rounded-2xl w-[68px] sm:w-[80px] md:w-[88px] aspect-[67/77]" style="--card-glow: #f59e0b;" title="Sword Warrior Orange">
-            <img src="/assets/appreciations/c5_4.png" alt="Sword Warrior Orange" class="w-full h-full object-cover rounded-[inherit]" loading="eager" />
+            <img src="/assets/appreciations/c5_4.png" alt="Sword Warrior Orange" class="w-full h-full object-cover rounded-[inherit]" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -299,7 +303,7 @@ import VideoStageModal from '../components/VideoStageModal.astro';
     <!-- 3. BOTTOM FOOTER BAR: MOHAN VISUALS SOCIALS & HUD INTERACTION HINT -->
     <div class="relative z-30 w-full max-w-5xl flex items-center justify-between text-white/50 font-mono text-[10px] pt-2 pb-1 border-t border-white/10">
       <div class="flex items-center gap-3">
-        <img src="/assets/appreciations/footer.png" alt="Mohan Visuals Socials" class="h-5 sm:h-6 object-contain opacity-85 hover:opacity-100 transition-opacity" />
+        <img src="/assets/appreciations/footer.png" alt="Mohan Visuals Socials" class="h-5 sm:h-6 object-contain opacity-85 hover:opacity-100 transition-opacity" loading="lazy" decoding="async" />
       </div>
 
       <div class="flex items-center gap-4">
@@ -515,13 +519,31 @@ import VideoStageModal from '../components/VideoStageModal.astro';
       });
     }
 
-    // Track mouse position on spatial drawer panel for specular highlight
+    // Track the pointer only for open panels, once per animation frame.
+    const spatialDrawerPanels = Array.from(
+      document.querySelectorAll<HTMLElement>('.spatial-drawer-panel'),
+    ).map((panel) => ({
+      panel,
+      drawer: panel.closest<HTMLElement>('.spatial-drawer'),
+    }));
+    let spatialPointerFrame: number | null = null;
+    let spatialPointerX = 0;
+    let spatialPointerY = 0;
     window.addEventListener('pointermove', (e) => {
-      document.querySelectorAll<HTMLElement>('.spatial-drawer-panel').forEach((panel) => {
-        const rect = panel.getBoundingClientRect();
-        panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      if (!spatialDrawerPanels.some(({ drawer }) => drawer?.classList.contains('open'))) return;
+      spatialPointerX = e.clientX;
+      spatialPointerY = e.clientY;
+      if (spatialPointerFrame !== null) return;
+
+      spatialPointerFrame = requestAnimationFrame(() => {
+        spatialPointerFrame = null;
+        spatialDrawerPanels.forEach(({ panel, drawer }) => {
+          if (!drawer?.classList.contains('open')) return;
+          const rect = panel.getBoundingClientRect();
+          panel.style.setProperty('--mouse-x', `${spatialPointerX - rect.left}px`);
+          panel.style.setProperty('--mouse-y', `${spatialPointerY - rect.top}px`);
+        });
       });
-    });
+    }, { passive: true });
   </script>
 </BaseLayout>

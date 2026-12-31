@@ -5823,7 +5823,7 @@
 </style>
 
 <script>
-    import { createClient, type RealtimeChannel } from "@supabase/supabase-js";
+    import type { RealtimeChannel, SupabaseClient } from "@supabase/supabase-js";
 
     type Role = "admin" | "senior" | "tech" | "data" | "finance";
     type Member = {
@@ -5880,10 +5880,9 @@
     const supabaseAnonKey =
         import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0dmhpc2JsYnloc2R0cGZ5Z2hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDg4NjEsImV4cCI6MjEwOTk4NDg2MX0.KJw-6KtVsOrXBzOLmJXQ9rgZFUFOP9Yn3VdQuKSV-jw";
-    const supabase =
-        supabaseUrl && supabaseAnonKey
-            ? createClient(supabaseUrl, supabaseAnonKey)
-            : null;
+    let supabase: SupabaseClient | null = null;
+    let studioServicesPromise: Promise<void> | null = null;
+    let messageSyncTimer = 0;
 
     const memberRoles = new Set<Role>([
         "admin",
@@ -6203,6 +6202,10 @@
         node.classList.toggle("visible", show);
         node.setAttribute("aria-hidden", String(!show));
 
+        if (show && (node === auth || node === workspace)) {
+            void initializeStudioServices().catch(handleStudioServicesError);
+        }
+
         // Check if either studio-workspace or studio-auth is currently open
         const isWorkspaceOpen =
             document
@@ -6214,6 +6217,16 @@
                 ?.classList.contains("visible") ?? false;
         const isAnyStudioActive = isWorkspaceOpen || isAuthOpen;
 
+        if (isWorkspaceOpen && !messageSyncTimer) {
+            messageSyncTimer = window.setInterval(
+                () => syncMessagesFromSupabase(),
+                2500,
+            );
+        } else if (!isWorkspaceOpen && messageSyncTimer) {
+            window.clearInterval(messageSyncTimer);
+            messageSyncTimer = 0;
+        }
+
         if (isAnyStudioActive) {
             document.body.classList.add("studio-boost-mode");
             window.dispatchEvent(new CustomEvent("app:background-pause"));
@@ -6221,6 +6234,109 @@
             document.body.classList.remove("studio-boost-mode");
             window.dispatchEvent(new CustomEvent("app:background-resume"));
         }
+    }
+    function handleStudioServicesError(error: unknown) {
+        console.error("Could not initialize Studio services:", error);
+        if (auth?.classList.contains("visible") && errorLine) {
+            errorLine.textContent =
+                "Không thể kết nối dịch vụ Studio. Vui lòng thử lại.";
+            errorLine.classList.add("visible-error");
+        }
+    }
+    function initializeStudioServices(): Promise<void> {
+        if (studioServicesPromise) return studioServicesPromise;
+        studioServicesPromise = (async () => {
+            if (!supabaseUrl || !supabaseAnonKey) return;
+
+            const { createClient } = await import("@supabase/supabase-js");
+            const client = createClient(supabaseUrl, supabaseAnonKey);
+            supabase = client;
+
+            const { data, error } = await client.auth.getSession();
+            if (error) {
+                console.error("Could not restore member session:", error);
+            } else if (data.session) {
+                try {
+                    setMember(await getMemberProfile(data.session.user.id));
+                } catch (profileError) {
+                    console.error(
+                        "Could not load member profile:",
+                        profileError,
+                    );
+                    const { error: signOutError } =
+                        await client.auth.signOut();
+                    if (signOutError)
+                        console.error(
+                            "Could not clear invalid member session:",
+                            signOutError,
+                        );
+                }
+            }
+
+            applyAuthFrameImages();
+            void Promise.all(
+                AUTH_FRAME_KEYS.map(async (slot) => {
+                    const largeData = await getLargeMediaLocal(slot);
+                    if (largeData) {
+                        const current = getCustomAuthFrames();
+                        if (!current[slot] || current[slot].startsWith("data:")) {
+                            current[slot] = largeData;
+                            applyAuthFrameImages(current);
+                        }
+                    }
+                }),
+            ).catch((hydrationError) => {
+                console.error(
+                    "Could not restore local Studio background media:",
+                    hydrationError,
+                );
+            });
+            void syncAuthFramesFromSupabase();
+            window.addEventListener("online", () => {
+                void syncAuthFramesFromSupabase();
+            });
+
+            client
+                .channel("studio-auth-frames-realtime")
+                .on(
+                    "postgres_changes",
+                    {
+                        event: "*",
+                        schema: "public",
+                        table: "studio_auth_frames",
+                    },
+                    () => {
+                        void syncAuthFramesFromSupabase();
+                    },
+                )
+                .subscribe((status) => {
+                    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                        console.error(
+                            "Studio image realtime channel unavailable:",
+                            status,
+                        );
+                    }
+                });
+
+            client
+                .channel("studio_chat_realtime")
+                .on(
+                    "postgres_changes",
+                    {
+                        event: "*",
+                        schema: "public",
+                        table: "studio_messages",
+                    },
+                    () => {
+                        void syncMessagesFromSupabase();
+                    },
+                )
+                .subscribe();
+        })().catch((error) => {
+            studioServicesPromise = null;
+            throw error;
+        });
+        return studioServicesPromise;
     }
     function tell(text: string) {
         if (!toast) return;
@@ -6654,7 +6770,6 @@
         renderTeamChat();
         syncMessagesFromSupabase();
         loadCanvasForUser(member.id);
-        void syncAuthFramesFromSupabase();
         setVisible(auth, false);
         setVisible(workspace, true);
         const cadPreloader = document.getElementById("cad-preloader");
@@ -6872,19 +6987,22 @@
     }) as EventListener);
     loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (!supabase) {
-            if (errorLine) {
-                errorLine.textContent = "Đăng nhập hiện chưa được cấu hình.";
-                errorLine.classList.add("visible-error");
-            }
-            return;
-        }
         const submitButton = loginForm.querySelector<HTMLButtonElement>(
             'button[type="submit"]',
         );
         if (submitButton) submitButton.disabled = true;
         if (errorLine) errorLine.classList.remove("visible-error");
         try {
+            await initializeStudioServices();
+            if (!supabase) {
+                if (errorLine) {
+                    errorLine.textContent =
+                        "Đăng nhập hiện chưa được cấu hình.";
+                    errorLine.classList.add("visible-error");
+                }
+                return;
+            }
+            if (member) return;
             const { data, error } = await supabase.auth.signInWithPassword({
                 email: emailInput.value.trim(),
                 password: passwordInput.value,
@@ -6899,8 +7017,14 @@
                 openModule(requested);
         } catch (error) {
             console.error("Member sign-in failed:", error);
-            const { error: signOutError } = await supabase.auth.signOut();
-            if (signOutError) console.error("Could not clear failed sign-in:", signOutError);
+            if (supabase) {
+                const { error: signOutError } = await supabase.auth.signOut();
+                if (signOutError)
+                    console.error(
+                        "Could not clear failed sign-in:",
+                        signOutError,
+                    );
+            }
             if (errorLine) {
                 errorLine.textContent = "Đăng nhập thất bại hoặc tài khoản chưa được cấp quyền.";
                 errorLine.classList.add("visible-error");
@@ -6914,22 +7038,6 @@
             if (submitButton) submitButton.disabled = false;
         }
     });
-
-    if (supabase) {
-        void supabase.auth.getSession().then(async ({ data, error }) => {
-            if (error) {
-                console.error("Could not restore member session:", error);
-                return;
-            }
-            if (!data.session) return;
-            try {
-                setMember(await getMemberProfile(data.session.user.id));
-            } catch (profileError) {
-                console.error("Could not load member profile:", profileError);
-                await supabase.auth.signOut();
-            }
-        });
-    }
     document.querySelector("[data-close]")?.addEventListener("click", () => {
         setVisible(auth, false);
         pendingModule = "";
@@ -7038,40 +7146,6 @@
         } catch {}
     });
 
-    if (supabase) {
-        // Initial sync on page load
-        syncMessagesFromSupabase();
-
-        try {
-            supabase
-                .channel("studio_chat_realtime")
-                .on(
-                    "postgres_changes",
-                    {
-                        event: "*",
-                        schema: "public",
-                        table: "studio_messages",
-                    },
-                    () => {
-                        syncMessagesFromSupabase();
-                    },
-                )
-                .subscribe();
-        } catch (e) {
-            console.error("Realtime subscription error:", e);
-        }
-
-        // Polling định kỳ mỗi 2.5 giây khi mở bảng điều khiển
-        window.setInterval(() => {
-            const isWorkspaceOpen =
-                document
-                    .getElementById("studio-workspace")
-                    ?.classList.contains("visible") ?? false;
-            if (isWorkspaceOpen) {
-                syncMessagesFromSupabase();
-            }
-        }, 2500);
-    }
     ["pointerdown", "keydown", "touchstart"].forEach((name) =>
         document.addEventListener(
             name,
@@ -10818,49 +10892,6 @@
         });
     }
 
-    // Initial frame hydration
-    applyAuthFrameImages();
-    // Load any large media from IndexedDB first (e.g. video / high-res background)
-    void Promise.all(
-        AUTH_FRAME_KEYS.map(async (slot) => {
-            const largeData = await getLargeMediaLocal(slot);
-            if (largeData) {
-                const current = getCustomAuthFrames();
-                if (!current[slot] || current[slot].startsWith("data:")) {
-                    current[slot] = largeData;
-                    applyAuthFrameImages(current);
-                }
-            }
-        })
-    );
-    void syncAuthFramesFromSupabase();
-    window.addEventListener("online", () => {
-        void syncAuthFramesFromSupabase();
-    });
-    if (supabase) {
-        supabase
-            .channel("studio-auth-frames-realtime")
-            .on(
-                "postgres_changes",
-                {
-                    event: "*",
-                    schema: "public",
-                    table: "studio_auth_frames",
-                },
-                () => {
-                    void syncAuthFramesFromSupabase();
-                },
-            )
-            .subscribe((status) => {
-                if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-                    console.error(
-                        "Studio image realtime channel unavailable:",
-                        status,
-                    );
-                }
-            });
-    }
-
     // ========================================================
     // AI AGENT COMMAND CENTER CONTROLLER (BƯỚC 1: UI & TƯƠNG TÁC)
     // ========================================================
@@ -11078,4 +11109,18 @@
             document.body.style.overflow = "";
         }
     });
+
+    let hasStoredStudioSession = false;
+    try {
+        hasStoredStudioSession =
+            localStorage.getItem("sb-itvhisblbyhsdtpfyghc-auth-token") !== null;
+    } catch (storageError) {
+        console.error("Could not inspect saved Studio session:", storageError);
+    }
+    if (
+        window.location.pathname.startsWith("/workspace") ||
+        hasStoredStudioSession
+    ) {
+        void initializeStudioServices().catch(handleStudioServicesError);
+    }
 </script>

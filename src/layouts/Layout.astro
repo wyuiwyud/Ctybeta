@@ -37,31 +37,33 @@ const {
         <script>
             import Lenis from "lenis";
 
-            const lenis = new Lenis({
-                duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                orientation: "vertical",
-                smoothWheel: true,
-            });
+            if (!document.getElementById("alche-webgl-canvas")) {
+                const lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    orientation: "vertical",
+                    smoothWheel: true,
+                });
 
-            let isStudioScrollPaused = false;
-            window.addEventListener("app:background-pause", () => {
-                if (isStudioScrollPaused) return;
-                isStudioScrollPaused = true;
-                lenis.stop();
-            });
-            window.addEventListener("app:background-resume", () => {
-                if (!isStudioScrollPaused) return;
-                isStudioScrollPaused = false;
-                lenis.start();
-            });
+                let isStudioScrollPaused = false;
+                window.addEventListener("app:background-pause", () => {
+                    if (isStudioScrollPaused) return;
+                    isStudioScrollPaused = true;
+                    lenis.stop();
+                });
+                window.addEventListener("app:background-resume", () => {
+                    if (!isStudioScrollPaused) return;
+                    isStudioScrollPaused = false;
+                    lenis.start();
+                });
 
-            function raf(time: number) {
-                lenis.raf(time);
+                function raf(time: number) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+
                 requestAnimationFrame(raf);
             }
-
-            requestAnimationFrame(raf);
         </script>
     </body>
 </html>
