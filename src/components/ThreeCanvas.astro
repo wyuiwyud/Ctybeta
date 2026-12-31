@@ -4489,7 +4489,15 @@
             anchorMesh?: THREE.Mesh,
         ) {
             if (!topicVideoOverlay || !topicIntroVideo) return;
-            if (!visible || domainIdx < 0 || domainIdx >= ADOLSOFT_DOMAINS.length || isStudioBoostPaused || document.hidden) {
+            const domain = ADOLSOFT_DOMAINS[domainIdx];
+            if (
+                !visible ||
+                domainIdx < 0 ||
+                domainIdx >= ADOLSOFT_DOMAINS.length ||
+                domain?.id === "team-introduction" ||
+                isStudioBoostPaused ||
+                document.hidden
+            ) {
                 topicVideoOverlay.classList.add("opacity-0");
                 topicVideoFrame?.classList.add("scale-95", "translate-y-2");
                 topicVideoOverlay.classList.add("hidden");
@@ -4506,7 +4514,6 @@
             const videoMesh =
                 anchorMesh ?? cardMeshes.find((mesh) => mesh.userData.domainIndex === domainIdx);
             if (videoMesh) alignTopicVideoFrame(videoMesh);
-            const domain = ADOLSOFT_DOMAINS[domainIdx];
             const eyebrowEl = document.getElementById("topic-video-eyebrow");
             const subtitleEl = document.getElementById("topic-video-subtitle");
             const metricEl = document.getElementById("topic-video-metric");
@@ -4560,7 +4567,7 @@
         topicVideoFrame?.addEventListener("click", () => {
             const idx = activeVideoDomainIdx >= 0 ? activeVideoDomainIdx : 0;
             const d = ADOLSOFT_DOMAINS[idx];
-            if (d) {
+            if (d && d.id !== "team-introduction") {
                 window.dispatchEvent(new CustomEvent("open-video-stage", {
                     detail: {
                         title: `${d.index} // ${d.title}`,
@@ -5433,7 +5440,7 @@
 
                 if (isCenterCard) {
                     const d = ADOLSOFT_DOMAINS[idx];
-                    if (d) {
+                    if (d && d.id !== "team-introduction") {
                         window.dispatchEvent(
                             new CustomEvent("open-video-stage", {
                                 detail: {

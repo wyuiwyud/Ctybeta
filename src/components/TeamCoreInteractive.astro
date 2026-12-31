@@ -239,11 +239,13 @@ const openRoles = [
     {
         id: "backend",
         code: "ADOL-DEV-01",
+        shortTitle: "Backend & API",
+        folderMark: "⌘",
         title: "SENIOR BACKEND & API INTEGRATION",
         subtitle: "Core Tech // Cloud · POS · Q-SYNC",
         milestone: "21–50+ ĐIỂM BÁN",
         summary:
-            "Mở rộng backend Q-SYNC và kết nối hệ thống POS, giữ luồng nhận đơn ổn định khi mạng chập chờn.",
+            "Mở rộng Q-SYNC và POS, giữ đơn hàng ổn định khi mạng yếu.",
         compensation: "12–18 triệu/tháng · thưởng mốc tích hợp · ESOP đề xuất 1–2% (vesting 24 tháng)",
         responsibilities: [
             "Phát triển Webhooks, API Gateway và luồng nhận đơn về máy in/POS.",
@@ -256,11 +258,13 @@ const openRoles = [
     {
         id: "frontend",
         code: "ADOL-DEV-02",
+        shortTitle: "UI/UX Developer",
+        folderMark: "✳",
         title: "FRONTEND & UI/UX DEVELOPER",
         subtitle: "Digital Product // Mobile-first F&B",
         milestone: "21–50+ ĐIỂM BÁN",
         summary:
-            "Xây menu điện tử tốc độ cao, landing page Editorial Tech và dashboard cho chủ quán.",
+            "Xây menu số, landing page và dashboard nhanh, dễ sử dụng.",
         compensation: "6–10 triệu/tháng · part-time/CTV · thưởng theo dự án",
         responsibilities: [
             "Chuyển thiết kế Figma/Design AI thành giao diện HTML/CSS/JavaScript thân thiện thao tác một tay.",
@@ -273,11 +277,13 @@ const openRoles = [
     {
         id: "customer-success",
         code: "ADOL-OPS-01",
+        shortTitle: "Chăm sóc khách hàng",
+        folderMark: "◉",
         title: "F&B CUSTOMER SUCCESS & TECH SUPPORT",
         subtitle: "Operations // Chăm sóc & giữ chân khách hàng",
         milestone: "6–20 ĐIỂM BÁN",
         summary:
-            "Đồng hành sau bán, hướng dẫn chủ quán và giữ hệ thống hoạt động ổn định trong giờ cao điểm.",
+            "Hướng dẫn chủ quán, xử lý yêu cầu và chăm sóc sau bán.",
         compensation: "5–8 triệu/tháng · phụ cấp ca tối · thưởng 10% doanh thu gia hạn SaaS",
         responsibilities: [
             "Xử lý yêu cầu về bill, giá món, giao diện menu và hướng dẫn sử dụng.",
@@ -290,11 +296,13 @@ const openRoles = [
     {
         id: "field-ops",
         code: "ADOL-OPS-02",
+        shortTitle: "Kỹ thuật hiện trường",
+        folderMark: "⌁",
         title: "FIELD OPERATIONS TECHNICIAN",
         subtitle: "CTV kỹ thuật thực địa // Network & Hardware",
         milestone: "6–20 ĐIỂM BÁN",
         summary:
-            "Hỗ trợ khảo sát, lắp đặt hạ tầng mạng và xử lý sự cố thiết bị tại các điểm bán.",
+            "Lắp đặt mạng, thiết bị và hỗ trợ kỹ thuật tại điểm bán.",
         compensation: "3–5 triệu/tháng part-time · 150.000đ/điểm lắp · phụ cấp di chuyển",
         responsibilities: [
             "Thi công CAT6, gá lắp AP/Router và nạp cấu hình OpenWrt/pfSense.",
@@ -307,11 +315,13 @@ const openRoles = [
     {
         id: "finance",
         code: "ADOL-FIN-01",
+        shortTitle: "Tài chính vận hành",
+        folderMark: "↗",
         title: "FINANCIAL CONTROLLER & OPERATIONS",
         subtitle: "Finance // Dòng tiền · Vật tư · Công nợ",
         milestone: "21–50+ ĐIỂM BÁN",
         summary:
-            "Kiểm soát thu chi, giá vốn phần cứng, hợp đồng và công nợ trong giai đoạn mở rộng.",
+            "Theo dõi thu chi, tồn kho, công nợ và chi phí vận hành.",
         compensation: "4–6 triệu/tháng part-time · thưởng tối ưu chi phí",
         responsibilities: [
             "Quản lý tồn kho Router/Mini PC/Switch; theo dõi cọc Setup, hóa đơn và doanh thu SaaS.",
@@ -324,11 +334,13 @@ const openRoles = [
     {
         id: "data",
         code: "ADOL-DAT-01",
+        shortTitle: "Phân tích dữ liệu",
+        folderMark: "▤",
         title: "DATA & TELEMETRY ANALYST",
         subtitle: "Data // Product Analytics · F&B",
         milestone: "21–50+ ĐIỂM BÁN",
         summary:
-            "Biến dữ liệu Q-SYNC thành báo cáo hành vi gọi món và ROI hữu ích cho chủ chuỗi F&B.",
+            "Phân tích dữ liệu Q-SYNC, hành vi gọi món và hiệu quả kinh doanh.",
         compensation: "5–8 triệu/tháng CTV dự án · thưởng theo hiệu quả dữ liệu",
         responsibilities: [
             "Phân tích chuyển đổi Wi-Fi sang đơn hàng, khung giờ cao điểm và món được xem nhưng chưa chọn.",
@@ -338,6 +350,34 @@ const openRoles = [
             "Thành thạo SQL, Python/R và Metabase/Power BI/Looker Studio; có tư duy phân tích kinh doanh.",
         accent: "#b58cff",
     },
+];
+
+const plannedRoles = [
+    {
+        id: "qa-testing",
+        shortTitle: "QA & Kiểm thử",
+        folderMark: "✓",
+    },
+    {
+        id: "ai-vision",
+        shortTitle: "AI & Thị giác máy",
+        folderMark: "◇",
+    },
+    {
+        id: "business-development",
+        shortTitle: "Phát triển kinh doanh",
+        folderMark: "↗",
+    },
+    {
+        id: "content-community",
+        shortTitle: "Nội dung & Cộng đồng",
+        folderMark: "✦",
+    },
+];
+
+const recruitmentFolders = [
+    ...openRoles.map((role) => ({ ...role, pendingReview: false })),
+    ...plannedRoles.map((role) => ({ ...role, pendingReview: true })),
 ];
 
 const jobGallery = [
@@ -434,53 +474,14 @@ const jobGallery = [
             <div>
                 <h1>ADOLSOFT CORE TEAM // NHÂN SỰ & PHÂN CÔNG THỰC CHIẾN</h1>
                 <p>Hệ sinh thái AI OS Edge · Tối ưu thuật toán · Triển khai hạ tầng 100% Offline</p>
-                <span class="team-core-count">
-                    <i aria-hidden="true"></i>
-                    08 CORE MEMBERS // NO-LINE ARCHITECTURE
-                </span>
-            </div>
-
-            <div class="team-core-controls">
-                <div class="team-view-switch" role="tablist" aria-label="Chế độ xem nhân sự">
-                    <button
-                        type="button"
-                        role="tab"
-                        id="team-tab-grid"
-                        aria-controls="team-panel-grid"
-                        aria-selected="true"
-                        data-team-view="grid"
-                    >GRID</button>
-                    <button
-                        type="button"
-                        role="tab"
-                        id="team-tab-jobs"
-                        aria-controls="team-panel-jobs"
-                        aria-selected="false"
-                        data-team-view="jobs"
-                    >TUYỂN DỤNG / JD</button>
-                </div>
-                <button
-                    type="button"
-                    class="team-sound-toggle"
-                    data-team-sound-toggle
-                    aria-label="Tắt hiệu ứng âm thanh"
-                    aria-pressed="true"
-                    title="Bật/tắt hiệu ứng âm thanh"
-                >
-                    <svg viewBox="0 0 20 20" aria-hidden="true">
-                        <path d="M3 8v4h3l4 3V5L6 8H3Z" />
-                        <path d="M13 7.2a4 4 0 0 1 0 5.6M15.5 4.8a7.4 7.4 0 0 1 0 10.4" />
-                    </svg>
-                    <span data-team-sound-label>SFX ON</span>
-                </button>
             </div>
         </div>
 
         <div
             id="team-panel-grid"
             class="team-core-panel"
-            role="tabpanel"
-            aria-labelledby="team-tab-grid"
+            role="region"
+            aria-label="Danh sách thành viên"
             data-team-panel="grid"
             data-lenis-prevent
         >
@@ -527,37 +528,70 @@ const jobGallery = [
                     ))
                 }
             </div>
+            <button
+                type="button"
+                class="team-recruitment-trigger"
+                data-team-view="jobs"
+                aria-controls="team-panel-jobs"
+                aria-label="Mở sảnh tuyển dụng"
+            >
+                <span class="team-recruitment-wave" aria-hidden="true"></span>
+                <span class="team-recruitment-label">TUYỂN DỤNG / JD</span>
+                <span class="team-recruitment-arrow" aria-hidden="true">↓</span>
+            </button>
         </div>
 
         <div
             id="team-panel-jobs"
             class="team-core-panel team-jobs-panel"
-            role="tabpanel"
-            aria-labelledby="team-tab-jobs"
+            role="region"
+            aria-label="Sảnh tuyển dụng"
             data-team-panel="jobs"
             hidden
             data-lenis-prevent
         >
+            <div class="team-recruitment-backbar">
+                <button
+                    type="button"
+                    class="team-recruitment-back"
+                    data-team-view="grid"
+                    aria-label="Quay lại đội ngũ"
+                >
+                    <span aria-hidden="true">↑</span>
+                </button>
+            </div>
             <div class="team-open-roles">
-                {openRoles.map((role) => (
+                {recruitmentFolders.map((role, index) => (
                     <button
                         type="button"
                         class="team-job-card"
-                        style={`--job-accent:${role.accent};`}
-                        data-job-open={role.id}
-                        data-job-title={role.title}
+                        style={`--job-photo-position:${((index % 9) / 8) * 100}%;`}
+                        data-job-open={!role.pendingReview ? role.id : undefined}
+                        data-job-title={!role.pendingReview ? role.title : undefined}
+                        disabled={role.pendingReview}
                         aria-haspopup="dialog"
                         aria-controls="team-job-dialog"
-                        aria-label={`Xem chi tiết vị trí ${role.title}`}
+                        aria-label={
+                            role.pendingReview
+                                ? `${role.shortTitle}, dự kiến, chờ duyệt`
+                                : `Xem chi tiết vị trí ${role.shortTitle}`
+                        }
                     >
-                        <div class="team-job-meta">
-                            <span class="team-job-code">{role.code}</span>
-                            <span class="team-job-milestone">{role.milestone}</span>
-                        </div>
-                        <span class="team-job-title">{role.title}</span>
-                        <p class="team-job-subtitle">{role.subtitle}</p>
-                        <p class="team-job-summary">{role.summary}</p>
-                        <span class="team-job-open-label">XEM VỊ TRÍ <span aria-hidden="true">↗</span></span>
+                        <span class="team-job-folder-art" aria-hidden="true">
+                            <span class="team-job-photo-stack">
+                                <span class="team-job-photo team-job-photo--left"></span>
+                                <span class="team-job-photo team-job-photo--center"></span>
+                                <span class="team-job-photo team-job-photo--right"></span>
+                            </span>
+                            <span class="team-job-folder-tab"></span>
+                            <span class="team-job-folder-body">
+                                <span class="team-job-folder-mark">{role.folderMark}</span>
+                                {role.pendingReview && (
+                                    <span class="team-job-pending-label">DỰ KIẾN · CHỜ DUYỆT</span>
+                                )}
+                            </span>
+                        </span>
+                        <span class="team-job-title">{role.shortTitle}</span>
                     </button>
                 ))}
             </div>
@@ -767,12 +801,6 @@ const jobGallery = [
     const teamCards = Array.from(
         document.querySelectorAll<HTMLButtonElement>("[data-team-card]"),
     );
-    const teamSoundToggle = teamCore?.querySelector<HTMLButtonElement>(
-        "[data-team-sound-toggle]",
-    );
-    const teamSoundLabel = teamSoundToggle?.querySelector<HTMLElement>(
-        "[data-team-sound-label]",
-    );
     const teamProfiles = Array.from(
         document.querySelectorAll<HTMLTemplateElement>('template[id^="team-profile-"]'),
     );
@@ -856,27 +884,6 @@ const jobGallery = [
             oscillator.stop(startTime + duration + 0.01);
         });
     }
-
-    teamSoundToggle?.addEventListener("click", () => {
-        teamSfxEnabled = !teamSfxEnabled;
-        teamSoundToggle.setAttribute("aria-pressed", String(teamSfxEnabled));
-        teamSoundToggle.setAttribute(
-            "aria-label",
-            teamSfxEnabled ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh",
-        );
-        teamSoundLabel?.replaceChildren(
-            document.createTextNode(teamSfxEnabled ? "SFX ON" : "SFX OFF"),
-        );
-        teamSoundToggle.classList.toggle("is-muted", !teamSfxEnabled);
-        if (teamAudioContext && teamMasterGain) {
-            teamMasterGain.gain.setTargetAtTime(
-                teamSfxEnabled ? 0.42 : 0,
-                teamAudioContext.currentTime,
-                0.012,
-            );
-        }
-        if (teamSfxEnabled) playTeamSfx("enable");
-    });
 
     function setTeamCoreVisible(visible: boolean) {
         if (!teamCore || teamCoreVisible === visible) return;
@@ -1012,15 +1019,42 @@ const jobGallery = [
             if (tab.getAttribute("aria-selected") !== "true") {
                 playTeamSfx("tab");
             }
-            teamCore.querySelectorAll<HTMLButtonElement>("[data-team-view]").forEach((candidate) => {
-                candidate.setAttribute("aria-selected", String(candidate === tab));
-            });
+            teamCore.classList.toggle("is-recruiting", view === "jobs");
+            if (tab.classList.contains("team-recruitment-trigger")) {
+                tab.classList.remove("is-opening");
+                void tab.offsetWidth;
+                tab.classList.add("is-opening");
+                window.setTimeout(() => tab.classList.remove("is-opening"), 720);
+            }
             teamPanels.forEach((panel) => {
-                panel.hidden = panel.dataset.teamPanel !== view;
+                const isJobsPanel = panel.dataset.teamPanel === "jobs";
+                panel.hidden = view === "jobs" ? !isJobsPanel : isJobsPanel;
             });
             if (teamCoreStage) teamCoreStage.scrollTop = 0;
         });
     });
+
+    const recruitmentTrigger = teamCore?.querySelector<HTMLButtonElement>(
+        ".team-recruitment-trigger",
+    );
+    if (recruitmentTrigger) {
+        let recruitmentDragY = 0;
+        recruitmentTrigger.addEventListener("pointerdown", (event) => {
+            recruitmentDragY = event.clientY;
+        });
+        recruitmentTrigger.addEventListener("pointermove", (event) => {
+            if (!event.currentTarget) return;
+            if (event.buttons !== 1) return;
+            const delta = Math.max(0, Math.min(18, event.clientY - recruitmentDragY));
+            recruitmentTrigger.style.transform = `translateY(${delta}px)`;
+        });
+        recruitmentTrigger.addEventListener("pointerup", () => {
+            recruitmentTrigger.style.removeProperty("transform");
+        });
+        recruitmentTrigger.addEventListener("pointercancel", () => {
+            recruitmentTrigger.style.removeProperty("transform");
+        });
+    }
 
     teamCore?.addEventListener("pointerover", (event) => {
         const target = event.target;
@@ -1417,29 +1451,6 @@ const jobGallery = [
         line-height: 1.45;
     }
 
-    .team-core-count {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 4px 9px;
-        border: 1px solid rgba(167, 192, 220, 0.2);
-        border-radius: 999px;
-        background: rgba(7, 13, 24, 0.78);
-        color: rgba(209, 222, 237, 0.8);
-        font: 9px/1.2 "JetBrains Mono", monospace;
-        letter-spacing: 0.035em;
-        -webkit-backdrop-filter: blur(14px);
-        backdrop-filter: blur(14px);
-    }
-
-    .team-core-count i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #55ead3;
-        box-shadow: 0 0 9px rgba(85, 234, 211, 0.82);
-    }
-
     .team-view-switch {
         position: relative;
         isolation: isolate;
@@ -1465,63 +1476,6 @@ const jobGallery = [
         align-items: center;
         gap: 7px;
         pointer-events: auto;
-    }
-
-    .team-sound-toggle {
-        display: inline-flex;
-        min-height: 37px;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 0 9px;
-        border: 1px solid rgba(129, 220, 246, 0.42);
-        border-radius: 9px;
-        background:
-            linear-gradient(118deg, rgba(115, 222, 255, 0.12), transparent 48%, rgba(190, 151, 255, 0.13)),
-            rgba(6, 12, 23, 0.92);
-        box-shadow:
-            inset 0 1px rgba(255, 255, 255, 0.16),
-            inset 0 -1px rgba(136, 168, 215, 0.1),
-            0 7px 20px rgba(0, 0, 0, 0.26);
-        color: #c7f6ff;
-        font: 700 7px/1 "JetBrains Mono", monospace;
-        white-space: nowrap;
-        cursor: pointer;
-        -webkit-backdrop-filter: blur(16px) saturate(135%);
-        backdrop-filter: blur(16px) saturate(135%);
-        transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .team-sound-toggle svg {
-        width: 14px;
-        height: 14px;
-        overflow: visible;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 1.4;
-        filter: drop-shadow(0 0 4px rgba(108, 224, 255, 0.56));
-    }
-
-    .team-sound-toggle:hover,
-    .team-sound-toggle:focus-visible {
-        border-color: rgba(164, 235, 255, 0.8);
-        box-shadow: 0 0 18px rgba(87, 198, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.22);
-        color: #fff;
-        outline: none;
-    }
-
-    .team-sound-toggle.is-muted {
-        border-color: rgba(159, 170, 196, 0.22);
-        background: rgba(16, 20, 31, 0.76);
-        box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
-        color: rgba(190, 202, 220, 0.62);
-    }
-
-    .team-sound-toggle.is-muted svg {
-        filter: none;
-        opacity: 0.7;
     }
 
     .team-view-switch button {
@@ -1594,6 +1548,250 @@ const jobGallery = [
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 13px 14px;
+    }
+
+    .team-recruitment-trigger {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        width: min(280px, 70%);
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 18px auto 0;
+        overflow: visible;
+        border: 1px solid rgba(199, 203, 209, 0.5);
+        border-radius: 999px;
+        background:
+            linear-gradient(112deg, rgba(255, 255, 255, 0.12), transparent 38%, rgba(139, 145, 154, 0.12)),
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+            linear-gradient(145deg, #202226, #090a0c 58%, #181a1e);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 -1px rgba(0, 0, 0, 0.8),
+            0 10px 28px rgba(0, 0, 0, 0.38),
+            0 0 18px rgba(190, 196, 204, 0.08);
+        color: #e5e6e8;
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
+        backdrop-filter: blur(16px) saturate(145%);
+        transition:
+            transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            border-color 220ms ease,
+            box-shadow 220ms ease;
+    }
+
+    .team-recruitment-trigger::before,
+    .team-recruitment-trigger::after {
+        position: absolute;
+        z-index: -1;
+        inset: -8px -14px;
+        border: 1px solid rgba(205, 209, 215, 0.3);
+        border-radius: 999px;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .team-recruitment-trigger:hover,
+    .team-recruitment-trigger:focus-visible {
+        border-color: rgba(235, 237, 240, 0.82);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.3),
+            0 14px 34px rgba(0, 0, 0, 0.42),
+            0 0 26px rgba(210, 215, 222, 0.16);
+        outline: none;
+        transform: translateY(3px);
+    }
+
+    .team-recruitment-trigger:active {
+        transform: translateY(8px) scale(0.985);
+    }
+
+    .team-recruitment-trigger.is-opening::before {
+        animation: team-recruitment-ripple 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .team-recruitment-trigger.is-opening::after {
+        animation: team-recruitment-ripple 620ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .team-recruitment-wave {
+        position: absolute;
+        right: 14%;
+        bottom: -5px;
+        left: 14%;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, transparent, rgba(229, 232, 236, 0.78), rgba(128, 133, 141, 0.7), transparent);
+        filter: blur(2px);
+        opacity: 0.42;
+        transform: scaleX(0.72);
+        transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .team-recruitment-trigger:hover .team-recruitment-wave,
+    .team-recruitment-trigger.is-opening .team-recruitment-wave {
+        opacity: 0.9;
+        transform: scaleX(1);
+    }
+
+    .team-recruitment-label {
+        font: 800 9px/1 "JetBrains Mono", monospace;
+        letter-spacing: 0.11em;
+    }
+
+    .team-recruitment-arrow {
+        display: inline-grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 1px solid rgba(212, 216, 222, 0.28);
+        border-radius: 50%;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(40, 42, 46, 0.55));
+        color: #e1e3e6;
+        font-size: 13px;
+        transition: transform 220ms ease;
+    }
+
+    .team-recruitment-trigger:hover .team-recruitment-arrow,
+    .team-recruitment-trigger.is-opening .team-recruitment-arrow {
+        transform: translateY(4px);
+    }
+
+    .team-core-shell.is-recruiting .team-phase-bar,
+    .team-core-shell.is-recruiting .team-core-heading {
+        max-height: 0;
+        margin: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-14px);
+        pointer-events: none;
+        transition:
+            max-height 420ms cubic-bezier(0.16, 1, 0.3, 1),
+            margin 420ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 260ms ease,
+            transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-core-shell.is-recruiting .team-core-panel[data-team-panel="grid"] {
+        margin-top: 0;
+        animation: team-characters-enter 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .team-core-shell.is-recruiting .team-member-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .team-core-shell.is-recruiting .team-recruitment-trigger {
+        display: none;
+    }
+
+    .team-core-shell.is-recruiting .team-member-card {
+        min-height: 104px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 5px;
+        text-align: center;
+    }
+
+    .team-core-shell.is-recruiting .team-card-top {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .team-core-shell.is-recruiting .team-avatar {
+        flex-basis: 58px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .team-core-shell.is-recruiting .team-card-identity {
+        width: 100%;
+        flex: none;
+        align-items: center;
+    }
+
+    .team-core-shell.is-recruiting .team-card-identity strong {
+        font-size: 10px;
+    }
+
+    .team-core-shell.is-recruiting .team-card-title,
+    .team-core-shell.is-recruiting .team-badges,
+    .team-core-shell.is-recruiting .team-card-sparkline,
+    .team-core-shell.is-recruiting .team-card-focus,
+    .team-core-shell.is-recruiting .team-card-summary {
+        display: none;
+    }
+
+    .team-core-shell.is-recruiting .team-jobs-panel {
+        margin-top: 18px;
+        max-height: calc(100% - 124px);
+        animation: team-recruitment-rise 820ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .team-core-shell.is-recruiting .team-job-card {
+        animation: team-recruitment-card-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .team-core-shell.is-recruiting .team-job-card:nth-child(2) {
+        animation-delay: 130ms;
+    }
+
+    .team-core-shell.is-recruiting .team-job-card:nth-child(3) {
+        animation-delay: 260ms;
+    }
+
+    @keyframes team-characters-enter {
+        from {
+            opacity: 0;
+            transform: translateY(-28px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes team-recruitment-rise {
+        from {
+            opacity: 0;
+            transform: translateY(110%);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes team-recruitment-card-rise {
+        from {
+            opacity: 0;
+            transform: translateY(44px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes team-recruitment-ripple {
+        0% {
+            opacity: 0.75;
+            transform: scale(0.78, 0.72) translateY(-4px);
+        }
+        55% {
+            opacity: 0.48;
+            transform: scale(1.08, 1.28) translateY(8px);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(1.18, 1.8) translateY(24px);
+        }
     }
 
     .team-member-card {
@@ -1825,29 +2023,82 @@ const jobGallery = [
         scrollbar-color: rgba(105, 160, 205, 0.45) rgba(255, 255, 255, 0.04);
     }
 
+    .team-recruitment-backbar {
+        display: flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 9px;
+    }
+
+    .team-recruitment-back {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-items: center;
+        padding: 0;
+        border: 1px solid rgba(199, 203, 209, 0.5);
+        border-radius: 999px;
+        background:
+            linear-gradient(112deg, rgba(255, 255, 255, 0.12), transparent 38%, rgba(139, 145, 154, 0.12)),
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+            linear-gradient(145deg, #202226, #090a0c 58%, #181a1e);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 -1px rgba(0, 0, 0, 0.8),
+            0 0 18px rgba(190, 196, 204, 0.08);
+        color: #e5e6e8;
+        font: 700 17px/1 "JetBrains Mono", monospace;
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
+        backdrop-filter: blur(16px) saturate(145%);
+        transition:
+            border-color 180ms ease,
+            background 180ms ease,
+            box-shadow 180ms ease,
+            transform 180ms ease;
+    }
+
+    .team-recruitment-back:hover,
+    .team-recruitment-back:focus-visible {
+        border-color: rgba(235, 237, 240, 0.82);
+        background:
+            linear-gradient(112deg, rgba(255, 255, 255, 0.18), transparent 38%, rgba(169, 175, 183, 0.18)),
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
+            linear-gradient(145deg, #292b30, #101113 58%, #222429);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.32),
+            0 0 24px rgba(210, 215, 222, 0.16);
+        outline: none;
+        transform: translateY(-2px);
+    }
+
     .team-open-roles {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
-        gap: 8px;
+        gap: 14px;
     }
 
     .team-job-card {
         position: relative;
         display: flex;
         min-width: 0;
+        min-height: 190px;
         flex-direction: column;
-        padding: 10px 11px;
-        border: 1px solid rgba(169, 198, 232, 0.27);
-        border-top-color: color-mix(in srgb, var(--job-accent) 58%, rgba(143, 172, 206, 0.18));
-        border-radius: 13px;
+        padding: 38px 22px 20px;
+        border: 1px solid rgba(190, 195, 202, 0.22);
+        border-top-color: rgba(220, 223, 227, 0.38);
+        border-radius: 22px;
         background:
-            linear-gradient(115deg, rgba(220, 246, 255, 0.045), transparent 29%, transparent 67%, rgba(195, 161, 255, 0.045)),
-            linear-gradient(145deg, rgba(9, 17, 30, 0.96), rgba(5, 10, 19, 0.96));
+            radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, 0.055), transparent 48%),
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 5px),
+            linear-gradient(145deg, #1b1c1f, #090a0b 58%, #151619);
         box-shadow:
-            inset 0 1px rgba(255, 255, 255, 0.13),
-            inset 0 -1px rgba(116, 146, 193, 0.08),
-            0 10px 24px rgba(0, 0, 0, 0.23);
+            inset 0 1px rgba(255, 255, 255, 0.14),
+            inset 0 -1px rgba(0, 0, 0, 0.72),
+            0 14px 34px rgba(0, 0, 0, 0.28);
         color: inherit;
         font: inherit;
         text-align: left;
@@ -1861,25 +2112,26 @@ const jobGallery = [
     }
 
     .team-job-card:hover {
-        border-color: color-mix(in srgb, var(--job-accent) 50%, rgba(226, 241, 255, 0.4));
+        border-color: rgba(231, 233, 236, 0.54);
         box-shadow:
-            inset 0 1px rgba(255, 255, 255, 0.18),
-            0 0 22px color-mix(in srgb, var(--job-accent) 10%, transparent),
-            0 16px 36px rgba(0, 0, 0, 0.32);
+            inset 0 1px rgba(255, 255, 255, 0.2),
+            0 0 24px rgba(210, 215, 222, 0.08),
+            0 18px 40px rgba(0, 0, 0, 0.36);
         transform: translateY(-2px);
     }
 
     .team-job-card:focus-visible {
-        outline: 2px solid color-mix(in srgb, var(--job-accent) 76%, white);
+        outline: 2px solid rgba(225, 228, 232, 0.82);
         outline-offset: 2px;
     }
 
     .team-job-meta {
         display: flex;
+        min-height: 26px;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 7px;
-        margin-bottom: 6px;
+        margin-bottom: 10px;
     }
 
     .team-job-code,
@@ -1890,27 +2142,41 @@ const jobGallery = [
     }
 
     .team-job-code {
-        color: var(--job-accent);
-        font: 700 7px/1.2 "JetBrains Mono", monospace;
-        letter-spacing: 0.06em;
+        position: absolute;
+        top: 0;
+        left: 22px;
+        display: flex;
+        min-height: 26px;
+        align-items: center;
+        padding: 0 13px;
+        border: 1px solid rgba(207, 210, 215, 0.28);
+        border-bottom: 0;
+        border-radius: 13px 13px 0 0;
+        background:
+            linear-gradient(110deg, rgba(255, 255, 255, 0.1), rgba(110, 114, 121, 0.08)),
+            linear-gradient(145deg, #292b2f, #141517);
+        color: rgba(232, 233, 235, 0.78);
+        font: 600 9px/1.2 "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
     }
 
     .team-job-milestone {
-        padding: 3px 6px;
-        border: 1px solid color-mix(in srgb, var(--job-accent) 24%, rgba(165, 190, 221, 0.12));
+        padding: 5px 9px;
+        border: 1px solid rgba(202, 206, 212, 0.2);
         border-radius: 999px;
-        background: color-mix(in srgb, var(--job-accent) 7%, rgba(4, 10, 19, 0.7));
-        color: rgba(212, 228, 245, 0.74);
-        font: 6px/1.1 "JetBrains Mono", monospace;
+        background: rgba(255, 255, 255, 0.035);
+        color: rgba(232, 233, 235, 0.74);
+        font: 10px/1.1 "JetBrains Mono", monospace;
     }
 
     .team-job-title {
         display: -webkit-box;
         overflow: hidden;
-        color: #f2f6fb;
-        font-size: 9px;
-        font-weight: 720;
-        line-height: 1.35;
+        color: #f5f5f6;
+        font-size: clamp(17px, 1.55vw, 21px);
+        font-weight: 650;
+        line-height: 1.28;
+        letter-spacing: -0.025em;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
     }
@@ -1918,23 +2184,23 @@ const jobGallery = [
     .team-job-card p,
     .team-job-info p {
         margin: 0;
-        color: rgba(192, 210, 230, 0.69);
-        font-size: 8px;
-        line-height: 1.45;
+        color: rgba(224, 225, 227, 0.72);
+        font-size: 13px;
+        line-height: 1.5;
     }
 
     .team-job-subtitle {
-        color: color-mix(in srgb, var(--job-accent) 78%, #edf5ff) !important;
-        font-size: 7px !important;
+        color: rgba(212, 214, 217, 0.68) !important;
+        font-size: 10px !important;
         letter-spacing: 0.025em;
     }
 
     .team-job-summary {
         display: -webkit-box;
-        min-height: 23px;
-        margin-top: 5px !important;
+        min-height: 0;
+        margin-top: 9px !important;
         overflow: hidden;
-        color: rgba(209, 222, 237, 0.82) !important;
+        color: rgba(224, 225, 227, 0.78) !important;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
     }
@@ -1957,17 +2223,17 @@ const jobGallery = [
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 7px;
-        padding-top: 6px;
-        border-top: 1px solid rgba(156, 184, 215, 0.12);
-        color: rgba(212, 229, 246, 0.72);
-        font: 700 6px/1.2 "JetBrains Mono", monospace;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid rgba(190, 195, 202, 0.12);
+        color: rgba(220, 223, 227, 0.58);
+        font: 600 9px/1.2 "JetBrains Mono", monospace;
         letter-spacing: 0.08em;
     }
 
     .team-job-open-label span {
-        color: var(--job-accent);
-        font-size: 10px;
+        color: rgba(228, 230, 233, 0.84);
+        font-size: 14px;
         transition: transform 180ms ease;
     }
 
@@ -1985,7 +2251,7 @@ const jobGallery = [
         inset: 0;
         display: grid;
         place-items: center;
-        padding: 8px clamp(12px, 3vw, 36px);
+        padding: 16px clamp(16px, 3vw, 40px);
         color: #edf3fa;
         font-family: Inter, system-ui, sans-serif;
     }
@@ -1994,34 +2260,57 @@ const jobGallery = [
         position: absolute;
         inset: 0;
         border: 0;
-        background: rgba(1, 4, 10, 0.78);
-        backdrop-filter: blur(8px);
+        background: rgba(2, 4, 8, 0.5);
+        -webkit-backdrop-filter: blur(10px) saturate(140%);
+        backdrop-filter: blur(10px) saturate(140%);
         cursor: pointer;
     }
 
     .team-job-dialog-panel {
         position: relative;
         isolation: isolate;
-        width: min(1400px, 100%);
-        height: min(780px, calc(100dvh - 16px));
+        width: min(1500px, 100%);
+        height: min(860px, calc(100dvh - 32px));
         overflow: hidden;
-        border: 1px solid rgba(177, 209, 239, 0.33);
-        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 30px;
         background:
-            radial-gradient(ellipse at 12% 0%, rgba(55, 155, 211, 0.14), transparent 42%),
-            linear-gradient(145deg, rgba(12, 21, 36, 0.99), rgba(5, 9, 18, 0.99) 60%, rgba(13, 10, 27, 0.99));
+            radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.08), transparent 34%),
+            linear-gradient(145deg, rgba(28, 30, 34, 0.22), rgba(5, 6, 8, 0.1) 52%, rgba(24, 25, 29, 0.2)),
+            rgba(5, 6, 8, 0.3);
         box-shadow:
-            0 32px 100px rgba(0, 0, 0, 0.64),
-            inset 0 1px rgba(255, 255, 255, 0.13);
+            0 32px 100px rgba(0, 0, 0, 0.48),
+            inset 0 1px 0 rgba(255, 255, 255, 0.34),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+            inset 1px 0 0 rgba(255, 255, 255, 0.1),
+            0 0 34px rgba(255, 255, 255, 0.035);
+        -webkit-backdrop-filter: blur(22px) saturate(165%) contrast(1.12);
+        backdrop-filter: blur(22px) saturate(165%) contrast(1.12);
         outline: none;
     }
 
     .team-job-dialog-panel::before {
         position: absolute;
         z-index: 2;
-        inset: 0 0 auto;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(103, 222, 255, 0.78), rgba(244, 250, 255, 0.66), rgba(180, 143, 255, 0.7), transparent);
+        inset: 0;
+        border-radius: inherit;
+        background:
+            linear-gradient(112deg, rgba(255, 255, 255, 0.2), transparent 12%, transparent 82%, rgba(255, 255, 255, 0.06)),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 8%);
+        mix-blend-mode: screen;
+        opacity: 0.32;
+        content: "";
+        pointer-events: none;
+    }
+
+    .team-job-dialog-panel::after {
+        position: absolute;
+        z-index: 0;
+        inset: 1px;
+        border-radius: inherit;
+        background:
+            radial-gradient(ellipse at 12% 2%, rgba(255, 255, 255, 0.07), transparent 24%),
+            linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 34%, rgba(255, 255, 255, 0.015));
         content: "";
         pointer-events: none;
     }
@@ -2032,10 +2321,16 @@ const jobGallery = [
         height: 100%;
     }
 
+    .team-job-dialog-content {
+        position: relative;
+        z-index: 1;
+    }
+
     .team-job-dialog-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 0;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 14px;
+        padding: 14px;
     }
 
     .team-job-gallery {
@@ -2045,9 +2340,19 @@ const jobGallery = [
         min-width: 0;
         min-height: 0;
         grid-template-rows: minmax(0, 1fr);
-        padding: 0;
+        padding: 10px;
         overflow: hidden;
-        border-left: 1px solid rgba(154, 187, 223, 0.17);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 24px;
+        background:
+            linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 55%, rgba(255, 255, 255, 0.04)),
+            rgba(5, 7, 10, 0.16);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.26),
+            inset 1px 0 rgba(255, 255, 255, 0.08),
+            0 12px 32px rgba(0, 0, 0, 0.18);
+        -webkit-backdrop-filter: blur(18px) saturate(185%);
+        backdrop-filter: blur(18px) saturate(185%);
     }
 
     .team-job-gallery-track {
@@ -2057,12 +2362,12 @@ const jobGallery = [
         min-height: 0;
         grid-auto-rows: max-content;
         justify-items: stretch;
-        gap: 12px;
+        gap: 16px;
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
         touch-action: pan-y;
-        scrollbar-color: rgba(105, 160, 205, 0.5) rgba(255, 255, 255, 0.04);
+        scrollbar-color: rgba(255, 255, 255, 0.32) rgba(255, 255, 255, 0.04);
         scrollbar-width: thin;
     }
 
@@ -2077,12 +2382,17 @@ const jobGallery = [
         margin: 0;
         overflow: hidden;
         place-items: center;
-        border: 1px solid rgba(170, 206, 238, 0.24);
-        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 18px;
         background:
-            radial-gradient(ellipse at 50% 45%, rgba(58, 109, 165, 0.15), transparent 58%),
-            rgba(1, 5, 12, 0.86);
-        box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 18px 44px rgba(0, 0, 0, 0.28);
+            radial-gradient(ellipse at 50% 3%, rgba(255, 255, 255, 0.08), transparent 42%),
+            rgba(4, 6, 9, 0.08);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.28),
+            inset 1px 0 rgba(255, 255, 255, 0.08),
+            0 18px 44px rgba(0, 0, 0, 0.18);
+        -webkit-backdrop-filter: blur(12px) saturate(180%);
+        backdrop-filter: blur(12px) saturate(180%);
     }
 
     .team-job-gallery-slide::after {
@@ -2111,48 +2421,55 @@ const jobGallery = [
         top: 15px;
         left: 16px;
         padding: 6px 8px;
-        border: 1px solid rgba(190, 216, 242, 0.2);
-        border-radius: 6px;
-        background: rgba(5, 10, 19, 0.58);
-        color: rgba(220, 237, 252, 0.88);
-        font: 700 8px/1.2 "JetBrains Mono", monospace;
-        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 999px;
+        background: rgba(8, 9, 11, 0.32);
+        color: rgba(255, 255, 255, 0.9);
+        font: 650 10px/1.2 "JetBrains Mono", monospace;
+        -webkit-backdrop-filter: blur(12px) saturate(190%);
+        backdrop-filter: blur(12px) saturate(190%);
     }
 
     .team-job-gallery-caption {
         bottom: 16px;
         left: 17px;
         margin: 0;
-        color: rgba(232, 243, 255, 0.92);
-        font: 700 9px/1.3 "JetBrains Mono", monospace;
+        color: rgba(255, 255, 255, 0.96);
+        font: 650 11px/1.4 "JetBrains Mono", monospace;
         letter-spacing: 0.1em;
         text-shadow: 0 2px 10px #000;
     }
 
     .team-job-gallery-track:focus-visible {
-        outline: 2px solid color-mix(in srgb, var(--job-accent) 76%, white);
+        outline: 2px solid rgba(255, 255, 255, 0.76);
         outline-offset: 3px;
     }
 
     .team-job-close {
         display: grid;
-        width: 31px;
-        height: 31px;
+        width: 40px;
+        height: 40px;
         place-items: center;
-        border: 1px solid rgba(181, 211, 240, 0.34);
-        border-radius: 9px;
-        background: rgba(8, 16, 29, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 14px;
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.025) 48%, rgba(255, 255, 255, 0.08)),
+            rgba(8, 9, 11, 0.24);
         color: #edf8ff;
         font-size: 16px;
         cursor: pointer;
-        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(14px) saturate(190%);
+        backdrop-filter: blur(14px) saturate(190%);
         transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
     }
 
     .team-job-close:hover,
     .team-job-close:focus-visible {
-        border-color: color-mix(in srgb, var(--job-accent) 70%, white);
-        background: color-mix(in srgb, var(--job-accent) 20%, rgba(8, 16, 29, 0.9));
+        border-color: rgba(255, 255, 255, 0.8);
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06) 52%, rgba(255, 255, 255, 0.14)),
+            rgba(8, 9, 11, 0.26);
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.1), inset 0 1px rgba(255, 255, 255, 0.36);
         outline: none;
     }
 
@@ -2163,11 +2480,20 @@ const jobGallery = [
         min-width: 0;
         min-height: 0;
         flex-direction: column;
-        padding: 20px 21px 16px;
-        border-right: 1px solid rgba(154, 187, 223, 0.17);
+        padding: 26px 30px 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 24px;
         background:
-            radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--job-accent) 9%, transparent), transparent 46%),
-            rgba(6, 11, 20, 0.4);
+            radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.07), transparent 42%),
+            linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.008) 54%, rgba(255, 255, 255, 0.03)),
+            rgba(4, 6, 9, 0.14);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.24),
+            inset 1px 0 rgba(255, 255, 255, 0.07),
+            0 12px 32px rgba(0, 0, 0, 0.14);
+        -webkit-backdrop-filter: blur(18px) saturate(185%);
+        backdrop-filter: blur(18px) saturate(185%);
     }
 
     .team-job-info-header {
@@ -2181,13 +2507,32 @@ const jobGallery = [
     .team-job-info-header > div {
         display: grid;
         justify-items: start;
-        gap: 7px;
+        gap: 9px;
+    }
+
+    .team-job-info .team-job-code {
+        position: static;
+        min-height: 30px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.015));
+        color: rgba(241, 243, 246, 0.88);
+        font-size: 10px;
+    }
+
+    .team-job-info .team-job-milestone {
+        padding: 6px 10px;
+        border-color: rgba(255, 255, 255, 0.18);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.012));
+        color: rgba(224, 227, 232, 0.76);
+        font-size: 10px;
     }
 
     .team-job-close {
         flex: 0 0 auto;
-        width: 31px;
-        height: 31px;
+        width: 40px;
+        height: 40px;
         font-size: 20px;
     }
 
@@ -2195,16 +2540,16 @@ const jobGallery = [
         min-height: 0;
         flex: 1 1 auto;
         overflow: auto;
-        padding: 22px 2px 18px 0;
+        padding: 22px 8px 22px 0;
         overscroll-behavior: contain;
-        scrollbar-color: rgba(105, 160, 205, 0.45) rgba(255, 255, 255, 0.04);
+        scrollbar-color: rgba(255, 255, 255, 0.32) rgba(255, 255, 255, 0.04);
         scrollbar-width: thin;
     }
 
     .team-job-info-scroll h2 {
         margin: 8px 0 10px;
         color: #f2f6fb;
-        font-size: clamp(17px, 1.55vw, 22px);
+        font-size: clamp(24px, 2vw, 32px);
         font-weight: 740;
         line-height: 1.25;
         letter-spacing: -0.02em;
@@ -2212,34 +2557,41 @@ const jobGallery = [
 
     .team-job-info .team-job-subtitle {
         margin-top: 12px;
-        font-size: 8px !important;
+        color: rgba(219, 223, 230, 0.78) !important;
+        font-size: 12px !important;
     }
 
     .team-job-dialog-summary {
-        color: rgba(215, 228, 243, 0.82) !important;
-        font-size: 10px !important;
-        line-height: 1.6 !important;
+        color: rgba(239, 240, 243, 0.84) !important;
+        font-size: 15px !important;
+        line-height: 1.65 !important;
     }
 
     .team-job-compensation {
         margin-top: 16px;
-        padding: 11px 12px;
-        border: 1px solid color-mix(in srgb, var(--job-accent) 24%, rgba(149, 184, 220, 0.12));
-        border-radius: 10px;
-        background: color-mix(in srgb, var(--job-accent) 5%, rgba(3, 9, 18, 0.7));
+        padding: 16px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 16px;
+        background:
+            linear-gradient(125deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.012)),
+            rgba(4, 5, 7, 0.12);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.22);
+        -webkit-backdrop-filter: blur(14px) saturate(185%);
+        backdrop-filter: blur(14px) saturate(185%);
     }
 
     .team-job-compensation > span {
         display: block;
         margin-bottom: 6px;
-        color: rgba(153, 181, 211, 0.58);
-        font: 700 7px/1.2 "JetBrains Mono", monospace;
+        color: rgba(223, 226, 232, 0.7);
+        font: 650 10px/1.3 "JetBrains Mono", monospace;
         letter-spacing: 0.06em;
     }
 
     .team-job-info .team-job-compensation p {
         color: rgba(230, 240, 251, 0.9);
-        font-size: 9px;
+        font-size: 14px;
+        line-height: 1.55;
         font-weight: 580;
     }
 
@@ -2249,8 +2601,8 @@ const jobGallery = [
 
     .team-job-detail-content h3 {
         margin: 16px 0 7px;
-        color: var(--job-accent);
-        font: 700 8px/1.3 "JetBrains Mono", monospace;
+        color: rgba(235, 237, 241, 0.82);
+        font: 650 11px/1.4 "JetBrains Mono", monospace;
         letter-spacing: 0.07em;
     }
 
@@ -2260,41 +2612,43 @@ const jobGallery = [
         margin: 0;
         padding-left: 16px;
         color: rgba(215, 225, 238, 0.83);
-        font-size: 9px;
-        line-height: 1.55;
+        font-size: 14px;
+        line-height: 1.65;
     }
 
     .team-job-detail-content li::marker {
-        color: var(--job-accent);
+        color: rgba(231, 233, 237, 0.82);
     }
 
     .team-job-detail-content > p {
-        color: rgba(205, 220, 237, 0.78);
-        font-size: 9px;
-        line-height: 1.55;
+        color: rgba(231, 233, 237, 0.82);
+        font-size: 14px;
+        line-height: 1.65;
     }
 
     .team-job-dialog-footer {
         display: grid;
         flex: 0 0 auto;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
-        padding-top: 12px;
-        border-top: 1px solid rgba(156, 184, 215, 0.13);
+        gap: 10px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .team-job-contact {
         display: flex;
-        min-height: 36px;
+        min-height: 48px;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        padding: 7px 6px;
-        border: 1px solid color-mix(in srgb, var(--job-accent) 30%, rgba(164, 192, 222, 0.16));
-        border-radius: 8px;
-        background: color-mix(in srgb, var(--job-accent) 8%, rgba(4, 10, 19, 0.82));
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 14px;
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.07)),
+            rgba(5, 6, 8, 0.24);
         color: rgba(230, 243, 255, 0.88);
-        font: 700 7px/1.2 "JetBrains Mono", monospace;
+        font: 650 11px/1.3 "JetBrains Mono", monospace;
         letter-spacing: 0.015em;
         text-align: center;
         text-decoration: none;
@@ -2303,28 +2657,32 @@ const jobGallery = [
             background 220ms ease,
             box-shadow 220ms ease,
             color 220ms ease;
+        -webkit-backdrop-filter: blur(16px) saturate(185%);
+        backdrop-filter: blur(16px) saturate(185%);
     }
 
     .team-job-contact span {
-        color: var(--job-accent);
+        color: #d9dce0;
         font-size: 9px;
     }
 
     .team-job-contact:hover,
     .team-job-contact:focus-visible {
-        border-color: color-mix(in srgb, var(--job-accent) 64%, white);
-        background: color-mix(in srgb, var(--job-accent) 16%, rgba(4, 10, 19, 0.9));
-        box-shadow: 0 0 16px color-mix(in srgb, var(--job-accent) 17%, transparent);
+        border-color: rgba(255, 255, 255, 0.78);
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.045) 52%, rgba(255, 255, 255, 0.12)),
+            rgba(5, 6, 8, 0.24);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.09), inset 0 1px rgba(255, 255, 255, 0.3);
         color: #fff;
         outline: none;
     }
 
     .team-jobs-copy-status {
         grid-column: 1 / -1;
-        min-height: 14px;
+        min-height: 18px;
         margin: 0 2px;
-        color: #85ead5;
-        font-size: 8px;
+        color: rgba(236, 238, 242, 0.86);
+        font-size: 11px;
         line-height: 1.4;
     }
 
@@ -2882,7 +3240,7 @@ const jobGallery = [
         }
 
         .team-job-dialog-layout {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
         }
     }
 
@@ -2894,12 +3252,14 @@ const jobGallery = [
         .team-job-dialog-panel {
             width: min(620px, 100%);
             height: calc(100dvh - 20px);
-            border-radius: 14px;
+            border-radius: 24px;
         }
 
         .team-job-dialog-layout {
             grid-template-columns: minmax(0, 1fr);
             grid-template-rows: minmax(0, 1.1fr) minmax(190px, 0.9fr);
+            gap: 10px;
+            padding: 10px;
             overflow: hidden;
         }
 
@@ -2907,21 +3267,18 @@ const jobGallery = [
             grid-column: 1;
             grid-row: 2;
             padding: 10px 11px 11px;
-            border-top: 1px solid rgba(154, 187, 223, 0.17);
-            border-left: 0;
         }
 
         .team-job-gallery-caption {
             bottom: 14px;
             left: 14px;
-            font-size: 7px;
+            font-size: 10px;
         }
 
         .team-job-info {
             grid-column: 1;
             grid-row: 1;
-            padding: 12px 15px 11px;
-            border-right: 0;
+            padding: 18px 20px 16px;
         }
 
         .team-job-info-scroll {
@@ -2935,12 +3292,12 @@ const jobGallery = [
 
         .team-job-info-scroll h2 {
             margin: 5px 0 7px;
-            font-size: 16px;
+            font-size: 22px;
         }
 
         .team-job-compensation {
             margin-top: 10px;
-            padding: 8px 10px;
+            padding: 12px 14px;
         }
 
         .team-job-detail-content {
@@ -3039,6 +3396,29 @@ const jobGallery = [
             gap: 8px;
         }
 
+        .team-core-shell.is-recruiting .team-member-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .team-core-shell.is-recruiting .team-member-card {
+            min-height: 92px;
+        }
+
+        .team-core-shell.is-recruiting .team-avatar {
+            flex-basis: 48px;
+            width: 48px;
+            height: 48px;
+        }
+
+        .team-core-shell.is-recruiting .team-open-roles {
+            grid-template-columns: 1fr;
+        }
+
+        .team-recruitment-trigger {
+            width: min(220px, 82%);
+            min-height: 42px;
+        }
+
         .team-member-card {
             min-height: 0;
             padding: 11px;
@@ -3053,7 +3433,8 @@ const jobGallery = [
         }
 
         .team-job-card {
-            padding: 10px 11px;
+            min-height: 150px;
+            padding: 38px 16px 16px;
         }
 
         .team-job-summary {
@@ -3101,19 +3482,6 @@ const jobGallery = [
             inset 0 -1px rgba(133, 173, 216, 0.12);
         -webkit-backdrop-filter: blur(20px) saturate(155%);
         backdrop-filter: blur(20px) saturate(155%);
-    }
-
-    .team-core-count,
-    .team-sound-toggle {
-        border-color: rgba(224, 224, 224, 0.24);
-        background:
-            linear-gradient(120deg, rgba(255, 255, 255, 0.055), transparent 48%, rgba(255, 255, 255, 0.025)),
-            rgba(8, 8, 8, 0.82);
-        box-shadow:
-            inset 0 1px rgba(255, 255, 255, 0.17),
-            0 8px 22px rgba(0, 0, 0, 0.24);
-        -webkit-backdrop-filter: blur(16px) saturate(150%);
-        backdrop-filter: blur(16px) saturate(150%);
     }
 
     .team-member-card {
@@ -3175,93 +3543,267 @@ const jobGallery = [
             0 12px 36px rgba(0, 0, 0, 0.3);
     }
 
-    .team-job-card {
-        overflow: hidden;
-        border: 1px solid transparent;
-        border-radius: 28px;
-        background:
-            radial-gradient(ellipse at 0% 0%, rgba(255, 255, 255, 0.04), transparent 54%),
-            linear-gradient(115deg, rgba(255, 255, 255, 0.035), transparent 33%, transparent 68%, rgba(255, 255, 255, 0.025)),
-            linear-gradient(145deg, rgba(24, 24, 24, 0.88), rgba(5, 5, 5, 0.92));
-        box-shadow:
-            inset 0 0 0 1px rgba(1, 4, 10, 0.56),
-            inset 0 2px 4px rgba(255, 255, 255, 0.32),
-            inset 0 6px 14px rgba(0, 0, 0, 0.58),
-            inset 0 -2px 6px rgba(255, 255, 255, 0.14),
-            inset 0 8px 20px rgba(255, 255, 255, 0.055),
-            inset 0 0 18px rgba(0, 0, 0, 0.46),
-            0 12px 28px rgba(0, 0, 0, 0.27);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
-        backdrop-filter: url(#liquid-refraction-filter) blur(12px) saturate(160%);
+    .team-core-shell.is-recruiting .team-jobs-panel {
+        padding: 20px clamp(16px, 3vw, 34px) 28px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: #f5f5f6;
+        scrollbar-color: rgba(220, 223, 227, 0.36) transparent;
     }
 
-    .team-job-card > * {
-        position: relative;
-        z-index: 1;
+    .team-core-shell.is-recruiting .team-open-roles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .team-job-card {
+        display: grid;
+        grid-template-rows: 150px auto;
+        justify-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 390px;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: #17171a;
+        text-align: center;
+        cursor: pointer;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .team-job-card:hover,
+    .team-job-card:focus-visible {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        outline: none;
+        transform: translateY(-5px);
     }
 
     .team-job-card::before,
     .team-job-card::after {
+        display: none;
+    }
+
+    .team-job-folder-art {
+        position: relative;
+        display: block;
+        width: min(100%, 360px);
+        height: 150px;
+        perspective: 800px;
+    }
+
+    .team-job-photo-stack,
+    .team-job-photo {
         position: absolute;
-        z-index: 0;
+        display: block;
+    }
+
+    .team-job-photo-stack {
+        inset: 0;
+    }
+
+    .team-job-photo {
+        top: 6%;
+        width: 29%;
+        height: 62%;
+        border: 5px solid rgba(255, 255, 255, 0.96);
+        border-radius: 15px;
+        background-color: #e5e5e7;
+        background-image: url("/assets/team-members-lineup.png?v=20261231");
+        background-repeat: no-repeat;
+        background-position: var(--job-photo-position) 33%;
+        background-size: 900% auto;
+        box-shadow:
+            0 5px 14px rgba(20, 20, 24, 0.18),
+            inset 0 0 0 1px rgba(20, 20, 24, 0.08);
+        transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .team-job-photo--left {
+        left: 17%;
+        transform: rotate(-11deg) translateY(12px);
+    }
+
+    .team-job-photo--center {
+        left: 35.5%;
+        top: 0;
+        z-index: 1;
+        transform: rotate(1deg);
+    }
+
+    .team-job-photo--right {
+        right: 16%;
+        transform: rotate(10deg) translateY(12px);
+    }
+
+    .team-job-folder-tab,
+    .team-job-folder-body {
+        position: absolute;
+        display: block;
+        border: 1px solid rgba(255, 255, 255, 0.66);
+        background:
+            linear-gradient(125deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.17) 46%, rgba(220, 226, 240, 0.24)),
+            rgba(230, 234, 244, 0.14);
+        box-shadow:
+            inset 0 1px rgba(255, 255, 255, 0.72),
+            inset 0 -1px rgba(255, 255, 255, 0.12),
+            0 14px 34px rgba(0, 0, 0, 0.2);
+        -webkit-backdrop-filter: blur(18px) saturate(165%);
+        backdrop-filter: blur(18px) saturate(165%);
+    }
+
+    .team-job-folder-tab {
+        top: 27%;
+        left: 13%;
+        width: 43%;
+        height: 24%;
+        border-bottom: 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .team-job-folder-body {
+        z-index: 2;
+        inset: 40% 10% 2%;
+        overflow: hidden;
+        border-radius: 22px 22px 20px 20px;
+        background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.18) 55%, rgba(220, 226, 240, 0.25)),
+            rgba(226, 231, 242, 0.14);
+        box-shadow:
+            inset 0 2px rgba(255, 255, 255, 0.78),
+            inset 0 -3px 8px rgba(255, 255, 255, 0.12),
+            0 14px 28px rgba(0, 0, 0, 0.2);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        backdrop-filter: blur(20px) saturate(170%);
+        transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .team-job-folder-body::after {
+        position: absolute;
+        inset: 0;
         border-radius: inherit;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0.32), transparent 45%, rgba(255, 255, 255, 0.08));
         content: "";
         pointer-events: none;
     }
 
-    .team-job-card::before {
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.86),
-            rgba(235, 235, 235, 0.45) 16%,
-            transparent 38%,
-            transparent 66%,
-            rgba(190, 190, 190, 0.26) 88%,
-            rgba(255, 255, 255, 0.66)
-        );
-        opacity: 0.9;
-        filter: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
+    .team-job-folder-mark {
+        position: absolute;
+        z-index: 1;
+        top: 25%;
+        left: 15%;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 4px solid #fff;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #f6f6f8, #dedee3);
+        box-shadow: 0 3px 9px rgba(20, 20, 24, 0.16);
+        color: #4a4a50;
+        font: 600 23px/1 system-ui, sans-serif;
+        transform: rotate(-8deg);
     }
 
-    .team-job-card::after {
-        top: -75%;
-        left: -40%;
-        width: 28%;
-        height: 250%;
-        background: linear-gradient(90deg, transparent, rgba(206, 240, 255, 0.22), rgba(255, 255, 255, 0.06), transparent);
-        opacity: 0.28;
-        transform: rotate(17deg);
-        transition: left 680ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 250ms ease;
+    .team-job-pending-label {
+        position: absolute;
+        z-index: 1;
+        right: 9%;
+        bottom: 25%;
+        padding: 7px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 999px;
+        background: rgba(28, 29, 33, 0.48);
+        box-shadow: inset 0 1px rgba(255, 255, 255, 0.26);
+        color: rgba(255, 255, 255, 0.94);
+        font: 650 8px/1 system-ui, sans-serif;
+        letter-spacing: 0.035em;
+        -webkit-backdrop-filter: blur(12px) saturate(145%);
+        backdrop-filter: blur(12px) saturate(145%);
     }
 
-    .team-job-card:hover::after,
-    .team-job-card:focus-visible::after {
-        left: 112%;
-        opacity: 0.72;
+    .team-job-card:disabled,
+    .team-job-card:disabled:hover {
+        cursor: default;
+        transform: none;
     }
 
-    .team-job-card:hover {
-        border-color: transparent;
-        box-shadow:
-            inset 0 0 0 1px rgba(1, 4, 10, 0.52),
-            inset 0 2px 4px rgba(255, 255, 255, 0.36),
-            inset 0 6px 14px rgba(0, 0, 0, 0.54),
-            inset 0 -2px 6px rgba(255, 255, 255, 0.18),
-            inset 0 8px 20px rgba(255, 255, 255, 0.07),
-            inset 0 0 18px rgba(0, 0, 0, 0.4),
-            0 0 20px rgba(255, 255, 255, 0.06),
-            0 16px 36px rgba(0, 0, 0, 0.34);
+    .team-job-card:disabled:hover .team-job-photo--left {
+        transform: rotate(-11deg) translateY(12px);
     }
 
-    .team-job-card:focus-visible {
-        border-color: transparent;
+    .team-job-card:disabled:hover .team-job-photo--right {
+        transform: rotate(10deg) translateY(12px);
+    }
+
+    .team-job-card:disabled:hover .team-job-folder-body {
+        transform: none;
+    }
+
+    .team-job-card:hover .team-job-photo--left {
+        transform: rotate(-15deg) translate(-3px, 7px);
+    }
+
+    .team-job-card:hover .team-job-photo--right {
+        transform: rotate(14deg) translate(3px, 7px);
+    }
+
+    .team-job-card:hover .team-job-folder-body {
+        transform: translateY(3px);
+    }
+
+    .team-job-title {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        color: #f4f5f7;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.56);
+        font: 600 15px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: -0.035em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1050px) {
+        .team-core-shell.is-recruiting .team-open-roles {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 900px) {
+        .team-core-shell.is-recruiting .team-open-roles {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .team-core-shell.is-recruiting .team-jobs-panel {
+            padding: 16px 12px 22px;
+            border-radius: 22px;
+        }
+
+        .team-job-card {
+            grid-template-rows: 168px auto;
+        }
+
+        .team-job-folder-art {
+            height: 168px;
+        }
+
+        .team-job-folder-mark {
+            width: 46px;
+            height: 46px;
+            font-size: 23px;
+        }
     }
 
     .team-profile-hero,
@@ -3303,18 +3845,28 @@ const jobGallery = [
 
     .team-job-dialog-panel {
         background:
-            radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.045), transparent 42%),
-            radial-gradient(ellipse at 90% 100%, rgba(255, 255, 255, 0.02), transparent 48%),
-            linear-gradient(145deg, rgba(20, 20, 20, 0.97), rgba(5, 5, 5, 0.97) 60%, rgba(14, 14, 14, 0.97));
-        -webkit-backdrop-filter: blur(28px) saturate(155%);
-        backdrop-filter: blur(28px) saturate(155%);
+            radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.08), transparent 34%),
+            linear-gradient(145deg, rgba(28, 30, 34, 0.22), rgba(5, 6, 8, 0.1) 52%, rgba(24, 25, 29, 0.2)),
+            rgba(5, 6, 8, 0.3);
+        -webkit-backdrop-filter: blur(22px) saturate(165%) contrast(1.12);
+        backdrop-filter: blur(22px) saturate(165%) contrast(1.12);
     }
 
     @media (prefers-reduced-motion: reduce) {
         .team-core-shell,
         .team-phase-button,
         .team-view-switch button,
-        .team-sound-toggle,
+        .team-recruitment-back,
+        .team-recruitment-trigger,
+        .team-recruitment-trigger::before,
+        .team-recruitment-trigger::after,
+        .team-recruitment-wave,
+        .team-recruitment-arrow,
+        .team-core-shell.is-recruiting .team-phase-bar,
+        .team-core-shell.is-recruiting .team-core-heading,
+        .team-core-shell.is-recruiting .team-core-panel[data-team-panel="grid"],
+        .team-core-shell.is-recruiting .team-jobs-panel,
+        .team-core-shell.is-recruiting .team-job-card,
         .team-member-card,
         .team-job-card,
         .team-job-open-label span,

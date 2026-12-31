@@ -18,41 +18,6 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         class="fixed bottom-0 right-3 sm:right-6 md:right-10 z-[115] flex flex-col items-end transition-all duration-500 ease-out origin-bottom-right is-minimized"
         aria-label="Interactive Navigation Signpost Menu"
     >
-        <!-- Thanh điều khiển đỉnh cột (Totem Top Controller Pill) -->
-        <div class="pointer-events-auto mb-2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#090d14]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono tracking-wider shadow-2xl transition-all hover:border-white/30">
-            <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#f97316]"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#ef4444]"></span>
-            </div>
-            <span class="text-white/80 font-bold ml-1 tracking-widest text-[9.5px]">
-                TACO // MENU
-            </span>
-
-            <!-- Nút bật/tắt âm thanh hiệu ứng (SFX Toggle) -->
-            <button
-                type="button"
-                id="taco-sfx-toggle"
-                class="ml-1.5 p-1 rounded hover:bg-white/10 text-white/60 hover:text-white transition-colors"
-                title="Bật/Tắt âm thanh tương tác Sci-Fi"
-                aria-label="Toggle Sound FX"
-            >
-                <span id="taco-sfx-icon">🔊</span>
-            </button>
-
-            <!-- Nút thu nhỏ/mở rộng cột biển báo (Minimize Toggle) -->
-            <button
-                type="button"
-                id="taco-minimize-btn"
-                class="p-1 rounded hover:bg-white/10 text-white/60 hover:text-white transition-colors"
-                title="Thu nhỏ biển báo để xem trọn màn hình"
-                aria-label="Minimize Signpost"
-            >
-                ▼
-            </button>
-        </div>
-
         <!-- Khung chính chứa Cột và 4 Hộp đèn LED (Tỷ lệ chuẩn 499 / 804) -->
         <div
             id="signpost-graphic-wrapper"
@@ -923,9 +888,6 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         // 2. Tham chiếu các phần tử DOM
         const totem = document.getElementById("signpost-menu-totem");
         const dockTrigger = document.getElementById("taco-dock-trigger");
-        const minimizeBtn = document.getElementById("taco-minimize-btn");
-        const sfxToggle = document.getElementById("taco-sfx-toggle");
-        const sfxIcon = document.getElementById("taco-sfx-icon");
 
         const drawer = document.getElementById("taco-interactive-drawer");
         const drawerBackdrop = document.getElementById("taco-drawer-backdrop");
@@ -1036,17 +998,6 @@ import StudioWorkspace from "./StudioWorkspace.astro";
         let dockAutoHideTimer: number | undefined;
         let isHiddenByScroll = false;
 
-        if (minimizeBtn) {
-            minimizeBtn.addEventListener("click", () => {
-                playSciFiChirp(400, "sine", 0.08);
-                if (totem) totem.classList.add("is-minimized");
-                if (dockTrigger) {
-                    dockTrigger.classList.remove("hidden");
-                    dockTrigger.classList.add("flex");
-                }
-            });
-        }
-
         if (dockTrigger) {
             dockTrigger.addEventListener("click", () => {
                 playConfirmSound();
@@ -1072,15 +1023,6 @@ import StudioWorkspace from "./StudioWorkspace.astro";
                         dockTrigger.classList.add("flex");
                     }
                 }, 5000);
-            });
-        }
-
-        // 8. Bật/Tắt âm thanh SFX
-        if (sfxToggle && sfxIcon) {
-            sfxToggle.addEventListener("click", () => {
-                sfxEnabled = !sfxEnabled;
-                sfxIcon.textContent = sfxEnabled ? "🔊" : "🔇";
-                if (sfxEnabled) playSciFiChirp(700, "sine", 0.05);
             });
         }
 
